@@ -3,7 +3,7 @@
 > 一个 MCP Server，让 AI 代理真正读懂和改写 **Word（.docx）** 与 **PDF**——
 > 而不是把二进制倒成一堆字节，也不是对着扫描件干瞪眼。
 
-[![tests](https://img.shields.io/badge/tests-239%20passing-brightgreen)](#测试)
+[![tests](https://img.shields.io/badge/tests-265%20passing-brightgreen)](#测试)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ---
@@ -133,13 +133,13 @@ MCP 协议本身就有一等公民的图片内容块，**少一整层适配**。
 npm test
 ```
 
-**239 项，五个套件分工：**
+**265 项，五个套件分工：**
 
 | 套件 | 项数 | 覆盖 |
 |---|---|---|
 | `test/core.test.mjs` | 45 | OOXML 核心；含 `unzip -t` 与 **Python `zipfile` + `ElementTree` 独立解析器**交叉验证 |
-| `test/tools.test.mjs` | 50 | 三个 docx 工具、错误路径、**字节级保真**、写入围栏、路径解析 |
-| `test/pdf.test.mjs` | 58 | 四个 pdf 工具：文本层、分页与字符预算、**扫描件识别与拒绝**、渲染成图（PNG 魔数校验）、区域裁剪、空白页检测、围栏 |
+| `test/tools.test.mjs` | 61 | 三个 docx 工具、错误路径、**字节级保真**、写入围栏、路径解析、`tables` 模式 |
+| `test/pdf.test.mjs` | 73 | 四个 pdf 工具：文本层、分页与字符预算、**大纲树提取**（层级/页码/max_depth/分页）、**扫描件识别与拒绝**、渲染成图（PNG 魔数校验）、区域裁剪、空白页检测、围栏 |
 | `test/mcp-e2e.test.mjs` | 59 | **spawn 真实 stdio 子进程**，用官方 SDK 的 `Client` 连接：握手、`tools/list` schema、七种工具的 `tools/call` 往返（含图片内容块）、错误恢复、围栏、CLI |
 | `test/realworld.mjs` | 27 | **真实文档验收**：179KB 带图带表的 Word（改一个字后除 `document.xml` 外逐字节不变）、**405 页扫描教材**（正确识别并拒绝文本读取、渲染出 890KB 的 PNG）、1MB 真实文本 PDF。文件不存在则整段跳过 |
 

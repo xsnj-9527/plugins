@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import { makeFence } from '../src/fence.js'
 import { docxCreate, docxEdit, docxRead } from '../src/tools/docx.js'
 import { readZip } from '../src/core/zip.js'
+import { docxWithTable } from './fixtures.mjs'
 
 let pass = 0
 let fail = 0
@@ -20,6 +21,10 @@ function check(label, condition, detail) {
 }
 function eq(label, actual, expected) {
   check(label, actual === expected, `期望 ${JSON.stringify(expected)}，实际 ${JSON.stringify(actual)}`)
+}
+function deepEq(label, actual, expected) {
+  check(label, JSON.stringify(actual) === JSON.stringify(expected),
+    `期望 ${JSON.stringify(expected)}，实际 ${JSON.stringify(actual)}`)
 }
 async function expectThrow(label, fn, re) {
   try {
@@ -78,6 +83,35 @@ try {
 
   await expectThrow('路径为空被拒绝', () => docxRead({ path: '   ' }, { fence }), /不能为空/)
   await expectThrow('文件不存在报错友好', () => docxRead({ path: 'nope.docx' }, { fence }), /文件不存在/)
+
+  // ── docx_read 的 tables 模式 ─────────────────────────────────────────────
+  // 核心层测过 inTable 标志，但工具层按它过滤这条路径一直没测
+  console.log('\n[2b] docx_read：tables 模式')
+  {
+    writeFileSync(join(work, 'table.docx'), docxWithTable())
+
+    const all = docxRead({ path: 'table.docx' }, { fence })
+    eq('text 模式返回全部段落', all.value.paragraphs.length, 6)
+    eq('总段数', all.value.paragraphCount, 6)
+    deepEq('表格内段落被标记', all.value.paragraphs.map((p) => p.inTable),
+      [false, false, true, true, false, true])
+    // 渲染格式是「下标 + 样式标记 + (table) + 正文」，标记在正文之前
+    check('渲染文本里表格段带 (table) 标记',
+      /\d+ \(table\)\s+单元格A/.test(all.text), JSON.stringify(all.text.split('\n').find((l) => l.includes('单元格A'))))
+    check('非表格段没有标记',
+      !/\(table\)[^\n]*普通段落一/.test(all.text))
+
+    const tables = docxRead({ path: 'table.docx', mode: 'tables' }, { fence })
+    eq('tables 模式只返回表格内段落', tables.value.paragraphs.length, 3)
+    deepEq('返回的都是表格段落', tables.value.paragraphs.map((p) => p.text),
+      ['单元格A', '单元格B', '第二张表'])
+    check('表格段落全部带标记', tables.value.paragraphs.every((p) => p.inTable))
+    eq('段落总数仍是全文的', tables.value.paragraphCount, 6)
+
+    const outlineMode = docxRead({ path: 'table.docx', mode: 'outline' }, { fence })
+    deepEq('outline 模式只返回带样式的段', outlineMode.value.paragraphs.map((p) => p.text), ['季度报告'])
+    eq('outline 段落带样式', outlineMode.value.paragraphs[0].style, 'Heading1')
+  }
 
   // ── docx_edit ───────────────────────────────────────────────────────────
   console.log('\n[3] docx_edit')

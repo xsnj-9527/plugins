@@ -10,7 +10,7 @@ import { join } from 'node:path'
 
 import { makeFence } from '../src/fence.js'
 import { pdfInfo, pdfOutline, pdfRead, pdfRenderPage } from '../src/tools/pdf.js'
-import { buildTestPdf, threePagePdf } from './fixtures.mjs'
+import { buildTestPdf, pdfWithOutline, threePagePdf } from './fixtures.mjs'
 
 let pass = 0
 let fail = 0
@@ -20,6 +20,10 @@ function check(label, condition, detail) {
 }
 function eq(label, actual, expected) {
   check(label, Object.is(actual, expected), `期望 ${JSON.stringify(expected)}，实际 ${JSON.stringify(actual)}`)
+}
+function deepEq(label, actual, expected) {
+  check(label, JSON.stringify(actual) === JSON.stringify(expected),
+    `期望 ${JSON.stringify(expected)}，实际 ${JSON.stringify(actual)}`)
 }
 async function expectThrow(label, fn, re) {
   try {
@@ -61,6 +65,40 @@ try {
   eq('没有大纲时 total 为 0', outline.value.total, 0)
   eq('返回空列表', outline.value.entries.length, 0)
   check('文案说明没有大纲', outline.text.includes('no outline'), outline.text)
+
+  // ── pdf_outline：真实大纲树 ─────────────────────────────────────────────
+  // 上面那条测的是「没有大纲」，提取路径其实没被覆盖。这条用带层级的大纲。
+  console.log('\n[2b] pdf_outline：带真实大纲树')
+  {
+    const outlinePath = join(work, 'outline.pdf')
+    writeFileSync(outlinePath, pdfWithOutline())
+
+    const ol = await pdfOutline({ path: 'outline.pdf' }, { fence })
+    eq('大纲条数', ol.value.total, 3)
+    deepEq('按顺序返回', ol.value.entries.map((e) => e.title),
+      ['Chapter One', 'Chapter Two', 'Section 2.1'])
+    deepEq('层级正确', ol.value.entries.map((e) => e.depth), [1, 1, 2])
+    deepEq('页码被解析出来', ol.value.entries.map((e) => e.page), [1, 2, 3])
+    check('渲染文本按层级缩进',
+      /\s{4}Section 2\.1/.test(ol.text), JSON.stringify(ol.text.split('\n').at(-1)))
+    eq('没有截断', ol.value.truncated, false)
+
+    const topOnly = await pdfOutline({ path: 'outline.pdf', max_depth: 1 }, { fence })
+    eq('max_depth=1 只留顶层', topOnly.value.total, 2)
+    deepEq('顶层条目', topOnly.value.entries.map((e) => e.title), ['Chapter One', 'Chapter Two'])
+
+    const paged = await pdfOutline({ path: 'outline.pdf', from: 2, to: 2 }, { fence })
+    eq('分页只返回一条', paged.value.entries.length, 1)
+    eq('分页内容正确', paged.value.entries[0].title, 'Chapter Two')
+    eq('还有后续时标记截断', paged.value.truncated, true)
+
+    // pdf_info 的 toc 只给顶层，且页码要能直接拿去跳转
+    const info2 = await pdfInfo({ path: 'outline.pdf' }, { fence })
+    eq('pdf_info 报出大纲条数', info2.value.outlineCount, 3)
+    eq('toc 只给顶层', info2.value.toc.length, 2)
+    eq('toc 带页码', info2.value.toc[0].page, 1)
+    check('渲染文本里列出目录', info2.text.includes('Table of contents'), info2.text)
+  }
 
   // ── pdf_read ────────────────────────────────────────────────────────────
   console.log('\n[3] pdf_read')
