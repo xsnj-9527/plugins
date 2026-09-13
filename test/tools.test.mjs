@@ -30,7 +30,7 @@ async function expectThrow(label, fn, re) {
   }
 }
 
-const work = mkdtempSync(join(tmpdir(), 'docx-mcp-tools-'))
+const work = mkdtempSync(join(tmpdir(), 'docs-mcp-tools-'))
 const fence = makeFence({ root: work })
 
 try {
@@ -187,7 +187,7 @@ print('OK')
 
   // ── 写入围栏 ────────────────────────────────────────────────────────────
   console.log('\n[5] 写入围栏')
-  const outside = join(tmpdir(), 'docx-mcp-outside.docx')
+  const outside = join(tmpdir(), 'docs-mcp-outside.docx')
   const strict = makeFence({ root: work, allowWrite: ['.'] })
   const inRoot = docxCreate({ path: 'inside.docx', paragraphs: ['ok'] }, { fence: strict })
   check('限制范围内可写', existsSync(inRoot.value.path))

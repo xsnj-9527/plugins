@@ -12,7 +12,7 @@ import { SERVER_NAME, SERVER_VERSION, createServer } from '../src/server.js'
 
 const USAGE = `${SERVER_NAME} ${SERVER_VERSION} — MCP server for reading and editing .docx
 
-Usage: docx-mcp [options]
+Usage: docs-mcp [options]
 
 Options:
   --root <dir>          Resolve relative paths against this directory (default: cwd)

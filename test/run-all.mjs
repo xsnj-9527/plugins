@@ -3,7 +3,8 @@
  *
  * 三个套件分工：
  *   core.test.mjs     纯 OOXML 核心（ZIP / XML / 文档模型），含独立解析器交叉验证
- *   tools.test.mjs    三个工具的宿主无关实现 + 写入围栏
+ *   tools.test.mjs    三个 docx 工具的宿主无关实现 + 写入围栏
+ *   pdf.test.mjs      四个 pdf 工具:文本层、扫描件、渲染成图、区域裁剪
  *   mcp-e2e.test.mjs  真 stdio 子进程 + 官方 SDK 客户端，验证协议互操作
  */
 import { spawnSync } from 'node:child_process'
@@ -11,6 +12,7 @@ import { spawnSync } from 'node:child_process'
 const suites = [
   'test/core.test.mjs',
   'test/tools.test.mjs',
+  'test/pdf.test.mjs',
   'test/mcp-e2e.test.mjs',
 ]
 

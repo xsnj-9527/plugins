@@ -6,7 +6,7 @@
  * 「任何标准 MCP 客户端都能挂上」这件事本身，而不是本仓库自说自话。
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,8 +15,9 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 import { readZip } from '../src/core/zip.js'
+import { threePagePdf } from './fixtures.mjs'
 
-const BIN = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'docx-mcp.js')
+const BIN = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'docs-mcp.js')
 
 let pass = 0
 let fail = 0
@@ -35,7 +36,7 @@ async function withServer(args, fn) {
     args: [BIN, ...args],
     stderr: 'pipe',
   })
-  const client = new Client({ name: 'docx-mcp-e2e', version: '0.1.0' })
+  const client = new Client({ name: 'docs-mcp-e2e', version: '0.1.0' })
   await client.connect(transport)
   try {
     return await fn(client)
@@ -44,14 +45,14 @@ async function withServer(args, fn) {
   }
 }
 
-const work = mkdtempSync(join(tmpdir(), 'docx-mcp-e2e-'))
+const work = mkdtempSync(join(tmpdir(), 'docs-mcp-e2e-'))
 
 try {
   // ── 1. 握手与能力协商 ───────────────────────────────────────────────────
   console.log('\n[1] 握手与能力协商')
   await withServer(['--root', work], async (client) => {
     const version = client.getServerVersion()
-    eq('服务器名', version?.name, 'docx-mcp')
+    eq('服务器名', version?.name, 'docs-mcp')
     eq('服务器版本', version?.version, '0.1.0')
     check('服务器提供了 tools 能力', client.getServerCapabilities()?.tools !== undefined)
     const instructions = client.getInstructions()
@@ -63,7 +64,8 @@ try {
   await withServer(['--root', work], async (client) => {
     const { tools } = await client.listTools()
     const names = tools.map((t) => t.name).sort()
-    eq('工具集合', names.join(','), 'docx_create,docx_edit,docx_read')
+    eq('工具集合', names.join(','),
+      'docx_create,docx_edit,docx_read,pdf_info,pdf_outline,pdf_read,pdf_render_page')
 
     const read = tools.find((t) => t.name === 'docx_read')
     check('docx_read 有 description', typeof read.description === 'string' && read.description.length > 50)
@@ -189,7 +191,7 @@ try {
 
   // ── 5. 写入围栏经协议生效 ───────────────────────────────────────────────
   console.log('\n[5] 写入围栏（--allow-write）')
-  const outside = join(tmpdir(), `docx-mcp-outside-${process.pid}.docx`)
+  const outside = join(tmpdir(), `docs-mcp-outside-${process.pid}.docx`)
   await withServer(['--root', work, '--allow-write', work], async (client) => {
     const inside = await client.callTool({
       name: 'docx_create', arguments: { path: 'guarded.docx', paragraphs: ['ok'] },
@@ -204,8 +206,53 @@ try {
     check('被拒绝后没有留下文件', !existsSync(outside))
   })
 
-  // ── 6. CLI 行为 ─────────────────────────────────────────────────────────
-  console.log('\n[6] CLI 行为')
+  // ── 6. pdf 能力经协议可用 ───────────────────────────────────────────────
+  console.log('\n[6] pdf 工具经协议调用')
+  {
+    const pdfPath = join(work, 'protocol.pdf')
+    writeFileSync(pdfPath, threePagePdf())
+
+    const info = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_info', arguments: { path: 'protocol.pdf' } }))
+    check('pdf_info 没有报错', info.isError !== true, JSON.stringify(info.content))
+    eq('页数', info.structuredContent.numPages, 3)
+    eq('有文本层', info.structuredContent.hasTextLayer, true)
+
+    const read = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_read', arguments: { path: 'protocol.pdf', from: 1, to: 1 } }))
+    check('pdf_read 没有报错', read.isError !== true, JSON.stringify(read.content))
+    check('读到正文', read.content[0].text.includes('Quarterly Report'), read.content[0].text)
+
+    const outline = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_outline', arguments: { path: 'protocol.pdf' } }))
+    check('pdf_outline 没有报错', outline.isError !== true)
+    eq('无大纲时 total 为 0', outline.structuredContent.total, 0)
+
+    const rendered = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_render_page', arguments: { path: 'protocol.pdf', page: 1 } }))
+    check('pdf_render_page 没有报错', rendered.isError !== true, JSON.stringify(rendered.content))
+    const imageBlock = rendered.content.find((c) => c.type === 'image')
+    check('返回了 MCP 图片内容块', imageBlock !== undefined,
+      JSON.stringify(rendered.content.map((c) => c.type)))
+    eq('图片 MIME', imageBlock?.mimeType, 'image/png')
+    const png = Buffer.from(imageBlock?.data ?? '', 'base64')
+    check('base64 解出来是 PNG',
+      png[0] === 0x89 && png.subarray(1, 4).toString('latin1') === 'PNG')
+    check('图片之后还有文字说明',
+      rendered.content.at(-1)?.type === 'text' && rendered.content.at(-1).text.includes('Page 1 of 3'))
+
+    const bad = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_render_page', arguments: { path: 'protocol.pdf', page: 999 } }))
+    eq('越界页码 isError', bad.isError, true)
+
+    // 报错之后连接仍然可用
+    const stillOk = await withServer(['--root', work], async (client) =>
+      client.callTool({ name: 'pdf_info', arguments: { path: 'protocol.pdf' } }))
+    eq('pdf 报错后仍可继续调用', stillOk.isError, undefined)
+  }
+
+  // ── 7. CLI 行为 ─────────────────────────────────────────────────────────
+  console.log('\n[7] CLI 行为')
   eq('--version 输出', execFileSync(process.execPath, [BIN, '--version'], { encoding: 'utf8' }).trim(), '0.1.0')
   const help = execFileSync(process.execPath, [BIN, '--help'], { encoding: 'utf8' })
   check('--help 列出选项', help.includes('--allow-write') && help.includes('--root'), help)
