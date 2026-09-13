@@ -1,0 +1,41 @@
+{
+  "name": "docx-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for reading and editing Microsoft Word .docx files without breaking formatting — byte-for-byte preservation of every part an edit does not touch",
+  "type": "module",
+  "bin": {
+    "docx-mcp": "bin/docx-mcp.js"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./core": "./src/core/document.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/docx-mcp.js",
+    "test": "node test/run-all.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "docx",
+    "word",
+    "ooxml",
+    "ai-agent",
+    "tool-use"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.6.4"
+  }
+}
