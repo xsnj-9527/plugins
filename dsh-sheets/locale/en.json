@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sheets",
+    "description": "Multi-sheet tables with formulas, formatting, dropdowns, tracked changes and .xlsx/CSV export — generated from one sentence and editable in the sidebar panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}

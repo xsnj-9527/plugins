@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Data",
+    "description": "Dashboards: connect CSV/JSON/SQLite/HTTP or ingested rows, build certified metrics, charts and a sourced data story, refresh and roll back, export a local HTML report.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Whiteboards",
+    "description": "Turn a spoken plan into an interactive whiteboard: sticky notes, theme groups, timelines, action items and relations, stored with version history and exportable as Markdown, a slide outline or a self-contained HTML board.",
+    "detail": "docs/DETAIL.md"
+  }
+}

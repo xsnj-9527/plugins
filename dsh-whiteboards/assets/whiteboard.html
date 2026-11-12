@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Whiteboard</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#6e7781; --line:#e6e8eb; --accent:#4d6bfe; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; display:flex; flex-direction:column; font:14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:var(--ink); background:#f7f8fa; }
+  header { z-index:5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:10px 20px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { font-size:17px; margin:0; }
+  #meta { color:var(--muted); font-size:12px; }
+  .spacer { flex:1; }
+  button, select { font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; color:inherit; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .tabs { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .tabs button { border:0; border-radius:0; }
+  .tabs button.on { background:var(--accent); color:#fff; }
+  .hint { margin:0; padding:5px 20px; color:var(--muted); font-size:12px; background:#fff; border-bottom:1px solid var(--line); }
+  #canvasWrap { position:relative; flex:1; min-height:0; overflow:hidden; background:#fff; cursor:grab; touch-action:none; }
+  #canvasWrap.panning { cursor:grabbing; }
+  #canvasWrap svg { display:block; width:100%; height:100%; user-select:none; }
+  #zoombar { position:absolute; right:14px; bottom:14px; display:flex; gap:6px; align-items:center; background:#ffffffd9; border:1px solid var(--line); border-radius:10px; padding:4px 6px; }
+  #editor { position:absolute; display:none; z-index:6; resize:none; font:inherit; font-size:13px; padding:6px 8px; border:2px solid var(--accent); border-radius:8px; background:#fff; }
+  #kanbanMain { display:none; position:relative; flex:1; min-height:0; padding:16px 20px 80px; overflow:auto; }
+  body.kanban #kanbanMain { display:block; }
+  body.kanban #canvasWrap { display:none; }
+  #columns { display:flex; gap:16px; align-items:flex-start; min-height:60vh; }
+  .col { width:260px; flex:0 0 260px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; padding:10px; min-height:120px; }
+  .col.over { background:#f0f4ff; }
+  .col h2 { display:flex; justify-content:space-between; font-size:13px; margin:0 0 8px; }
+  .col h2 span { color:var(--muted); font-weight:400; }
+  .card { position:relative; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 26px 8px 10px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .card.action { background:#eff6ff; border-color:#bfdbfe; }
+  .card.milestone { background:#f0fdf4; border-color:#bbf7d0; }
+  .card.dragging { opacity:.4; }
+  .card .text { white-space:pre-wrap; outline:none; }
+  .card .text:focus { background:#ffffffaa; border-radius:4px; }
+  .card .tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; font-size:11px; color:var(--muted); }
+  .tag { background:#fff; border:1px solid var(--line); border-radius:999px; padding:0 6px; }
+  .card .del { position:absolute; right:4px; top:2px; border:0; background:transparent; color:#c3c8cf; cursor:pointer; font-size:15px; line-height:1; padding:0; }
+  .card .del:hover { color:#e11d48; }
+  .card label { display:flex; gap:6px; align-items:center; margin-top:6px; font-size:11px; color:var(--muted); }
+  #edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">白板</h1>
+  <span id="meta"></span>
+  <span class="tabs"><button id="tabCanvas" class="on">画布</button><button id="tabKanban">看板</button></span>
+  <span class="spacer"></span>
+  <button id="add" class="primary">+ 便签</button>
+  <select id="arrange" title="自动排版"><option value="">自动排版…</option><option value="flow">流程（跟着箭头）</option><option value="timeline">时间线</option><option value="grid">网格</option><option value="columns">按分组分列</option></select>
+  <button id="exportSvg">导出 SVG</button>
+  <button id="exportPng">导出 PNG</button>
+  <button id="download">下载 JSON</button>
+  <button id="reset">重置本地修改</button>
+</header>
+<p class="hint" id="hint"></p>
+<div id="canvasWrap">
+  <textarea id="editor"></textarea>
+  <div id="zoombar"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button><button id="fit">适应</button></div>
+</div>
+<main id="kanbanMain">
+  <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="columns"></div>
+</main>
+<script>
+__GEOMETRY_JS__
+</script>
+<script>
+  const { computeGeometry, renderSvg, arrange } = window.__geometry;
+  const BOARD = __BOARD_JSON__;
+  const KEY = 'dsh-whiteboards:' + BOARD.id;
+  const colsEl = document.getElementById('columns');
+  const svg = document.getElementById('edges');
+  const NS = 'http://www.w3.org/2000/svg';
+  const wrap = document.getElementById('canvasWrap');
+  const editor = document.getElementById('editor');
+  let board = load();
+  let dragId = null;
+  let view = 'canvas';
+  let cam = { x: 0, y: 0, k: 1 };
+  let selected = null;
+  let fitted = false;
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : clone(BOARD);
+    } catch (error) {
+      return clone(BOARD);
+    }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(board)); } catch (error) { /* storage may be unavailable */ }
+  }
+  function esc(value) {
+    return String(value).replace(/[&<>"]/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+    });
+  }
+
+  /* ── canvas view ─────────────────────────────────────────────────────── */
+  let canvasSvg = null;
+  let geo = null;
+
+  function size() { const r = wrap.getBoundingClientRect(); return { w: Math.max(1, r.width), h: Math.max(1, r.height) }; }
+  function applyCam() {
+    if (!canvasSvg) return;
+    const s = size();
+    canvasSvg.setAttribute('viewBox', cam.x + ' ' + cam.y + ' ' + (s.w / cam.k) + ' ' + (s.h / cam.k));
+    document.getElementById('zoomLabel').textContent = Math.round(cam.k * 100) + '%';
+  }
+  function fit() {
+    if (!geo) return;
+    const s = size();
+    cam.k = Math.max(0.2, Math.min(1.5, s.w / geo.width, s.h / geo.height));
+    cam.x = -(s.w / cam.k - geo.width) / 2;
+    cam.y = 0;
+    applyCam();
+  }
+  function toWorld(event) {
+    const r = wrap.getBoundingClientRect();
+    return { x: cam.x + (event.clientX - r.left) / cam.k, y: cam.y + (event.clientY - r.top) / cam.k };
+  }
+  function zoomAt(factor, cx, cy) {
+    const s = size();
+    const px = cx === undefined ? s.w / 2 : cx;
+    const py = cy === undefined ? s.h / 2 : cy;
+    const wx = cam.x + px / cam.k, wy = cam.y + py / cam.k;
+    cam.k = Math.max(0.15, Math.min(3, cam.k * factor));
+    cam.x = wx - px / cam.k;
+    cam.y = wy - py / cam.k;
+    applyCam();
+  }
+
+  function renderCanvas() {
+    geo = computeGeometry(board);
+    const markup = renderSvg(board);
+    const old = canvasSvg;
+    wrap.insertAdjacentHTML('afterbegin', markup);
+    canvasSvg = wrap.querySelector('svg');
+    if (old) old.remove();
+    canvasSvg.removeAttribute('width');
+    canvasSvg.removeAttribute('height');
+    canvasSvg.querySelectorAll('g[data-id]').forEach(function (g) { g.style.cursor = 'move'; });
+    if (selected && geo.nodes[selected]) {
+      const b = geo.nodes[selected];
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', b.x - 4); r.setAttribute('y', b.y - 4);
+      r.setAttribute('width', b.w + 8); r.setAttribute('height', b.h + 8);
+      r.setAttribute('rx', 10); r.setAttribute('fill', 'none');
+      r.setAttribute('stroke', '#4d6bfe'); r.setAttribute('stroke-width', 2); r.setAttribute('stroke-dasharray', '5 3');
+      r.setAttribute('pointer-events', 'none');
+      canvasSvg.appendChild(r);
+    }
+    if (!fitted) { fitted = true; fit(); } else applyCam();
+  }
+
+  let gesture = null;
+  wrap.addEventListener('pointerdown', function (event) {
+    if (event.target.closest && event.target.closest('#zoombar, #editor')) return;
+    hideEditor(true);
+    const g = event.target.closest ? event.target.closest('g[data-id]') : null;
+    if (g && g.parentNode === canvasSvg) {
+      selected = g.getAttribute('data-id');
+      const b = geo.nodes[selected];
+      const p = toWorld(event);
+      gesture = { kind: 'node', id: selected, dx: p.x - b.x, dy: p.y - b.y, moved: false };
+      renderCanvas();
+    } else {
+      selected = null;
+      gesture = { kind: 'pan', sx: event.clientX, sy: event.clientY, cx: cam.x, cy: cam.y };
+      wrap.classList.add('panning');
+      if (canvasSvg) renderCanvas();
+    }
+    if (wrap.setPointerCapture) { try { wrap.setPointerCapture(event.pointerId); } catch (error) { /* ignore */ } }
+  });
+  wrap.addEventListener('pointermove', function (event) {
+    if (!gesture) return;
+    if (gesture.kind === 'pan') {
+      cam.x = gesture.cx - (event.clientX - gesture.sx) / cam.k;
+      cam.y = gesture.cy - (event.clientY - gesture.sy) / cam.k;
+      applyCam();
+    } else {
+      const p = toWorld(event);
+      const node = board.nodes.find(function (item) { return item.id === gesture.id; });
+      if (!node) return;
+      node.x = Math.max(0, Math.round(p.x - gesture.dx));
+      node.y = Math.max(0, Math.round(p.y - gesture.dy));
+      gesture.moved = true;
+      if (!gesture.raf) gesture.raf = requestAnimationFrame(function () { if (gesture) gesture.raf = 0; renderCanvas(); });
+    }
+  });
+  function endGesture() {
+    if (gesture && gesture.kind === 'node' && gesture.moved) { save(); renderCanvas(); }
+    gesture = null;
+    wrap.classList.remove('panning');
+  }
+  wrap.addEventListener('pointerup', endGesture);
+  wrap.addEventListener('pointercancel', endGesture);
+  wrap.addEventListener('wheel', function (event) {
+    event.preventDefault();
+    const r = wrap.getBoundingClientRect();
+    zoomAt(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - r.left, event.clientY - r.top);
+  }, { passive: false });
+
+  let editing = null;
+  function hideEditor(commit) {
+    if (!editing) return;
+    const node = board.nodes.find(function (item) { return item.id === editing; });
+    const id = editing;
+    editing = null;
+    editor.style.display = 'none';
+    const value = editor.value.trim();
+    if (commit && node && value && value !== node.text) { node.text = value; save(); renderAll(); }
+  }
+  wrap.addEventListener('dblclick', function (event) {
+    const g = event.target.closest ? event.target.closest('g[data-id]') : null;
+    if (!g) return;
+    const id = g.getAttribute('data-id');
+    const node = board.nodes.find(function (item) { return item.id === id; });
+    const b = geo.nodes[id];
+    if (!node || !b) return;
+    editing = id;
+    editor.value = node.text;
+    editor.style.left = ((b.x - cam.x) * cam.k) + 'px';
+    editor.style.top = ((b.y - cam.y) * cam.k) + 'px';
+    editor.style.width = (Math.max(b.w, 160) * cam.k) + 'px';
+    editor.style.height = (Math.max(b.h, 56) * cam.k) + 'px';
+    editor.style.display = 'block';
+    editor.focus();
+    editor.select();
+  });
+  editor.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') hideEditor(false);
+    else if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); hideEditor(true); }
+  });
+  editor.addEventListener('blur', function () { hideEditor(true); });
+  document.addEventListener('keydown', function (event) {
+    if (view !== 'canvas' || editing || !selected) return;
+    if (event.key === 'Delete' || event.key === 'Backspace') {
+      const id = selected;
+      board.nodes = board.nodes.filter(function (item) { return item.id !== id; });
+      board.edges = board.edges.filter(function (edge) { return edge.from !== id && edge.to !== id; });
+      selected = null;
+      save();
+      renderAll();
+    }
+  });
+
+  document.getElementById('zoomIn').addEventListener('click', function () { zoomAt(1.2); });
+  document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(1 / 1.2); });
+  document.getElementById('fit').addEventListener('click', fit);
+  document.getElementById('arrange').addEventListener('change', function (event) {
+    const layout = event.target.value;
+    event.target.value = '';
+    if (!layout) return;
+    arrange(board, layout);
+    save();
+    renderAll();
+    fit();
+  });
+
+  function download(name, blob) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  }
+  document.getElementById('exportSvg').addEventListener('click', function () {
+    download((board.id || 'whiteboard') + '.svg', new Blob([renderSvg(board)], { type: 'image/svg+xml' }));
+  });
+  document.getElementById('exportPng').addEventListener('click', function () {
+    const g = computeGeometry(board);
+    const image = new Image();
+    image.onload = function () {
+      const canvas = document.createElement('canvas');
+      canvas.width = g.width * 2;
+      canvas.height = g.height * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.drawImage(image, 0, 0);
+      canvas.toBlob(function (blob) { if (blob) download((board.id || 'whiteboard') + '.png', blob); }, 'image/png');
+    };
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(renderSvg(board));
+  });
+
+  /* ── kanban view (columns) ───────────────────────────────────────────── */
+  function columns() {
+    const out = board.groups.map(function (group) {
+      return { id: group.id, title: group.title, color: group.color, nodes: [] };
+    });
+    const loose = { id: '', title: '未分组', color: '#94a3b8', nodes: [] };
+    board.nodes.forEach(function (node) {
+      const col = out.find(function (item) { return item.id === node.groupId; }) || loose;
+      col.nodes.push(node);
+    });
+    if (loose.nodes.length > 0) out.push(loose);
+    return out;
+  }
+
+  function chip(text) {
+    const span = document.createElement('span');
+    span.className = 'tag';
+    span.textContent = text;
+    return span;
+  }
+
+  function card(node) {
+    const el = document.createElement('article');
+    el.className = 'card ' + node.kind;
+    el.dataset.id = node.id;
+    el.draggable = true;
+    el.addEventListener('dragstart', function () { dragId = node.id; el.classList.add('dragging'); });
+    el.addEventListener('dragend', function () { dragId = null; el.classList.remove('dragging'); renderAll(); });
+
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.textContent = '×';
+    del.title = '删除卡片';
+    del.addEventListener('click', function () {
+      board.nodes = board.nodes.filter(function (item) { return item.id !== node.id; });
+      board.edges = board.edges.filter(function (edge) { return edge.from !== node.id && edge.to !== node.id; });
+      save();
+      renderAll();
+    });
+    el.appendChild(del);
+
+    const text = document.createElement('div');
+    text.className = 'text';
+    text.contentEditable = 'true';
+    text.spellcheck = false;
+    text.textContent = node.text;
+    text.addEventListener('input', function () { node.text = text.textContent; });
+    text.addEventListener('blur', function () {
+      node.text = text.textContent.trim() || '（空）';
+      save();
+      renderAll();
+    });
+    el.appendChild(text);
+
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    if (node.owner) tags.appendChild(chip('@' + node.owner));
+    if (node.when) tags.appendChild(chip(node.when));
+    if (node.status && node.kind !== 'action') tags.appendChild(chip(node.status));
+    if (tags.childNodes.length > 0) el.appendChild(tags);
+
+    if (node.kind === 'action') {
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = node.status === 'done';
+      box.addEventListener('change', function () {
+        node.status = box.checked ? 'done' : 'todo';
+        save();
+        renderAll();
+      });
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(' 已完成'));
+      el.appendChild(label);
+    }
+    return el;
+  }
+
+  function onDrop(groupId, event) {
+    if (!dragId) return;
+    const node = board.nodes.find(function (item) { return item.id === dragId; });
+    if (!node) return;
+    const rest = board.nodes.filter(function (item) { return item.id !== node.id; });
+    if (groupId === '') delete node.groupId; else node.groupId = groupId;
+    const target = event.target.closest ? event.target.closest('.card') : null;
+    if (target && target.dataset.id && target.dataset.id !== node.id) {
+      const index = rest.findIndex(function (item) { return item.id === target.dataset.id; });
+      const rect = target.getBoundingClientRect();
+      const after = event.clientY > rect.top + rect.height / 2;
+      rest.splice(index + (after ? 1 : 0), 0, node);
+    } else {
+      let last = -1;
+      rest.forEach(function (item, index) {
+        if ((item.groupId || '') === groupId) last = index;
+      });
+      rest.splice(last + 1, 0, node);
+    }
+    board.nodes = rest;
+    save();
+    renderAll();
+  }
+
+  function renderKanban() {
+    colsEl.innerHTML = '';
+    columns().forEach(function (col) {
+      const section = document.createElement('section');
+      section.className = 'col';
+      section.dataset.group = col.id;
+      if (col.color) section.style.borderTopColor = col.color;
+      const heading = document.createElement('h2');
+      heading.innerHTML = esc(col.title) + ' <span>' + col.nodes.length + '</span>';
+      section.appendChild(heading);
+      col.nodes.forEach(function (node) { section.appendChild(card(node)); });
+      section.addEventListener('dragover', function (event) { event.preventDefault(); section.classList.add('over'); });
+      section.addEventListener('dragleave', function () { section.classList.remove('over'); });
+      section.addEventListener('drop', function (event) {
+        event.preventDefault();
+        section.classList.remove('over');
+        onDrop(col.id, event);
+      });
+      colsEl.appendChild(section);
+    });
+    requestAnimationFrame(drawEdges);
+  }
+
+  function drawEdges() {
+    const main = document.getElementById('kanbanMain');
+    const frame = main.getBoundingClientRect();
+    svg.setAttribute('width', String(frame.width));
+    svg.setAttribute('height', String(frame.height));
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    board.edges.forEach(function (edge) {
+      const from = document.querySelector('.card[data-id="' + edge.from + '"]');
+      const to = document.querySelector('.card[data-id="' + edge.to + '"]');
+      if (!from || !to || from === to) return;
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', String(a.right - frame.left));
+      line.setAttribute('y1', String(a.top + a.height / 2 - frame.top));
+      line.setAttribute('x2', String(b.left - frame.left));
+      line.setAttribute('y2', String(b.top + b.height / 2 - frame.top));
+      line.setAttribute('stroke', '#94a3b8');
+      line.setAttribute('stroke-width', '1.5');
+      line.setAttribute('stroke-dasharray', '5 4');
+      if (edge.label) line.setAttribute('data-label', edge.label);
+      svg.appendChild(line);
+    });
+  }
+
+
+  /* ── shell ───────────────────────────────────────────────────────────── */
+  function setView(next) {
+    view = next;
+    document.body.classList.toggle('kanban', next === 'kanban');
+    document.getElementById('tabCanvas').classList.toggle('on', next === 'canvas');
+    document.getElementById('tabKanban').classList.toggle('on', next === 'kanban');
+    document.getElementById('arrange').style.display = next === 'canvas' ? '' : 'none';
+    document.getElementById('exportSvg').style.display = next === 'canvas' ? '' : 'none';
+    document.getElementById('exportPng').style.display = next === 'canvas' ? '' : 'none';
+    document.getElementById('hint').textContent = next === 'canvas'
+      ? '拖动卡片移动 · 拖空白处平移 · 滚轮缩放 · 双击卡片改字 · 选中后按 Delete 删除 · 本页修改只保存在当前浏览器'
+      : '拖拽卡片可排序或换列 · 点击文字直接编辑 · 本页修改只保存在当前浏览器';
+    renderAll();
+    if (next === 'canvas') fit();
+  }
+  function renderAll() {
+    const done = board.nodes.filter(function (item) { return item.status === 'done'; }).length;
+    document.getElementById('title').textContent = board.title || '白板';
+    document.getElementById('meta').textContent =
+      'v' + board.version + ' · ' + board.nodes.length + ' 张卡片 · ' + done + ' 项完成';
+    if (view === 'canvas') renderCanvas(); else renderKanban();
+  }
+
+  document.getElementById('tabCanvas').addEventListener('click', function () { setView('canvas'); });
+  document.getElementById('tabKanban').addEventListener('click', function () { setView('kanban'); });
+
+  document.getElementById('add').addEventListener('click', function () {
+    let max = 0;
+    board.nodes.forEach(function (node) {
+      const match = /^n(\d+)$/.exec(node.id);
+      if (match) max = Math.max(max, Number(match[1]));
+    });
+    const first = board.groups[0];
+    const card = { id: 'n' + (max + 1), kind: 'sticky', text: '新便签' };
+    if (view === 'canvas') {
+      const s = size();
+      card.x = Math.max(0, Math.round(cam.x + s.w / cam.k / 2 - 100));
+      card.y = Math.max(0, Math.round(cam.y + s.h / cam.k / 2 - 30));
+    } else if (first) card.groupId = first.id;
+    board.nodes.push(card);
+    selected = card.id;
+    save();
+    renderAll();
+  });
+
+  document.getElementById('download').addEventListener('click', function () {
+    download((board.id || 'whiteboard') + '.json', new Blob([JSON.stringify(board, null, 2)], { type: 'application/json' }));
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('丢弃本地修改并恢复导出版本？')) return;
+    try { localStorage.removeItem(KEY); } catch (error) { /* ignore */ }
+    location.reload();
+  });
+
+  window.addEventListener('resize', function () { if (view === 'canvas') applyCam(); else drawEdges(); });
+  if (window.ResizeObserver) new ResizeObserver(function () { if (view === 'kanban') drawEdges(); }).observe(colsEl);
+  setView('canvas');
+</script>
+</body>
+</html>

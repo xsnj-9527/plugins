@@ -1,0 +1,12 @@
+node_modules/
+.dsh/
+*.bak
+*.bak-*
+*.log
+*.tgz
+*.tmp
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
