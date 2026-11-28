@@ -14,6 +14,16 @@
 
 每个插件都会：注册一组模型可调用的工具、在 Web/桌面端左侧栏增加一个面板，并自带一个 skill 告诉模型什么时候用。三者共用同一套约定：数据存本地 `$DSH_HOME/<插件名>/`，每次写入都有不可变的版本快照，可回滚（回滚本身也是一个新版本）。
 
+## 界面与产物预览
+
+| `dsh-whiteboards` · 无限画布白板（13 工具） | `dsh-sheets` · 电子表格与图表（16 工具） |
+| :---: | :---: |
+| ![白板画布预览](./docs/screenshots/01-whiteboards.png) | ![表格公式与图表预览](./docs/screenshots/02-sheets.png) |
+
+| `dsh-data` · 可追溯 SQL 查询与认证指标看板（13 工具） |
+| :---: |
+| ![数据看板与 SQL 溯源预览](./docs/screenshots/03-data-dashboard.png) |
+
 ## 功能
 
 ### dsh-whiteboards（白板）
