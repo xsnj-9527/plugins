@@ -1,0 +1,44 @@
+{
+  "name": "docs-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Word .docx and PDF: edit .docx without breaking formatting, and let a vision model actually see scanned PDF pages",
+  "type": "module",
+  "bin": {
+    "docs-mcp": "bin/docs-mcp.js"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./core": "./src/core/document.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/docs-mcp.js",
+    "test": "node test/run-all.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "docx",
+    "word",
+    "pdf",
+    "ooxml",
+    "ai-agent",
+    "tool-use"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@napi-rs/canvas": "^1.0.9",
+    "pdfjs-dist": "^6.3.289",
+    "zod": "^4.6.4"
+  }
+}
