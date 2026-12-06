@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "表格",
+    "description": "多工作表表格：公式、格式、下拉菜单、改动记录，可导出 .xlsx / CSV；一句话生成，侧栏面板里直接编辑。",
+    "detail": "docs/DETAIL.md"
+  }
+}

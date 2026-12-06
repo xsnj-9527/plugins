@@ -1,0 +1,7 @@
+# dsh-whiteboards bundle patch.
+# One host-level row: the tools are registered into the global tool layer, so
+# every agent preset sees them (scoped registrations shadow globals, not the
+# other way around).
+- insert:
+    - id: whiteboards
+      name: dsh-whiteboards

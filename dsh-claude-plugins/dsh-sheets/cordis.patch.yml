@@ -1,0 +1,6 @@
+# dsh-sheets bundle patch.
+# Host-level row: the sheet tools register into the global tool layer, and the
+# same package carries the sidebar panel's client half.
+- insert:
+    - id: sheets
+      name: dsh-sheets

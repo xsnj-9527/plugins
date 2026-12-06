@@ -1,0 +1,55 @@
+{
+  "name": "dsh-sheets",
+  "version": "0.2.1",
+  "description": "Spreadsheets for DeepSeek Harness (Claude Sheets style): multi-sheet tables, 110 Excel-compatible functions, conditional formatting, checkboxes, comments, charts, CSV/xlsx import, tracked changes, version restore, and .xlsx/CSV/HTML export.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test/schema.mjs && node test/smoke.mjs && node test/formula.mjs && node test/features.mjs && node test/host-ui.mjs && node test/client-slots.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "author": "Church Zheng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xsnj-9527/dsh-claude-plugins.git",
+    "directory": "dsh-sheets"
+  },
+  "homepage": "https://github.com/xsnj-9527/dsh-claude-plugins/tree/main/dsh-sheets"
+}

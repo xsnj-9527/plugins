@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "数据",
+    "description": "仪表盘：连接 CSV / JSON / SQLite / HTTP 或已查询的行，生成认证指标、图表与数据故事，支持刷新和版本回滚，可导出本地 HTML。",
+    "detail": "docs/DETAIL.md"
+  }
+}

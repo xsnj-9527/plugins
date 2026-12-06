@@ -1,0 +1,56 @@
+{
+  "name": "dsh-data",
+  "version": "0.2.1",
+  "description": "Dashboards for DeepSeek Harness (Claude Data style): load CSV/JSON/SQLite/HTTP/MCP-ingested rows, run queries, build certified KPI cards and charts, write a sourced data story, refresh and roll back, export a self-contained HTML report.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "examples",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test/schema.mjs && node test/query.mjs && node test/smoke.mjs && node test/features.mjs && node test/host-ui.mjs && node test/client-slots.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "author": "Church Zheng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xsnj-9527/dsh-claude-plugins.git",
+    "directory": "dsh-data"
+  },
+  "homepage": "https://github.com/xsnj-9527/dsh-claude-plugins/tree/main/dsh-data"
+}

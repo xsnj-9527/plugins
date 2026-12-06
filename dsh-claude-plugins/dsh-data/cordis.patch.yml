@@ -1,0 +1,6 @@
+# dsh-data bundle patch.
+# Host-level row: dashboard tools register into the global tool layer, and the
+# same package carries the sidebar panel's client half.
+- insert:
+    - id: dsh-data
+      name: dsh-data
