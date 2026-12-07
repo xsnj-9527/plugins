@@ -1,0 +1,8 @@
+{
+  "name": "agent-desk",
+  "description": "Design system + page iron-rules for agent app desktop front-ends (chat, plans, approvals, automations, skills & plugins, artifacts). Distilled from mainstream agent UIs and hardened product constraints.",
+  "version": "1.2.0",
+  "author": {
+    "name": "Zheng"
+  }
+}

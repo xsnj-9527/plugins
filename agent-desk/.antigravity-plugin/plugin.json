@@ -1,0 +1,24 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-desk",
+  "displayName": "Agent Desk",
+  "version": "1.2.0",
+  "description": "Design system + page iron-rules for agent app desktop front-ends (chat, plans, approvals, automations, skills & plugins, artifacts). Distilled from mainstream agent UIs and hardened product constraints.",
+  "suggestedPrompts": [
+    "用 Agent Desk 给我的 agent 应用设计桌面端界面",
+    "按 Agent Desk 铁律做一个带自动化和设置外观的工作台",
+    "帮我设计带审批卡、计划清单和按时问候的任务界面"
+  ],
+  "author": {
+    "name": "Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent",
+    "ai",
+    "desktop",
+    "chat-ui",
+    "design-system",
+    "frontend"
+  ]
+}

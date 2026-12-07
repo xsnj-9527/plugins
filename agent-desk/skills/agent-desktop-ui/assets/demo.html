@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Desk · 示例</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Fraunces:opsz,wght@9..144,300&family=Inter:wght@400;500&family=JetBrains+Mono&family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .doc { font: var(--fs-read)/1.7 var(--font-reading); max-width: 620px; }
+  .doc h1 { font: var(--display-weight) 32px/1.15 var(--font-display); letter-spacing: -.02em; margin: 0 0 var(--s2); }
+  .doc table { width: 100%; border-collapse: collapse; font: var(--fs-13)/1.4 var(--font-ui); margin: var(--s5) 0; }
+  .doc th, .doc td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .doc th { color: var(--ink-3); font-weight: 500; }
+  .doc .bar { height: 6px; border-radius: 3px; background: var(--accent); opacity: .8; }
+  .mark { width: 120px; height: 120px; margin: var(--s6) 0; }
+  html[data-font="system"] { --font-display: var(--font-ui); --font-reading: var(--font-ui); }
+</style>
+</head>
+<body>
+<div class="desk" id="desk" data-sidebar="open" data-panel="closed">
+
+  <aside class="side" aria-label="对话">
+    <div class="side__head">
+      <button class="btn btn--ghost" id="toggleSide" aria-label="折叠侧栏" title="折叠侧栏  ⌘\" type="button">侧栏</button>
+      <span class="side__brand">Atelier</span>
+    </div>
+    <button class="btn btn--line side__new" id="newTask" type="button"><span class="side__nav-glyph" aria-hidden="true">＋</span><span class="side__new-label">新对话</span></button>
+    <div class="side__nav">
+      <button class="side__nav-btn" id="openAutomations" type="button" title="自动化">
+        <span class="side__nav-glyph" aria-hidden="true">自</span>
+        <span class="side__nav-label">自动化</span>
+      </button>
+      <button class="side__nav-btn" id="openSkills" type="button" title="技能与插件">
+        <span class="side__nav-glyph" aria-hidden="true">技</span>
+        <span class="side__nav-label">技能与插件</span>
+      </button>
+    </div>
+    <div class="side__list" role="list">
+      <button class="task-item" aria-current="true" id="curTask" type="button"><span class="task-item__title" id="curTitle">新对话</span><span class="spin" id="curSpin" hidden></span></button>
+      <button class="task-item" type="button"><span class="task-item__title">整理十二月账单</span></button>
+      <button class="task-item" type="button"><span class="task-item__title">竞品落地页抓取</span><span class="spin" aria-label="进行中"></span></button>
+      <button class="task-item" type="button"><span class="task-item__title">周报草稿</span></button>
+      <button class="task-item" type="button"><span class="task-item__title">同步日历</span></button>
+      <button class="task-item" type="button"><span class="task-item__title">读书笔记归档</span></button>
+    </div>
+    <div class="side__foot">
+      <button class="side__foot-btn" id="openSettings" type="button" title="设置 ⌘,">
+        <span class="side__nav-glyph" aria-hidden="true">设</span>
+        <span class="side__foot-label">设置</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span class="topbar__title" id="topTitle">新对话</span>
+    </header>
+
+    <div class="thread" id="thread" role="region" aria-label="对话" tabindex="0">
+      <div class="thread__inner" id="log" role="log" aria-relevant="additions">
+        <section class="hello" id="hello">
+          <h1 class="hello__title" id="helloTitle">早上好，我们要构建什么？</h1>
+          <div class="suggest">
+            <button class="suggest__item" type="button" data-prompt="调研三家咖啡豆订阅服务，做一份对比报告">做一份对比报告</button>
+            <button class="suggest__item" type="button" data-prompt="调研三家咖啡豆订阅服务，做一份对比报告">整理一个文件夹</button>
+            <button class="suggest__item" type="button" data-prompt="调研三家咖啡豆订阅服务，做一份对比报告">盯一个价格</button>
+            <button class="suggest__item" type="button" data-prompt="调研三家咖啡豆订阅服务，做一份对比报告">起草一封邮件</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="jump" id="jump"><button class="btn" type="button">↓ 回到最新</button></div>
+
+    <div class="dock">
+      <div id="approvalSlot"></div>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="input">交给我一件事</label>
+        <textarea id="input" rows="1" placeholder="交给我一件事"></textarea>
+        <div class="composer__bar">
+          <button type="button" class="btn btn--ghost">文件</button>
+          <button class="send" id="send" type="submit" aria-label="发送">
+            <svg class="ico i-send" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+            <svg class="ico i-stop" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <aside class="panel" aria-label="产物">
+    <div class="panel__head">
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" type="button">预览</button><button role="tab" aria-selected="false" type="button">源文件</button></div>
+      <span class="topbar__spacer"></span>
+      <button class="btn btn--ghost" type="button">复制</button>
+      <button class="btn btn--ghost" id="closePanel" type="button">关闭</button>
+    </div>
+    <div class="panel__body" id="panelBody"></div>
+  </aside>
+</div>
+
+<!-- Automations -->
+<div class="sheet" id="autoSheet" data-open="false" role="dialog" aria-modal="true" aria-label="自动化">
+  <div class="sheet__box">
+    <div class="sheet__head">
+      <span class="sheet__title">自动化</span>
+      <span class="topbar__spacer"></span>
+      <button class="btn btn--line" id="autoNew" type="button">新建</button>
+      <button class="btn btn--ghost" data-close-sheet type="button">关闭</button>
+    </div>
+    <div class="sheet__body" id="autoBody"></div>
+  </div>
+</div>
+
+<!-- Skills & plugins -->
+<div class="sheet" id="skillsSheet" data-open="false" role="dialog" aria-modal="true" aria-label="技能与插件">
+  <div class="sheet__box">
+    <div class="sheet__head">
+      <span class="sheet__title">技能与插件</span>
+      <span class="topbar__spacer"></span>
+      <button class="btn btn--ghost" data-close-sheet type="button">关闭</button>
+    </div>
+    <div class="sheet__body">
+      <div class="skill-list">
+        <div class="skill-row"><div><b>agent-desktop-ui</b><span>Skill · 桌面前端铁律</span></div><span>内置</span></div>
+        <div class="skill-row"><div><b>local-tools</b><span>Plugin · 本地工具桥</span></div><label class="field field--row" style="margin:0"><input type="checkbox" class="switch" checked aria-label="启用"></label></div>
+        <div class="skill-row"><div><b>browser-preview</b><span>Plugin · 预览</span></div><label class="field field--row" style="margin:0"><input type="checkbox" class="switch" aria-label="启用"></label></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Command palette -->
+<div class="cmdk" id="cmdk" data-open="false" role="dialog" aria-label="命令面板">
+  <div class="cmdk__box">
+    <input placeholder="搜索任务或执行命令…" role="combobox" aria-expanded="true">
+    <div data-list role="listbox" style="padding-bottom:8px"></div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="settings" id="settings" data-open="false" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="settings__box">
+    <nav class="settings__nav" role="tablist" aria-label="设置分类">
+      <h2 class="settings__title" id="setTitle">设置</h2>
+      <button role="tab" aria-selected="true" data-pane="look" type="button">外观</button>
+      <button role="tab" aria-selected="false" data-pane="model" type="button">模型</button>
+      <button role="tab" aria-selected="false" data-pane="perm" type="button">权限</button>
+      <button role="tab" aria-selected="false" data-pane="lang" type="button">语言</button>
+      <button role="tab" aria-selected="false" data-pane="keys" type="button">快捷键</button>
+    </nav>
+    <div class="settings__body">
+      <button class="btn btn--ghost settings__close" id="closeSettings" type="button">关闭</button>
+
+      <section data-pane-id="look">
+        <div class="field"><span class="field__label">外观</span>
+          <div class="seg" role="radiogroup" aria-label="外观">
+            <button role="radio" aria-checked="true" data-appear="light" type="button">浅色</button>
+            <button role="radio" aria-checked="false" data-appear="dark" type="button">深色</button>
+            <button role="radio" aria-checked="false" data-appear="system" type="button">跟随系统</button>
+          </div>
+        </div>
+        <div class="field"><span class="field__label">字体</span>
+          <div class="seg" role="radiogroup" aria-label="字体">
+            <button role="radio" aria-checked="true" data-font="serif" type="button">衬线</button>
+            <button role="radio" aria-checked="false" data-font="system" type="button">系统字体</button>
+          </div>
+        </div>
+        <div class="field"><span class="field__label">应用图标配色</span>
+          <div class="icon-mixer">
+            <div class="icon-mixer__preview"><div class="icon-mixer__mark" id="iconMark"></div></div>
+            <div>
+              <div class="icon-mixer__row"><span>主色</span><input id="iconInk" type="color" value="#1F1B16"></div>
+              <div class="icon-mixer__row"><span>阴影</span><input id="iconShadow" type="color" value="#8A7E6E"></div>
+              <button type="button" class="btn btn--line" id="iconRestore">恢复默认</button>
+            </div>
+          </div>
+        </div>
+        <div class="field"><span class="field__label">气质方案（正式产品只保留一套）</span>
+          <div class="seg" role="radiogroup" aria-label="气质方案">
+            <button role="radio" aria-checked="true" data-theme-set="studio" type="button">Studio</button>
+            <button role="radio" aria-checked="false" data-theme-set="paper" type="button">Paper</button>
+            <button role="radio" aria-checked="false" data-theme-set="workbench" type="button">Workbench</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-pane-id="model" hidden>
+        <label class="field"><span class="field__label">服务商</span>
+          <select class="input"><option>Anthropic</option><option>OpenAI</option><option>Google</option><option>本地 · Ollama</option><option>自定义（OpenAI 兼容）</option></select></label>
+        <label class="field"><span class="field__label">模型</span>
+          <select class="input"><option>默认</option><option>快速</option><option>深度推理</option></select></label>
+        <label class="field"><span class="field__label">API Key</span><input class="input" type="password" placeholder="sk-…" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Base URL</span><input class="input" placeholder="https://api.example.com/v1"></label>
+        <div class="field"><span class="field__label">上下文用量</span><span class="field__value">12%</span></div>
+      </section>
+
+      <section data-pane-id="perm" hidden>
+        <div class="field"><span class="field__label">自主度</span>
+          <div class="seg" role="radiogroup" aria-label="自主度">
+            <button role="radio" aria-checked="true" type="button">先问我</button>
+            <button role="radio" aria-checked="false" type="button">本任务内自动</button>
+            <button role="radio" aria-checked="false" type="button">全自动</button>
+          </div></div>
+        <label class="field field--row"><span class="field__label">写入文件前确认</span><input type="checkbox" class="switch" checked></label>
+        <label class="field field--row"><span class="field__label">外发和付款前确认</span><input type="checkbox" class="switch" checked disabled></label>
+      </section>
+
+      <section data-pane-id="lang" hidden>
+        <div class="field"><span class="field__label">界面语言</span>
+          <div class="seg" role="radiogroup" aria-label="界面语言">
+            <button role="radio" aria-checked="true" type="button">中文</button>
+            <button role="radio" aria-checked="false" type="button">English</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-pane-id="keys" hidden>
+        <div class="field field--row"><span class="field__label">搜索 / 命令</span><span class="kbd">⌘K</span></div>
+        <div class="field field--row"><span class="field__label">折叠侧栏</span><span class="kbd">⌘\</span></div>
+        <div class="field field--row"><span class="field__label">产物面板</span><span class="kbd">⌘]</span></div>
+        <div class="field field--row"><span class="field__label">设置</span><span class="kbd">⌘,</span></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { streamText, stickyScroll, bindCollapsibles, commandPalette, toast, setSendMode, stopwatch, reduced } from "./agent-desk.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const desk = $("#desk"), log = $("#log"), thread = $("#thread"), send = $("#send");
+const scroller = stickyScroll(thread, $("#jump"));
+bindCollapsibles();
+const wait = (ms) => new Promise((r) => setTimeout(r, reduced() ? Math.min(ms, 60) : ms));
+let aborter = null;
+
+function greetingForTokyo() {
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }).format(new Date()));
+  if (h >= 5 && h <= 10) return "早上好，我们要构建什么？";
+  if (h >= 11 && h <= 12) return "中午好，我们要构建什么？";
+  if (h >= 13 && h <= 17) return "下午好，我们要构建什么？";
+  return "晚上好，我们要构建什么？";
+}
+$("#helloTitle").textContent = greetingForTokyo();
+
+/* ---- settings ---- */
+const settings = $("#settings"); let setReturn = null;
+const openSettings = (pane) => {
+  setReturn = document.activeElement; settings.dataset.open = "true";
+  if (pane) {
+    const t = settings.querySelector(`[data-pane="${pane}"]`);
+    if (t) t.click();
+  }
+  setTimeout(() => $('.settings__nav [aria-selected="true"]').focus(), 10);
+};
+const closeSettings = () => { settings.dataset.open = "false"; setReturn?.focus?.(); };
+$("#openSettings").onclick = () => openSettings();
+$("#closeSettings").onclick = closeSettings;
+settings.addEventListener("click", (e) => { if (e.target === settings) closeSettings(); });
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === ",") { e.preventDefault(); openSettings(); }
+  if (e.key === "Escape" && settings.dataset.open === "true") closeSettings();
+});
+settings.querySelectorAll("[data-pane]").forEach((t) => t.onclick = () => {
+  settings.querySelectorAll("[data-pane]").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+  settings.querySelectorAll("[data-pane-id]").forEach((p) => p.hidden = p.dataset.paneId !== t.dataset.pane);
+});
+settings.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () =>
+  g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b))))));
+
+function applyAppear(mode) {
+  $$("[data-appear]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.appear === mode)));
+  if (mode === "dark") document.documentElement.dataset.theme = "workbench";
+  else if (mode === "light") {
+    if (document.documentElement.dataset.theme === "workbench") document.documentElement.dataset.theme = "studio";
+  } else {
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "workbench" : (document.documentElement.dataset.theme === "workbench" ? "studio" : document.documentElement.dataset.theme || "studio");
+  }
+}
+$$("[data-appear]").forEach((b) => b.addEventListener("click", () => applyAppear(b.dataset.appear)));
+$$("[data-font]").forEach((b) => b.addEventListener("click", () => {
+  document.documentElement.dataset.font = b.dataset.font;
+}));
+$$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => {
+  document.documentElement.dataset.theme = b.dataset.themeSet;
+}));
+
+const ink = $("#iconInk"), shadow = $("#iconShadow"), mark = $("#iconMark");
+const syncIcon = () => {
+  document.documentElement.style.setProperty("--icon-ink", ink.value);
+  document.documentElement.style.setProperty("--icon-shadow", shadow.value);
+};
+ink.oninput = shadow.oninput = syncIcon; syncIcon();
+$("#iconRestore").onclick = () => { ink.value = "#1F1B16"; shadow.value = "#8A7E6E"; syncIcon(); };
+
+/* ---- sheets ---- */
+function bindSheet(el) {
+  const open = () => { el.dataset.open = "true"; };
+  const close = () => { el.dataset.open = "false"; };
+  el.addEventListener("click", (e) => { if (e.target === el) close(); });
+  el.querySelectorAll("[data-close-sheet]").forEach((b) => b.onclick = close);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && el.dataset.open === "true") close(); });
+  return { open, close };
+}
+const autoSheet = bindSheet($("#autoSheet"));
+const skillsSheet = bindSheet($("#skillsSheet"));
+
+function renderAutoList() {
+  $("#autoBody").innerHTML = `<div class="auto-list">
+    <button class="auto-row" type="button" data-edit="morning"><div><b>晨间收集</b><span class="auto-trigger">每天 09:00</span></div><input type="checkbox" class="switch" checked onclick="event.stopPropagation()"></button>
+    <button class="auto-row" type="button" data-edit="price"><div><b>价格提醒</b><span class="auto-trigger">网页变动</span></div><input type="checkbox" class="switch" onclick="event.stopPropagation()"></button>
+  </div>`;
+  $$("[data-edit]", $("#autoBody")).forEach((b) => b.onclick = () => renderAutoForm(b.dataset.edit));
+}
+function renderAutoForm(id) {
+  const title = id === "price" ? "价格提醒" : id === "new" ? "" : "晨间收集";
+  const trigger = id === "price" ? "网页变动" : "每天 09:00";
+  $("#autoBody").innerHTML = `<form class="auto-form" id="autoForm">
+    <label class="field"><span class="field__label">名称</span><input class="input" name="name" value="${title}" required></label>
+    <label class="field"><span class="field__label">触发</span><input class="input" name="trigger" value="${trigger}" required></label>
+    <label class="field"><span class="field__label">要做的事</span><textarea class="input" name="todo" style="height:88px;padding:10px 12px" placeholder="描述自动化要完成的事">${id === "new" ? "" : "打开相关页面并汇总变化"}</textarea></label>
+    <label class="field field--row"><span class="field__label">启用</span><input type="checkbox" class="switch" name="on" ${id === "price" ? "" : "checked"}></label>
+    <div class="auto-form__actions">
+      <button type="button" class="btn btn--ghost" id="autoBack">返回</button>
+      <button type="submit" class="btn btn--primary">保存</button>
+    </div>
+  </form>`;
+  $("#autoBack").onclick = renderAutoList;
+  $("#autoForm").onsubmit = (e) => { e.preventDefault(); toast($("#toast"), "已保存"); renderAutoList(); };
+}
+$("#openAutomations").onclick = () => { renderAutoList(); autoSheet.open(); };
+$("#autoNew").onclick = () => renderAutoForm("new");
+$("#openSkills").onclick = () => skillsSheet.open();
+
+/* ---- sidebar / panel ---- */
+const toggleSide = () => desk.dataset.sidebar = desk.dataset.sidebar === "open" ? "collapsed" : "open";
+$("#toggleSide").onclick = toggleSide;
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "\\") toggleSide();
+  if ((e.metaKey || e.ctrlKey) && e.key === "]") {
+    e.preventDefault();
+    if (desk.dataset.panel === "open") desk.dataset.panel = "closed";
+    else { if (!$("#panelBody").innerHTML.trim()) openPanel(); else desk.dataset.panel = "open"; }
+  }
+});
+$("#closePanel").onclick = () => desk.dataset.panel = "closed";
+$("#newTask").onclick = () => location.reload();
+
+/* ---- command palette ---- */
+const cmd = commandPalette($("#cmdk"), [
+  { group: "最近", label: "整理十二月账单", run: () => toast($("#toast"), "打开：整理十二月账单") },
+  { group: "最近", label: "竞品落地页抓取", run: () => toast($("#toast"), "打开：竞品落地页抓取") },
+  { group: "操作", label: "新对话", kbd: "⌘N", run: () => location.reload() },
+  { group: "操作", label: "停止所有运行中的任务", kbd: "⌘.", run: () => toast($("#toast"), "已停止 2 个任务") },
+  { group: "操作", label: "折叠侧栏", kbd: "⌘\\", run: toggleSide },
+  { group: "操作", label: "产物面板", kbd: "⌘]", run: () => { if (!$("#panelBody").innerHTML.trim()) openPanel(); else desk.dataset.panel = desk.dataset.panel === "open" ? "closed" : "open"; } },
+  { group: "操作", label: "设置", kbd: "⌘,", run: () => openSettings() },
+  { group: "操作", label: "自动化", run: () => { renderAutoList(); autoSheet.open(); } },
+  { group: "操作", label: "技能与插件", run: () => skillsSheet.open() },
+]);
+
+/* ---- helpers ---- */
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const ICON = {
+  search: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="4"/><path d="m10 10 3 3"/></svg>',
+  read: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>',
+  run: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m4 5 3 3-3 3M8.5 11H12"/></svg>',
+  write: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13h3l7-7-3-3-7 7z"/></svg>',
+  chev: '<svg class="ico chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 4 4 4-4 4"/></svg>',
+};
+
+function userMsg(text) {
+  const m = el(`<div class="msg msg--user enter"><div class="msg__body"></div></div>`);
+  m.firstElementChild.textContent = text; log.appendChild(m); scroller.anchor(m); return m;
+}
+function trace() {
+  const t = el(`<div class="trace enter" data-collapsed="false">
+     <div class="trace__head" aria-expanded="true">${ICON.chev}<span class="shimmer" data-label>正在理解任务</span></div>
+     <div class="trace__body"><div data-rows></div></div></div>`);
+  log.appendChild(t); return t;
+}
+async function toolRow(tr, icon, verb, obj, ms, state = "done") {
+  const r = el(`<div class="tool enter" data-state="running">${ICON[icon]}<span class="tool__verb shimmer">${verb}中</span><span class="tool__obj">${obj}</span></div>`);
+  $("[data-rows]", tr).appendChild(r);
+  await wait(ms);
+  const v = $(".tool__verb", r); v.classList.remove("shimmer");
+  r.dataset.state = state; v.textContent = state === "error" ? `${verb}失败` : `已${verb}`;
+  return r;
+}
+
+async function run(prompt) {
+  $("#hello")?.remove();
+  $("#curTitle").textContent = $("#topTitle").textContent = "咖啡豆订阅对比";
+  $("#curSpin").hidden = false;
+  userMsg(prompt);
+  setSendMode(send, "stop");
+  aborter = new AbortController();
+  const elapsed = stopwatch();
+
+  const tr = trace(); await wait(1200);
+  $("[data-label]", tr).textContent = "想好了一个计划";
+  $("[data-label]", tr).classList.remove("shimmer");
+  const plan = el(`<div class="card enter">
+    <div class="card__head"><span class="card__title">计划</span></div>
+    <div class="card__body"><ol class="steps">
+      <li class="step" data-step><span class="step__mark"></span><span class="step__text">搜索三家主流订阅</span></li>
+      <li class="step" data-step><span class="step__mark"></span><span class="step__text">读取各家定价页</span></li>
+      <li class="step" data-step><span class="step__mark"></span><span class="step__text">按每杯成本排序</span></li>
+      <li class="step" data-step><span class="step__mark"></span><span class="step__text">写入 report.md</span></li>
+    </ol></div>
+    <div class="card__foot"><button class="btn btn--ghost" type="button">改计划</button><button class="btn btn--primary" data-go type="button">按此执行</button></div></div>`);
+  log.appendChild(plan);
+  setSendMode(send, "send"); $("#curSpin").hidden = true;
+  await new Promise((r) => $("[data-go]", plan).onclick = r);
+  $(".card__foot", plan).remove();
+  setSendMode(send, "stop"); $("#curSpin").hidden = false;
+
+  const steps = [...plan.querySelectorAll("[data-step]")];
+  const go = (i, s) => { steps[i].dataset.state = s; };
+
+  const work = trace(); $("[data-label]", work).textContent = "执行中";
+  go(0, "running");
+  await toolRow(work, "search", "搜索", "咖啡豆 订阅 东京 价格 2026", 900);
+  await toolRow(work, "search", "搜索", "specialty coffee subscription review", 700);
+  go(0, "done");
+  go(1, "running");
+  await toolRow(work, "read", "读取", "blueroast.jp/pricing", 800);
+  await toolRow(work, "read", "读取", "kuroko-beans.com/plans", 650);
+  await toolRow(work, "read", "读取", "morningmill.co/subscribe", 600, "error");
+  await toolRow(work, "read", "读取", "web.archive.org/…/morningmill.co/subscribe", 700);
+  go(1, "done");
+  go(2, "running");
+  await toolRow(work, "run", "计算", "每杯成本 = 月费 ÷ (克数 ÷ 15g)", 600);
+  go(2, "done");
+  go(3, "running");
+
+  $("#curSpin").hidden = true; setSendMode(send, "send");
+  const ap = el(`<div class="approve enter" role="dialog" aria-labelledby="apq">
+     <div class="approve__q" id="apq" tabindex="-1">允许写入 report.md 吗？</div>
+     <div class="approve__code">~/Documents/atelier/report.md</div>
+     <div class="approve__row">
+       <div class="scope" role="group" aria-label="授权范围"><button aria-pressed="true" type="button">仅这次</button><button aria-pressed="false" type="button">本任务</button><button aria-pressed="false" type="button">总是</button></div>
+       <span class="topbar__spacer"></span>
+       <button class="btn btn--ghost" data-deny type="button">拒绝</button><button class="btn btn--primary" data-allow type="button">允许</button>
+     </div></div>`);
+  $("#approvalSlot").appendChild(ap); $("#apq").focus();
+  ap.querySelectorAll(".scope button").forEach((b) => b.onclick = () => ap.querySelectorAll(".scope button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))));
+  const ok = await new Promise((r) => { $("[data-allow]", ap).onclick = () => r(true); $("[data-deny]", ap).onclick = () => r(false); });
+  ap.remove(); setSendMode(send, "stop"); $("#curSpin").hidden = false;
+  await toolRow(work, "write", ok ? "写入" : "跳过写入", "report.md", ok ? 500 : 10, ok ? "done" : "denied");
+  go(3, "done");
+
+  const took = elapsed();
+  $("[data-label]", work).textContent = `用时 ${took}`;
+  $(".trace__head", work).setAttribute("aria-expanded", "false"); work.dataset.collapsed = "true";
+  $(".trace__head", tr).setAttribute("aria-expanded", "false"); tr.dataset.collapsed = "true";
+
+  const ans = el(`<div class="msg msg--agent enter"><div class="msg__body"><p data-p1></p><p data-p2></p></div></div>`);
+  log.appendChild(ans);
+  await streamText($("[data-p1]", ans), "黑子豆仓每杯约 ¥68，性价比最高。", { signal: aborter.signal });
+  await streamText($("[data-p2]", ans), "Blue Roast 更新鲜；Morning Mill 价格来自存档。", { signal: aborter.signal });
+  $("[data-p1]", ans).insertAdjacentHTML("beforeend", `<span class="cite" tabindex="0">kuroko-beans<span class="cite__pop"><b>黑子豆仓 · 订阅方案</b><i>月费 ¥1,800 · 按 15g/杯估算。</i></span></span>`);
+  $("[data-p2]", ans).insertAdjacentHTML("beforeend", `<span class="cite" tabindex="0">archive<span class="cite__pop"><b>Morning Mill · 存档 2026-11</b><i>来源可能过期，建议下单前再核对。</i></span></span>`);
+
+  const chip = el(`<button class="artifact-chip enter" type="button"><span class="artifact-chip__thumb">${ICON.read}</span><span><b>咖啡豆订阅对比</b></span></button>`);
+  log.appendChild(chip);
+  chip.onclick = openPanel; await wait(300); openPanel();
+
+  setSendMode(send, "send"); $("#curSpin").hidden = true;
+}
+
+function openPanel() {
+  $("#panelBody").innerHTML = `
+  <article class="doc">
+    <h1>三家咖啡豆订阅</h1>
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="52" cy="62" r="34" fill="var(--accent)" opacity=".85"/>
+      <rect x="64" y="20" width="40" height="40" fill="var(--ok)" opacity=".75"/>
+      <path d="M14 100 C40 70, 70 110, 108 84" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <text x="18" y="28" font-size="10" fill="var(--ink)" opacity=".55">beans</text>
+    </svg>
+    <table>
+      <tr><th>服务</th><th>月费</th><th>每杯</th><th style="width:34%"></th></tr>
+      <tr><td>黑子豆仓</td><td>¥1,800</td><td>¥68</td><td><div class="bar" style="width:60%"></div></td></tr>
+      <tr><td>Blue Roast</td><td>¥2,400</td><td>¥90</td><td><div class="bar" style="width:80%"></div></td></tr>
+      <tr><td>Morning Mill</td><td>¥2,600</td><td>¥98</td><td><div class="bar" style="width:88%"></div></td></tr>
+    </table>
+    <p>想省钱选黑子豆仓；想要最新鲜的烘焙选 Blue Roast。</p>
+  </article>`;
+  desk.dataset.panel = "open";
+}
+
+document.querySelectorAll(".suggest__item").forEach((b) => b.onclick = () => run(b.dataset.prompt));
+$("#composer").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (send.dataset.mode === "stop") { aborter?.abort(); setSendMode(send, "send"); toast($("#toast"), "已停止。已完成的步骤保留。"); return; }
+  const v = $("#input").value.trim() || "调研三家咖啡豆订阅服务，做一份对比报告";
+  $("#input").value = ""; run(v);
+});
+$("#input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
+$("#input").addEventListener("input", (e) => { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px"; });
+
+if (new URLSearchParams(location.search).has("autoplay")) {
+  run("调研三家咖啡豆订阅服务，做一份对比报告");
+  const clickWhen = (sel) => { const i = setInterval(() => { const b = document.querySelector(sel); if (b) { clearInterval(i); setTimeout(() => b.click(), 500); } }, 100); };
+  clickWhen("[data-go]"); if (!new URLSearchParams(location.search).has("hold")) clickWhen("[data-allow]");
+}
+const th = new URLSearchParams(location.search).get("theme");
+if (th) document.querySelector(`[data-theme-set="${th}"]`)?.click();
+if (new URLSearchParams(location.search).has("settings")) {
+  openSettings();
+  const pane = new URLSearchParams(location.search).get("settings");
+  if (pane) document.querySelector(`[data-pane="${pane}"]`)?.click();
+}
+</script>
+</body>
+</html>

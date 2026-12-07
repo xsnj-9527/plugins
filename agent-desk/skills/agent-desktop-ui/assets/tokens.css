@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Agent Desk · design tokens
+   Three themes, one structure. Pick ONE per product with
+   <html data-theme="studio|paper|workbench">. Never mix.
+     studio    默认。暖纸底 + 赤陶强调 + 衬线回复（正式产品只选一套气质）
+     paper     极简中性（Hark / ChatGPT 式）：颜色退后，内容和卡片说话
+     workbench 暗色工作台（Cursor 式）：高密度、开发者工具、长时间盯屏
+   Values are re-tuned design tokens — no proprietary fonts, marks, or brand colors copied.
+   Formal product: pick ONE theme; appearance mode (light/dark/system) lives in Settings.
+   ========================================================================== */
+
+:root,
+[data-theme="studio"] {
+  /* ---- surface ---- */
+  --bg:            #F6F2EA;   /* 暖纸底 */
+  --bg-sunk:       #EFE9DE;   /* 侧栏 / 下沉区 */
+  --surface:       #FFFDF8;   /* 卡片、输入框 */
+  --surface-2:     #FBF7F0;   /* 卡片内二级区 */
+  --overlay:       rgba(31, 27, 22, .32);
+
+  /* ---- ink: 层级靠同一墨色的透明度，不加新颜色 ---- */
+  --ink:           #1F1B16;
+  --ink-2:         rgba(31, 27, 22, .72);
+  --ink-3:         rgba(31, 27, 22, .52);
+  --ink-4:         rgba(31, 27, 22, .34);
+  --line:          rgba(31, 27, 22, .10);
+  --line-strong:   rgba(31, 27, 22, .18);
+  --fill-hover:    rgba(31, 27, 22, .05);
+  --fill-active:   rgba(31, 27, 22, .08);
+
+  /* ---- one accent only ---- */
+  --accent:        #B8572F;   /* 赤陶 */
+  --accent-hover:  #A04A26;
+  --accent-soft:   rgba(184, 87, 47, .10);
+  --on-accent:     #FFF8F2;
+
+  /* ---- status: 永远配图标 + 文字，不只靠颜色 ---- */
+  --ok:            #5E7A4A;   /* 橄榄 */
+  --warn:          #B8862F;   /* 赭黄 */
+  --err:           #A8402F;
+  --wait:          #B8572F;   /* 等待你 = 强调色 */
+
+  /* ---- type ---- */
+  --font-display:  "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-reading:  "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-ui:       "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-mono:     "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  --display-weight: 300;
+
+  /* ---- depth ---- */
+  --shadow-hair:   0 0 0 .5px var(--line-strong);
+  --shadow-card:   0 0 0 .5px var(--line-strong), 0 1px 2px rgba(31,27,22,.04), 0 4px 16px rgba(31,27,22,.035);
+  --shadow-float:  0 0 0 .5px var(--line-strong), 0 8px 24px rgba(31,27,22,.08), 0 24px 64px rgba(31,27,22,.08);
+  --texture:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+[data-theme="paper"] {
+  --bg: #FFFFFF; --bg-sunk: #F7F7F5; --surface: #FFFFFF; --surface-2: #F7F7F5;
+  --overlay: rgba(20,20,20,.28);
+  --ink: #141414; --ink-2: rgba(20,20,20,.70); --ink-3: rgba(20,20,20,.50); --ink-4: rgba(20,20,20,.32);
+  --line: rgba(20,20,20,.09); --line-strong: rgba(20,20,20,.14);
+  --fill-hover: rgba(20,20,20,.045); --fill-active: rgba(20,20,20,.08);
+  --accent: #141414; --accent-hover: #000; --accent-soft: rgba(20,20,20,.06); --on-accent: #fff;
+  --ok: #3F7A4F; --warn: #A3741C; --err: #B23A2E; --wait: #141414;
+  --font-display: "Fraunces", "Noto Serif SC", Georgia, serif;
+  --font-reading: var(--font-ui);
+  --display-weight: 300;
+  --shadow-card: inset 0 0 0 1px var(--line);           /* Hark：1px 内描边代替阴影 */
+  --shadow-float: inset 0 0 0 1px var(--line), 0 2px 6px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06), 0 32px 80px rgba(0,0,0,.06);
+  --texture: none;
+  color-scheme: light;
+}
+
+[data-theme="workbench"] {
+  --bg: #15130F; --bg-sunk: #100F0C; --surface: #1C1A16; --surface-2: #23211C;
+  --overlay: rgba(0,0,0,.5);
+  --ink: #EDE9E1; --ink-2: rgba(237,233,225,.74); --ink-3: rgba(237,233,225,.52); --ink-4: rgba(237,233,225,.32);
+  --line: rgba(237,233,225,.08); --line-strong: rgba(237,233,225,.14);
+  --fill-hover: rgba(237,233,225,.05); --fill-active: rgba(237,233,225,.09);
+  --accent: #E0703A; --accent-hover: #EE8450; --accent-soft: rgba(224,112,58,.14); --on-accent: #1A0F08;
+  --ok: #8FAE6E; --warn: #D9A84A; --err: #E06A55; --wait: #E0703A;
+  --font-display: "Newsreader", "Noto Serif SC", Georgia, serif;
+  --font-reading: var(--font-ui);
+  --display-weight: 300;
+  --shadow-card: 0 0 0 .5px var(--line-strong);
+  --shadow-float: 0 0 0 .5px var(--line-strong), 0 16px 48px rgba(0,0,0,.45);
+  --texture: none;
+  color-scheme: dark;
+}
+
+/* ---- shared scale (all themes) ---- */
+:root {
+  /* type scale — UI 小而密，阅读区宽松 */
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px;
+  --fs-read: 16px; --lh-read: 1.65;      /* Claude: 16/26 */
+  --fs-h3: 18px; --fs-h2: 24px; --fs-hero: 40px;  /* 空状态问候语 */
+  --lh-ui: 1.45;
+
+  /* layout — 实测区间：侧栏 240–290，对话列 570–768 */
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 52px;
+  --thread-max: 720px;
+  --panel-w: 44%;          /* 产物面板 */
+  --panel-min: 360px;
+  --panel-max: 880px;
+  --topbar-h: 48px;
+
+  /* radius — 容器大、内件小、按钮胶囊 */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-composer: 22px; --r-pill: 999px;
+
+  /* spacing (4pt) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  /* motion — 见 SKILL.md §5 */
+  --dur-micro: 120ms;    /* hover、按下、勾选 */
+  --dur-base: 240ms;     /* 卡片、行状态、弹层 */
+  --dur-panel: 320ms;    /* 侧栏、产物面板 */
+  --dur-large: 450ms;    /* 大块变形 */
+  --ease-out: cubic-bezier(.165, .84, .44, 1);
+  --ease-in: cubic-bezier(.3, 0, .8, .15);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --press-scale: .985;
+  --shimmer-period: 2.4s;
+  --stream-fade: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-micro: 0ms; --dur-base: 0ms; --dur-panel: 0ms; --dur-large: 0ms; --stream-fade: 0ms; --press-scale: 1; }
+}
