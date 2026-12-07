@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--rule);max-width:var(--max-width);margin:0 auto}
+  nav a{color:var(--ink);text-decoration:none;font-size:var(--fs-small);margin-left:1.5rem}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-gap);align-items:center;min-height:78vh}
+  .hero p{color:var(--ink-soft);max-width:22em;margin:1.5rem 0 2rem}
+  .art{aspect-ratio:4/3;position:relative}
+  .art svg{width:100%;height:100%}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .grid3>div{padding:2.5rem 2rem 2.5rem 0;border-right:1px solid var(--rule)}
+  .grid3>div+div{padding-left:2rem}.grid3>div:last-child{border-right:0}
+  .grid3 h3{margin:1rem 0 .5rem}
+  .grid3 p{color:var(--ink-soft);margin:0;font-size:var(--fs-small)}
+  @media (max-width:760px){.hero,.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--rule);padding:2rem 0}}
+</style>
+</head>
+<body class="paper-grain">
+<nav><strong style="font-family:var(--font-display);font-size:1.25rem">Atelier</strong><div><a href="#">作品</a><a href="#">笔记</a><a href="#">关于</a></div></nav>
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="overline" data-reveal>Vol. 01 — 秋</p>
+      <h1 data-reveal data-reveal-delay="1">把日子<br>过成一本书</h1>
+      <p data-reveal data-reveal-delay="2">慢一点，留白多一点。</p>
+      <a class="btn" href="#" data-reveal data-reveal-delay="3">开始阅读</a>
+    </div>
+    <div class="art" data-reveal="illo">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <circle cx="250" cy="130" r="80" fill="var(--terracotta)"/>
+        <rect x="110" y="150" width="120" height="120" fill="var(--ink)"/>
+        <path d="M40 260 C 140 200, 220 290, 370 60" stroke="var(--olive)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="330" cy="230" r="10" fill="var(--ochre)"/>
+      </svg>
+    </div>
+  </section>
+  <section class="section">
+    <div class="grid3">
+      <div data-reveal><span class="numeral">01</span><h3>记录</h3><p>一句话就够。</p></div>
+      <div data-reveal data-reveal-delay="1"><span class="numeral">02</span><h3>整理</h3><p>让线索自己浮现。</p></div>
+      <div data-reveal data-reveal-delay="2"><span class="numeral">03</span><h3>回看</h3><p>在某个周日的下午。</p></div>
+    </div>
+  </section>
+  <section class="section"><p class="quote" data-reveal>“少，但是更好。”</p></section>
+</main>
+<script src="motion.js"></script>
+</body>
+</html>

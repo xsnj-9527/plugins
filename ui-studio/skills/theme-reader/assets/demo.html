@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reader · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .hero-shot{max-width:720px;margin:56px auto 0;height:300px;border-radius:16px 16px 0 0;padding:20px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+  .hero-shot .side{display:grid;gap:10px;align-content:start}
+  .hero-shot .side i{height:10px;border-radius:5px;background:#EFE9DF}
+  .books{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .books i{aspect-ratio:2/3;border-radius:6px}
+  .float-a{position:absolute;left:4%;top:46%;width:220px;rotate:-5deg}
+  .float-b{position:absolute;right:3%;top:30%;width:200px;rotate:4deg}
+  .feat-panel{border-radius:24px;padding:36px;min-height:300px;position:relative}
+  .feat-panel .rd-shot{padding:18px;rotate:-3deg}
+  .feat-panel .rd-card{position:absolute;right:-18px;bottom:-22px;width:210px;rotate:5deg}
+  .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:560px;margin:40px auto 0}
+  .tiles i{width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+  .tweets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:56px 32px;height:520px}
+  .tweets>div{display:grid;gap:16px;align-content:start}
+  .tweets>div:nth-child(2){margin-top:48px}.tweets>div:nth-child(3){margin-top:-20px}.tweets>div:nth-child(4){margin-top:72px}
+  @media(max-width:760px){.float-a,.float-b{display:none}.tweets{grid-template-columns:1fr 1fr}.hero-shot{grid-template-columns:1fr}.hero-shot .side{display:none}}
+</style>
+</head>
+<body>
+<nav class="rd-nav"><div class="rd-container"><span style="display:flex;align-items:center;gap:28px"><a class="rd-logo" href="#">L</a><a href="#">书籍</a><a href="#">摘录</a><a href="#">阅读器</a></span><a class="rd-btn rd-btn--soft" href="#">登录</a></div></nav>
+
+<main class="rd-container">
+  <section class="rd-panel rd-panel--hero rd-center" style="margin-top:24px">
+    <h1 class="rd-h1" data-reveal>读过的书，<br>终于<mark class="rd-hl" data-draw>记得住</mark>了</h1>
+    <p class="rd-muted" data-reveal style="max-width:30em;margin:20px auto 32px">把散落各处的划线收在一起，每天温习五条。</p>
+    <a class="rd-btn" href="#" data-reveal>免费试用</a>
+    <div class="rd-shot hero-shot" data-reveal="panel">
+      <div class="side"><i style="width:80%"></i><i></i><i style="width:60%"></i><i style="width:70%"></i></div>
+      <div class="books"><i style="background:#E9B44C"></i><i style="background:#2F5D50"></i><i style="background:#D9695F"></i><i style="background:#3E4A61"></i><i style="background:#C9B79C"></i><i style="background:#8A3B2E"></i><i style="background:#F2D5B1"></i><i style="background:#5E7A55"></i></div>
+    </div>
+    <div class="rd-card float-a" data-float="-5" style="text-align:left">“我们读书，是为了知道自己<mark class="rd-hl">并不孤单</mark>。”<p class="rd-muted" style="margin:8px 0 0;font-size:12px">— 影子大地</p></div>
+    <div class="rd-card float-b" data-float="4" style="text-align:left">今日温习 <strong>5</strong> 条 · 连续 <strong>23</strong> 天</div>
+  </section>
+
+  <section class="rd-section rd-cols3 rd-center" data-reveal-group="90">
+    <div style="display:grid;justify-items:center;gap:14px"><span class="rd-tile rd-tile--orange"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg></span><h3 class="rd-h3">导入</h3><p class="rd-muted" style="margin:0">Kindle、网页、播客，一键汇总。</p></div>
+    <div style="display:grid;justify-items:center;gap:14px"><span class="rd-tile rd-tile--pink"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span><h3 class="rd-h3">温习</h3><p class="rd-muted" style="margin:0">每天几分钟，旧知识回到眼前。</p></div>
+    <div style="display:grid;justify-items:center;gap:14px"><span class="rd-tile rd-tile--sky"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><h3 class="rd-h3">记住</h3><p class="rd-muted" style="margin:0">真正属于你的，留下来。</p></div>
+  </section>
+
+  <section class="rd-row" style="padding-bottom:140px">
+    <div data-reveal><h2 class="rd-h2">一个地方，<em>所有</em>的划线</h2><p class="rd-muted">按书、按主题、按标签，想找哪句就找哪句。</p><a class="rd-link" href="#">了解更多</a></div>
+    <div class="feat-panel" style="background:var(--blush)" data-reveal="panel">
+      <div class="rd-shot"><p style="margin:0 0 8px;font-weight:500">《瓦尔登湖》</p><p class="rd-muted" style="margin:0;font-size:14px">我愿意深深地扎入生活，吮尽<mark class="rd-hl">生活的骨髓</mark>。</p></div>
+      <div class="rd-card" data-float="5">#自然 #独处</div>
+    </div>
+  </section>
+  <section class="rd-row rd-row--flip" style="padding-bottom:140px">
+    <div data-reveal><h2 class="rd-h2">每天五条，<em>刚好</em>够用</h2><p class="rd-muted">间隔重复，让好句子在合适的时候再出现。</p><a class="rd-link" href="#">怎么做到的</a></div>
+    <div class="feat-panel" style="background:var(--butter)" data-reveal="panel">
+      <div class="rd-shot" style="rotate:2deg"><p style="margin:0;font-size:14px">今日温习 · 3 / 5</p><p class="rd-h2" style="font-size:24px;margin-top:12px">“慢就是快。”</p></div>
+    </div>
+  </section>
+
+  <section class="rd-center">
+    <h2 class="rd-h2" data-reveal>和你常用的工具连在一起</h2>
+    <div class="tiles" data-reveal-group><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="rd-section">
+    <div class="rd-panel rd-panel--warm">
+      <h2 class="rd-h2 rd-center" style="color:#fff;padding-top:64px">读者们怎么说</h2>
+      <div class="tweets" data-reveal-group="90">
+        <div><div class="rd-card">终于不再丢失 Kindle 里的划线。</div><div class="rd-card">每天早上的五条，比咖啡还提神。</div></div>
+        <div><div class="rd-card">我用了三年，读书笔记第一次真的被用上。</div><div class="rd-card">设计得很克制，很舒服。</div></div>
+        <div><div class="rd-card">从播客里摘句子也行，惊喜。</div><div class="rd-card">温习功能是灵魂。</div></div>
+        <div><div class="rd-card">推荐给每个爱读书的人。</div><div class="rd-card">导出到笔记软件很顺。</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="motion.js"></script>
+</body>
+</html>

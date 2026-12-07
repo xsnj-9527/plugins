@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ui-studio",
+  "displayName": "UI Studio",
+  "version": "1.1.1",
+  "description": "Multi-theme front-end design studio: seven isolated visual systems (layout, imagery, scroll motion) distilled from Apple, Floema, Readwise, Gumroad, Terminal Industries, Abeto Messenger (cel-shaded 3D) and a warm editorial style.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "用 UI Studio 帮我挑一个主题，做一个产品介绍落地页",
+    "用 gallery 主题做一个作品集首页",
+    "列出 UI Studio 的所有主题，各适合什么",
+    "用 toon 主题做一个卡通渲染的 3D 产品首页"
+  ],
+  "author": {
+    "name": "Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "frontend",
+    "ui",
+    "themes",
+    "motion",
+    "landing-page",
+    "toon-shading",
+    "three.js"
+  ]
+}

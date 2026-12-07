@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showcase · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .quick{display:flex;justify-content:space-between;gap:12px;margin-top:40px;overflow-x:auto}
+  .quick a{display:grid;justify-items:center;gap:10px;font-size:12px;color:var(--ink);text-decoration:none;min-width:72px}
+  .quick i{width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,#E8E3DA,#CFC6B8)}
+  .hero-card{height:520px;display:grid;align-content:space-between;padding:48px;color:#F5F5F7;background:radial-gradient(120% 90% at 70% 100%,#4A4038 0%,#000 60%)}
+  .hero-card .sc-h1{font-size:48px}
+  .device{justify-self:center;width:180px;height:300px;border-radius:36px;background:linear-gradient(160deg,#C9B8A3,#7D6A57);box-shadow:inset 0 0 0 6px #2A2420}
+  .sc-progress{height:4px;width:120px;border-radius:2px;background:#D2D2D7;overflow:hidden;margin:20px auto 0}
+  .sc-progress i{display:block;height:100%;width:0;background:var(--ink)}
+  .line-card{padding:32px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+  .line-card .ph{width:110px;height:200px;border-radius:24px;margin:8px 0 12px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:48px;align-items:center}
+  .split .ph{aspect-ratio:1;border-radius:var(--radius-tile);background:linear-gradient(160deg,#EDE6DC,#C9BBA8)}
+  @media(max-width:734px){.split{grid-template-columns:1fr;padding:28px}.hero-card{padding:28px;height:460px}}
+</style>
+</head>
+<body>
+<nav class="sc-nav"><div class="sc-container"><strong>◐</strong><span style="display:flex;gap:28px"><a href="#">产品</a><a href="#">功能</a><a href="#">支持</a></span><span>⌕</span></div></nav>
+<div class="sc-strip">新品上市，现在订购可享免费刻字。 <a class="sc-link" href="#">了解更多</a></div>
+
+<section class="sc-band"><div class="sc-container">
+  <h1 class="sc-h1" data-reveal>Lumen</h1>
+  <div class="quick" data-reveal-group>
+    <a href="#"><i></i>Lumen Pro</a><a href="#"><i></i>Lumen</a><a href="#"><i></i>Lumen Mini</a><a href="#"><i></i>对比</a><a href="#"><i></i>配件</a><a href="#"><i></i>以旧换新</a>
+  </div>
+</div></section>
+
+<section class="sc-band" style="padding-top:0"><div class="sc-container">
+  <div class="sc-carousel" data-autoplay="5000">
+    <div class="sc-track sc-track--wide" style="grid-auto-columns:100%">
+      <article class="sc-card sc-card--dark hero-card"><div><p class="sc-eyebrow" style="color:#E3A06B">全新</p><h2 class="sc-h1">Lumen Pro</h2><p>光，刚刚好。</p></div><div class="device"></div><div style="display:flex;gap:12px"><a class="sc-btn" style="background:#fff;color:#000;border-color:#fff" href="#">了解更多</a><a class="sc-btn sc-btn--ghost" href="#">购买</a></div></article>
+      <article class="sc-card hero-card" style="background:radial-gradient(120% 90% at 30% 100%,#E7D9C6,#F5F5F7 60%);color:var(--ink)"><div><h2 class="sc-h1">Lumen Mini</h2><p class="sc-muted">口袋里的一束光。</p></div><div class="device" style="width:150px;height:250px"></div><div><a class="sc-btn" href="#">了解更多</a></div></article>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:16px"><div class="sc-progress"><i></i></div><button class="sc-round" data-pause aria-label="暂停">❚❚</button></div>
+  </div>
+</div></section>
+
+<section class="sc-band sc-band--alt"><div class="sc-container">
+  <h2 class="sc-h2" data-reveal>看看全系列。</h2>
+  <div class="sc-carousel">
+    <div class="sc-track" data-reveal-group>
+      <article class="sc-card line-card"><div class="ph" style="background:linear-gradient(160deg,#C9B8A3,#7D6A57)"></div><span class="sc-eyebrow">新</span><h3 class="sc-h3">Lumen Pro</h3><p class="sc-muted" style="margin:0">RMB 7999 起</p><a class="sc-btn" href="#">购买</a></article>
+      <article class="sc-card line-card"><div class="ph" style="background:linear-gradient(160deg,#E6DCCB,#B8A68E)"></div><span class="sc-eyebrow">&nbsp;</span><h3 class="sc-h3">Lumen</h3><p class="sc-muted" style="margin:0">RMB 5999 起</p><a class="sc-btn" href="#">购买</a></article>
+      <article class="sc-card line-card"><div class="ph" style="background:linear-gradient(160deg,#D9D2C5,#8E8A80)"></div><span class="sc-eyebrow">&nbsp;</span><h3 class="sc-h3">Lumen Mini</h3><p class="sc-muted" style="margin:0">RMB 3999 起</p><a class="sc-btn" href="#">购买</a></article>
+      <article class="sc-card line-card"><div class="ph" style="background:linear-gradient(160deg,#EFE7DA,#C4B49C)"></div><span class="sc-eyebrow">&nbsp;</span><h3 class="sc-h3">Lumen SE</h3><p class="sc-muted" style="margin:0">RMB 2999 起</p><a class="sc-btn" href="#">购买</a></article>
+      <article class="sc-card line-card"><div class="ph" style="background:linear-gradient(160deg,#DDD3C4,#9B8C78)"></div><span class="sc-eyebrow">&nbsp;</span><h3 class="sc-h3">Lumen Air</h3><p class="sc-muted" style="margin:0">RMB 4999 起</p><a class="sc-btn" href="#">购买</a></article>
+    </div>
+    <div class="sc-carousel-ctrl"><button class="sc-round" data-prev aria-label="上一张">‹</button><button class="sc-round" data-next aria-label="下一张">›</button></div>
+  </div>
+</div></section>
+
+<section class="sc-band"><div class="sc-container">
+  <h2 class="sc-h2" data-reveal>它懂你。</h2>
+  <div class="sc-card split" data-reveal>
+    <div class="sc-acc">
+      <details open><summary>随环境变化</summary><div class="sc-acc-body"><p class="sc-muted">白天清亮，夜里柔和。</p></div></details>
+      <details><summary>一触即达</summary><div class="sc-acc-body"><p class="sc-muted">常用的，永远在手边。</p></div></details>
+      <details><summary>安静续航</summary><div class="sc-acc-body"><p class="sc-muted">一次充电，陪你一周。</p></div></details>
+    </div>
+    <div class="ph"></div>
+  </div>
+  <p class="sc-foot" style="margin-top:48px">* 演示数据，仅用于展示版式。</p>
+</div></section>
+<script src="motion.js"></script>
+</body>
+</html>

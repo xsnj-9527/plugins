@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .hero{height:300vh;position:relative}
+  .hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+  .hero .layer{position:absolute;inset:0;transform-origin:50% 60%}
+  .hero .copy{position:absolute;left:0;right:0;bottom:12vh;z-index:2}
+  .hud{position:absolute;font:11px var(--mono);letter-spacing:.1em;color:var(--lime);text-transform:uppercase}
+  .statement{padding:28vh 0 16vh}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .vis-svg{width:100%;height:100%;background:var(--void)}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="tm-nav">
+  <a href="#" style="font-weight:500;letter-spacing:-.02em">▲ meridian</a>
+  <span class="tm-menu"><a href="#">系统</a><a href="#">行业</a><a href="#">资源</a></span>
+  <span class="tm-ctas"><a class="tm-btn tm-btn--lime" href="#">探索产品</a><a class="tm-btn tm-btn--white" href="#">预约演示</a><a class="tm-btn tm-btn--grey" href="#">联系我们</a></span>
+</nav>
+
+<section class="hero tm-void" data-scrub>
+  <div class="stage">
+    <!-- layer 0: "photoreal" stand-in (replace with 3D render / video) -->
+    <div class="layer" data-scrub-layer style="background:radial-gradient(80% 60% at 60% 70%,#6B4A2A 0%,#2A1E14 45%,#0A0A0A 80%)">
+      <svg viewBox="0 0 1200 700" style="width:100%;height:100%" preserveAspectRatio="xMidYMid slice"><g fill="#1A1410"><rect x="380" y="380" width="420" height="120"/><rect x="800" y="420" width="120" height="80"/></g><g fill="#E8A04A" opacity=".8"><circle cx="905" cy="470" r="6"/><circle cx="885" cy="470" r="6"/></g></svg>
+    </div>
+    <!-- layer 1: wireframe x-ray -->
+    <div class="layer" data-scrub-layer style="opacity:0">
+      <svg viewBox="0 0 1200 700" style="width:100%;height:100%" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#EDEDE8" stroke-width="1" opacity=".75">
+        <g opacity=".25"><path d="M0 520 L1200 520 M0 580 L1200 580 M0 640 L1200 640"/><path d="M200 700 L520 420 M600 700 L640 420 M1000 700 L760 420"/></g>
+        <rect x="380" y="380" width="420" height="120"/><rect x="800" y="420" width="120" height="80"/><path d="M380 380 L430 340 L850 340 L800 380 M850 340 L850 460"/>
+      </svg>
+      <span class="hud" style="left:62%;top:44%">CHECK-IN 14:34</span><span class="hud" style="left:30%;top:50%">TRK 44C-TM5</span>
+    </div>
+    <!-- layer 2: particle fog -->
+    <div class="layer" data-scrub-layer style="opacity:0;background:radial-gradient(circle at 30% 40%,rgba(237,237,232,.10),transparent 40%),radial-gradient(circle at 70% 60%,rgba(180,245,46,.08),transparent 35%),#0A0A0A"></div>
+    <div class="copy tm-container"><h1 class="tm-h1" data-type style="max-width:14ch">让每一座场站都像软件一样运行</h1></div>
+  </div>
+</section>
+
+<section class="tm-notch-tl" style="background:var(--paper);margin-top:-56px;position:relative">
+  <div class="statement tm-container tm-center">
+    <p class="tm-eyebrow">[ 客户 ]</p>
+    <h2 class="tm-h2" data-words style="max-width:16ch;margin:24px auto 72px">为你熟悉的品牌，管理背后的场站</h2>
+    <div class="tm-cells" style="--cols:5" data-reveal-group>
+      <div class="tm-mono">NORTHWIND</div><div class="tm-mono">KESTREL</div><div class="tm-mono">ARCADIA</div><div class="tm-mono">HALCYON</div><div class="tm-mono">VERTEX</div>
+      <div class="tm-mono">LUMEN</div><div class="tm-mono">ORBITAL</div><div class="tm-mono">SUMMIT</div><div class="tm-mono">PIER 9</div><div class="tm-mono">COBALT</div>
+    </div>
+  </div>
+
+  <div class="tm-container" style="padding:12vh 24px">
+    <p class="tm-eyebrow">[ 方案 ]</p>
+    <h2 class="tm-h2" data-words style="margin:20px 0 24px;max-width:18ch">今天先解决一个问题，<span class="tm-accent">按</span>你的节奏扩展。</h2>
+    <p data-wipe style="max-width:46ch;font-size:20px;margin:0 0 56px">从一个闸口开始，几周内上线；当你准备好，再把同样的系统复制到整个网络。</p>
+    <div class="cards" data-reveal-group>
+      <article class="tm-card"><span class="tm-mono">01 快速启动</span><div class="tm-media" style="background:linear-gradient(160deg,#C9C2B2,#8E8775)"></div><h3 class="tm-h3">一个闸口，两周上线</h3><a class="tm-btn tm-btn--white tm-btn--block" href="#">了解更多</a></article>
+      <article class="tm-card"><span class="tm-mono">02 单站扩展</span><div class="tm-media" style="background:linear-gradient(160deg,#B8B9AE,#7C7E72)"></div><h3 class="tm-h3">整座场站，一张实时地图</h3><a class="tm-btn tm-btn--white tm-btn--block" href="#">了解更多</a></article>
+      <article class="tm-card"><span class="tm-mono">03 企业网络</span><div class="tm-media" style="background:linear-gradient(160deg,#ADB3AB,#6E766D)"></div><h3 class="tm-h3">百个站点，一套系统</h3><a class="tm-btn tm-btn--white tm-btn--block" href="#">了解更多</a></article>
+    </div>
+  </div>
+
+  <div class="tm-container" style="padding:8vh 24px 16vh">
+    <p class="tm-eyebrow">[ 为什么 ]</p>
+    <h2 class="tm-h2" data-words style="margin:20px 0 8vh">场站操作系统</h2>
+    <div class="tm-pin">
+      <div>
+        <div class="tm-step"><span class="tm-mono">01</span><h3 class="tm-h3" style="font-size:32px">看得见</h3><p class="tm-muted">每一辆车、每一个泊位，实时在图上。</p></div>
+        <div class="tm-step"><span class="tm-mono">02</span><h3 class="tm-h3" style="font-size:32px">不排队</h3><p class="tm-muted">闸口自动识别，平均进场 90 秒。</p></div>
+        <div class="tm-step"><span class="tm-mono">03</span><h3 class="tm-h3" style="font-size:32px">算得清</h3><p class="tm-muted">每一分钟停留，都有对应的成本。</p></div>
+        <div class="tm-step"><span class="tm-mono">04</span><h3 class="tm-h3" style="font-size:32px">接得上</h3><p class="tm-muted">与现有的 TMS / WMS 直接对接。</p></div>
+      </div>
+      <div class="tm-visual tm-void" data-steps>
+        <svg class="vis-svg" viewBox="0 0 500 600" fill="none">
+          <g stroke="#EDEDE8" stroke-opacity=".18"><path d="M0 100H500M0 200H500M0 300H500M0 400H500M0 500H500M100 0V600M200 0V600M300 0V600M400 0V600"/></g>
+          <g stroke="#EDEDE8" stroke-opacity=".7"><rect x="60" y="140" width="120" height="60"/><rect x="300" y="380" width="140" height="60"/><rect x="260" y="160" width="80" height="40"/></g>
+          <path data-draw-path d="M40 560 C 120 480, 100 320, 200 300 S 360 250, 380 400 S 420 520, 470 480" stroke="#B4F52E" stroke-width="2.5"/>
+          <text x="210" y="290" fill="#B4F52E" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.2">ETA 02:14</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="tm-pine tm-notch-tl" style="padding:20vh 0 8vh;margin-top:-56px">
+  <div class="tm-container">
+    <h2 class="tm-h2" data-words style="max-width:14ch">未来的场站，从今天开始。</h2>
+    <a class="tm-btn tm-btn--ghost" href="#" style="margin-top:32px;color:#E8EFEA">预约演示 →</a>
+    <div style="display:flex;gap:80px;margin-top:14vh;font-size:14px;opacity:.8"><div style="display:grid;gap:8px"><span class="tm-mono tm-accent">技术</span><span>平台</span><span>集成</span></div><div style="display:grid;gap:8px"><span class="tm-mono tm-accent">公司</span><span>关于</span><span>招聘</span></div><div style="display:grid;gap:8px"><span class="tm-mono tm-accent">联系</span><span>hello@meridian.dev</span></div></div>
+  </div>
+</footer>
+<script src="motion.js"></script>
+</body>
+</html>

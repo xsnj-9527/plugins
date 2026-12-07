@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toon · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<style>
+  .nav{position:fixed;top:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;z-index:20;pointer-events:none}
+  .nav>*{pointer-events:auto}
+  .logo{font:800 20px/1 var(--font-display);text-transform:uppercase;color:var(--bubble);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;letter-spacing:.04em;text-decoration:none}
+  .nav .tn-btn{padding:10px 16px 13px;font-size:14px}
+
+  /* pinned hero: the planet turns as you scroll (3 screens) */
+  .hero{height:300vh;position:relative;background:var(--sky)}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  #toon{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+  .title{position:absolute;left:0;right:0;top:12vh;text-align:center;pointer-events:none;
+    opacity:calc(1 - var(--toon-p,0) * 3);transform:translateY(calc(var(--toon-p,0) * -60px))}
+  .title .tn-block{display:block}
+  .title .tn-block:nth-child(2){margin-top:-.08em}
+  .hud{position:absolute;left:4vw;bottom:6vh;max-width:360px;opacity:min(calc((var(--toon-p,0) - .3) * 5),calc((.72 - var(--toon-p,0)) * 5))}
+  .hud-2{left:auto;right:4vw;opacity:calc((var(--toon-p,0) - .72) * 5)}
+  .start{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);opacity:calc(1 - var(--toon-p,0) * 4)}
+  .fallback{display:none;position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(70vw,520px)}
+  .no-webgl .fallback{display:block}.no-webgl #toon{display:none}
+
+  section{padding:16vh 6vw}
+  .wrap{max-width:1080px;margin:0 auto}
+  .intro{text-align:center;max-width:760px;margin:0 auto}
+  .intro p{font-size:20px;color:var(--ink-2)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8vh}
+  .card{padding:28px 26px 34px}
+  .card svg{width:100%;height:150px;display:block;margin-bottom:14px}
+  .card h3{font:800 22px/1.1 var(--font-display);text-transform:uppercase;margin:0 0 8px}
+  .card p{margin:0;font-size:16px;color:var(--ink-2)}
+  .talk{background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+  .talk .tn-bubble{font-size:clamp(18px,2vw,24px);max-width:480px}
+  .talk svg{width:100%;max-width:380px;justify-self:center}
+  .cta{text-align:center}
+  .cta .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  footer{padding:6vh 6vw;border-top:var(--stroke) solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:820px){.cards,.talk{grid-template-columns:1fr}.hud,.hud-2{left:5vw;right:5vw;max-width:none}}
+</style>
+</head>
+<body>
+<div class="tn-loader" aria-hidden="true">
+  <div style="text-align:center">
+    <svg viewBox="0 0 84 60" fill="none" stroke="#3B3A38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9 Q4 5 9 5 L76 6 Q80 6 79 11 L78 52 Q78 56 73 55 L10 55 Q5 55 6 50 Z"/><path d="M7 9 L42 33 L77 9"/></svg>
+    <div class="tn-label" style="color:var(--line);margin-top:10px">Loading</div>
+  </div>
+</div>
+
+<nav class="nav"><a class="logo" href="#">Slow Post</a><a class="tn-btn" href="#cta">寄一封</a></nav>
+
+<header class="hero" data-toon-pin>
+  <div class="stage">
+    <!-- data-toon-preset: object | diorama | planet — or build your own subject with createToonStage() -->
+    <canvas id="toon" data-toon-preset="object" aria-label="一个卡通渲染的邮筒，随滚动缓缓转动"></canvas>
+    <svg class="fallback" viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="360" rx="150" ry="22" fill="#C5CCC1" stroke="#3B3A38" stroke-width="5"/>
+      <ellipse cx="200" cy="352" rx="70" ry="12" fill="#AAB5A8"/>
+      <g stroke="#3B3A38" stroke-width="6" stroke-linejoin="round">
+        <path d="M140 350 V170 Q140 110 200 110 Q260 110 260 170 V350Z" fill="#BE4630"/>
+        <path d="M214 112 Q260 118 260 170 V350 H222Z" fill="#963523" stroke="none"/>
+        <path d="M140 350 V170 Q140 110 200 110 Q260 110 260 170 V350Z" fill="none"/>
+        <rect x="165" y="180" width="70" height="12" rx="4" fill="#3B3A38"/>
+        <rect x="172" y="240" width="56" height="34" fill="#F7F6F1" stroke-width="4"/>
+        <g transform="rotate(-14 300 120)"><rect x="276" y="104" width="54" height="36" fill="#F2C244" stroke-width="4"/><path d="M276 104 L303 124 L330 104" fill="none" stroke-width="4"/></g>
+        <g transform="rotate(10 90 150)"><rect x="66" y="134" width="50" height="34" fill="#F7F6F1" stroke-width="4"/><path d="M66 134 L91 152 L116 134" fill="none" stroke-width="4"/></g>
+      </g>
+    </svg>
+    <div class="title">
+      <span class="tn-display tn-block">Slow</span>
+      <span class="tn-display tn-block">Post</span>
+    </div>
+    <a class="tn-btn start" href="#how">开始旅程</a>
+    <div class="hud tn-bubble">每封信，都会被慢慢地送到。<span class="next"></span></div>
+    <div class="hud hud-2 tn-bubble">慢一点，也没关系。<span class="next"></span></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="intro" data-pop>
+      <div class="tn-label">怎么用</div>
+      <h2 class="tn-h2">写下来，交给邮差</h2>
+      <p>不催促，不提醒。信在路上走几天，你就在生活里过几天。</p>
+    </div>
+    <div class="cards" data-pop-group>
+      <article class="card tn-cel lit" data-pop>
+        <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="134" rx="62" ry="8" fill="#C5CCC1"/><g stroke="#3B3A38" stroke-width="4" stroke-linejoin="round"><rect x="42" y="38" width="116" height="82" rx="6" fill="#F7F6F1"/><path d="M42 98 H158 V114 Q158 120 152 120 H48 Q42 120 42 114Z" fill="#C5CCC1" stroke="none"/><rect x="42" y="38" width="116" height="82" rx="6" fill="none"/><path d="M58 62 H130 M58 78 H142 M58 94 H110" stroke-linecap="round"/></g></svg>
+        <h3>写一封信</h3><p>只有一张纸那么长。</p>
+      </article>
+      <article class="card tn-cel lit" data-pop>
+        <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="134" rx="40" ry="8" fill="#C5CCC1"/><g stroke="#3B3A38" stroke-width="4" stroke-linejoin="round"><path d="M70 60 Q70 30 100 30 Q130 30 130 60 V128 H70Z" fill="#BE4630"/><path d="M104 32 Q130 34 130 60 V128 H108Z" fill="#963523" stroke="none"/><path d="M70 60 Q70 30 100 30 Q130 30 130 60 V128 H70Z" fill="none"/><rect x="82" y="66" width="36" height="8" rx="3" fill="#3B3A38"/></g></svg>
+        <h3>投进邮筒</h3><p>红色那个，在广场旁边。</p>
+      </article>
+      <article class="card tn-cel lit" data-pop>
+        <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="134" rx="58" ry="8" fill="#C5CCC1"/><g stroke="#3B3A38" stroke-width="4" stroke-linejoin="round"><path d="M50 128 V72 L100 40 L150 72 V128Z" fill="#E3E8DC"/><path d="M112 48 L150 72 V128 H112Z" fill="#C8BEB3" stroke="none"/><path d="M50 128 V72 L100 40 L150 72 V128Z" fill="none"/><path d="M40 76 L100 34 L160 76" fill="none"/><rect x="88" y="92" width="24" height="36" fill="#F2C244"/></g></svg>
+        <h3>它会到的</h3><p>你只需要等门铃。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="talk">
+  <div class="tn-bubble" data-type>邮差说：今天风有点大，信可能会晚半天。不过路过海边的时候，它多看了一会儿浪。</div>
+  <svg viewBox="0 0 300 300" aria-hidden="true" data-float style="--t:6s">
+    <ellipse cx="150" cy="282" rx="70" ry="10" fill="#4FA39D"/>
+    <g stroke="#3B3A38" stroke-width="5" stroke-linejoin="round">
+      <path d="M100 270 V180 Q100 150 150 150 Q200 150 200 180 V270Z" fill="#F2C244"/>
+      <path d="M162 151 Q200 154 200 180 V270 H166Z" fill="#C9992B" stroke="none"/>
+      <path d="M100 270 V180 Q100 150 150 150 Q200 150 200 180 V270Z" fill="none"/>
+      <circle cx="150" cy="105" r="45" fill="#F7F6F1"/>
+      <path d="M170 66 A45 45 0 0 1 160 149 A40 45 0 0 0 170 66Z" fill="#E3E8DC" stroke="none"/>
+      <circle cx="150" cy="105" r="45" fill="none"/>
+      <path d="M100 82 Q150 40 200 82 L206 92 H94Z" fill="#66C2BC"/>
+      <circle cx="136" cy="110" r="4" fill="#3B3A38"/><circle cx="164" cy="110" r="4" fill="#3B3A38"/>
+      <rect x="120" y="196" width="60" height="40" fill="#F7F6F1"/><path d="M120 196 L150 218 L180 196" fill="none"/>
+    </g>
+  </svg>
+</section>
+
+<section id="cta" class="cta">
+  <div data-pop-group>
+    <h2 class="tn-h2" data-pop>今天写一封？</h2>
+    <div class="row" data-pop><a class="tn-btn" href="#">开始写信</a><a class="tn-btn ghost" href="#">先看看</a></div>
+  </div>
+</section>
+
+<footer><span class="tn-label">Slow Post · UI Studio toon demo</span><span class="tn-label">慢慢来</span></footer>
+
+<script src="motion.js"></script>
+<script>setTimeout(()=>{if(!document.documentElement.classList.contains('webgl-ready'))document.documentElement.classList.add('no-webgl')},12000)</script>
+<script type="module" src="toon-scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* UI Studio · Reader tokens (Readwise-style warm reading product) */
+@import url("https://fontsapi.zeoseven.com/2244/main/result.css"); /* 梦源宋体 W4 */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400&display=swap");
+
+:root {
+  --cream: #FBF7F0;
+  --ink: #1F1D1A;
+  --ink-2: #6B6B66;
+  --orange: #F08A3C;
+  --highlight: #FBE38E;
+  --blush: #F8E1DA; --butter: #FBF0CF; --mint: #E3EEE3;
+  --deep-green: #0E3A32;
+  --grad-warm: linear-gradient(135deg, #F79541 0%, #FBC98B 100%);
+  --grad-hero: linear-gradient(160deg, #FCE3CF 0%, #FDF4D3 100%);
+  --font-serif: "Newsreader", "Dream Han Serif CN W4", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --shadow: 0 24px 48px -12px rgba(60, 40, 20, .14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--cream); color: var(--ink); }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+
+.rd-container { max-width: 1040px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 88px); }
+.rd-section { padding: clamp(80px, 11vw, 150px) 0; }
+.rd-h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
+.rd-h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.015em; margin: 0; }
+.rd-h1 em, .rd-h2 em { font-style: italic; }
+.rd-h3 { font-size: 20px; font-weight: 500; margin: 0; }
+.rd-muted { color: var(--ink-2); }
+.rd-center { text-align: center; }
+
+.rd-hl { background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 85% / 100% 62%; padding: 0 .12em; color: inherit; }
+
+.rd-nav { position: sticky; top: 0; z-index: 30; background: var(--cream); }
+.rd-nav .rd-container { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.rd-nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.rd-nav a:hover { color: var(--ink); }
+.rd-logo { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #EFE9DF; font-family: var(--font-serif); font-size: 20px; color: var(--ink) !important; }
+
+.rd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 16px/1 var(--font-sans); text-decoration: none; transition: transform .3s var(--ease), background .3s; }
+.rd-btn:hover { background: #000; transform: translateY(-1px); }
+.rd-btn--soft { background: #EDE8DF; color: var(--ink); padding: 10px 18px; font-size: 15px; }
+.rd-btn--soft:hover { background: #E4DED3; }
+.rd-link { color: var(--ink); text-decoration: none; font-weight: 500; }
+.rd-link::after { content: " →"; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.rd-panel { border-radius: 26px; position: relative; overflow: visible; }
+.rd-panel--hero { background: var(--grad-hero); padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 64px) 0; }
+.rd-panel--warm { background: var(--grad-warm); overflow: hidden; }
+.rd-shot { background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
+.rd-card { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; font-size: 14px; line-height: 1.5; }
+.rd-tile { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+.rd-tile svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rd-tile--pink { background: linear-gradient(140deg, #F6A6B2, #F07E8E); }
+.rd-tile--orange { background: linear-gradient(140deg, #FBB36B, #F08A3C); }
+.rd-tile--sky { background: linear-gradient(140deg, #A9C8E8, #7FA8D6); }
+
+.rd-cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.rd-row { display: grid; grid-template-columns: 45fr 55fr; gap: 64px; align-items: center; }
+.rd-row--flip > :first-child { order: 2; }
+@media (max-width: 760px) {
+  .rd-cols3, .rd-row { grid-template-columns: 1fr; gap: 32px; }
+  .rd-row--flip > :first-child { order: 0; }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* demo-only stand-ins for photography: replace .gl-media backgrounds with real images */
+  .ph1{background:linear-gradient(180deg,#9AA59A 0%,#6E7A6C 55%,#4E564A 100%)}
+  .ph2{background:linear-gradient(180deg,#B7AE9F 0%,#8C8273 60%,#5E5649 100%)}
+  .ph3{background:linear-gradient(180deg,#A9B3B6 0%,#7E898B 60%,#525A5B 100%)}
+  .hero{height:100vh;height:100svh;display:grid;place-items:center;text-align:center;padding:0 10vw}
+  .manifesto{padding:22vh 2vw;display:grid;grid-template-columns:23vw 1fr 22vw;gap:2vw}
+  .news{display:grid;gap:16px;align-content:start}
+  .news i{display:block;aspect-ratio:3/2;background:linear-gradient(160deg,#CFC6B8,#A99F90)}
+  .list{padding:16vh 2vw;text-align:center}
+  .list li{list-style:none;font-size:clamp(34px,5vw,84px);font-weight:300;line-height:1.15;display:flex;justify-content:center;align-items:center;gap:.3em}
+  .list li i{width:.8em;height:.8em;border-radius:3px;background:linear-gradient(160deg,#B8B0A2,#7E7568);display:inline-block}
+  .list sup{font-size:.3em;vertical-align:top;color:var(--ink-2)}
+  .quote{background:var(--forest);color:var(--lime);padding:24vh 12vw}
+  .footer{background:var(--lime);position:relative;overflow:hidden;padding:12vh 2vw 4vh;min-height:70vh}
+  .footer .mark{position:absolute;left:-3vw;bottom:-10vw;font-size:52vw;font-weight:500;line-height:1;color:var(--ink);letter-spacing:-.05em}
+  .footer svg{position:absolute;right:4vw;top:8vh;width:40vw;opacity:.55}
+  .fab{position:fixed;left:2vw;bottom:2vw;width:48px;height:48px;border-radius:50%;background:var(--lime);display:grid;place-items:center;z-index:40;color:var(--ink);text-decoration:none}
+  @media(max-width:760px){.manifesto{grid-template-columns:1fr}.manifesto>.gl-label{display:none}}
+</style>
+</head>
+<body>
+<div class="gl-progress"></div>
+<a class="gl-logo" href="#">Silva<i></i>⌕</a>
+<nav class="gl-nav"><div class="gl-chips"><a class="gl-chip" href="#" aria-current="page">作品</a><a class="gl-chip" href="#">关于</a><a class="gl-chip" href="#">可持续</a><a class="gl-chip" href="#">日志</a></div></nav>
+
+<section class="gl-stack">
+  <div class="gl-panel" style="background:var(--cream)">
+    <div class="hero"><h1 class="gl-h1" data-lines>为城市做的家具，<br>经得起很多个冬天。</h1></div>
+  </div>
+  <div class="gl-panel">
+    <div class="gl-media ph1"></div>
+    <div class="gl-content">
+      <div class="gl-rail"><span>01</span><span>为长久而造</span></div>
+      <div style="display:grid;gap:22px;position:relative">
+        <span class="gl-tag" style="background:var(--tag-coral);justify-self:start">城市</span>
+        <h4 class="gl-h4" data-lines>街角、广场与车站，<br>一张长椅改变一段路。</h4>
+        <a class="gl-btn gl-btn--light" href="#"><b></b><span>查看城市系列</span></a>
+      </div>
+    </div>
+    <div class="gl-hairline" data-draw style="color:#fff"></div>
+  </div>
+  <div class="gl-panel">
+    <div class="gl-media ph2"></div>
+    <div class="gl-content">
+      <div class="gl-rail"><span>02</span><span>为长久而造</span></div>
+      <div style="display:grid;gap:22px"><span class="gl-tag" style="background:var(--tag-tan);justify-self:start">自然</span><h4 class="gl-h4" data-lines>在林间留下一点位置，<br>不多不少。</h4><a class="gl-btn gl-btn--light" href="#"><b></b><span>查看自然系列</span></a></div>
+    </div>
+  </div>
+  <div class="gl-panel">
+    <div class="gl-media ph3"></div>
+    <div class="gl-content">
+      <div class="gl-rail"><span>03</span><span>为长久而造</span></div>
+      <div style="display:grid;gap:22px"><span class="gl-tag" style="background:var(--tag-sage);justify-self:start">再生</span><h4 class="gl-h4" data-lines>一百万个瓶盖，<br>变成一排座位。</h4><a class="gl-btn gl-btn--light" href="#"><b></b><span>查看再生系列</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" style="position:relative;background:var(--cream)">
+  <span class="gl-label gl-muted">关于我们</span>
+  <h2 class="gl-h2" data-lines>我们相信公共空间里的东西，应该安静、耐用，并且属于每个人。</h2>
+  <div class="news" data-reveal-group><div><i></i><p class="gl-label">日志 — 新工坊落成</p></div><div><i></i><p class="gl-label">日志 — 设计奖提名</p></div></div>
+</section>
+
+<section class="list" style="background:var(--cream)">
+  <p class="gl-label gl-muted">系列 ↓</p>
+  <ul style="padding:0" data-reveal-group>
+    <li>城市 <i></i><sup>(32)</sup></li>
+    <li><i></i> 自然 <sup>(47)</sup></li>
+    <li>再生 <i></i><sup>(18)</sup></li>
+    <li><i></i> 细节 <sup>(64)</sup></li>
+  </ul>
+</section>
+
+<section class="quote"><h2 class="gl-h2" data-lines>“做得久一点，<br>本身就是一种设计。”</h2></section>
+
+<section class="gl-grid" data-reveal-group style="background:var(--cream)">
+  <div><div style="aspect-ratio:3/4;background:linear-gradient(160deg,#E2DBD1,#BFB5A6)"></div><p class="gl-label">长椅 B-02</p></div>
+  <div><div style="aspect-ratio:1;background:linear-gradient(160deg,#E2DBD1,#B3A996)"></div><p class="gl-label">花槽 P-11</p></div>
+  <div><div style="aspect-ratio:3/4;background:linear-gradient(160deg,#DED6CB,#A89C8A)"></div><p class="gl-label">垃圾桶 W-04</p></div>
+  <div><div style="aspect-ratio:4/5;background:linear-gradient(160deg,#E6DFD5,#C2B8A8)"></div><p class="gl-label">路标 S-07</p></div>
+</section>
+
+<footer class="footer">
+  <h3 class="gl-h4" style="max-width:30ch;position:relative;z-index:1">订阅日志，一季一封。</h3>
+  <svg viewBox="0 0 400 200" fill="none" stroke="#171614" stroke-width="1"><rect x="40" y="90" width="320" height="16"/><rect x="40" y="60" width="320" height="10"/><line x1="70" y1="106" x2="70" y2="170"/><line x1="330" y1="106" x2="330" y2="170"/><line x1="60" y1="170" x2="80" y2="170"/><line x1="320" y1="170" x2="340" y2="170"/><line x1="20" y1="40" x2="380" y2="40" stroke-dasharray="4 4"/></svg>
+  <div class="mark">S</div>
+</footer>
+<a class="fab" href="#" aria-label="联系">✦</a>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

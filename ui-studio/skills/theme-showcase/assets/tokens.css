@@ -1,0 +1,72 @@
+/* UI Studio · Showcase tokens (Apple product-page style) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F5F5F7;
+  --ink: #1D1D1F;
+  --ink-2: #6E6E73;
+  --accent: #1D1D1F;      /* swap to var(--accent-alt) only if the user wants Apple blue */
+  --accent-alt: #0071E3;
+  --hot: #B64400;
+  --font: -apple-system, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --container: 980px;
+  --radius-card: 18px;
+  --radius-tile: 12px;
+  --ease-out: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --ease-move: cubic-bezier(0.52, 0.16, 0.24, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); }
+body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.47; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+
+.sc-container { max-width: var(--container); margin: 0 auto; padding: 0 22px; }
+.sc-band { padding: 96px 0; }
+.sc-band--alt { background: var(--bg-alt); }
+
+.sc-h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin: 0; }
+.sc-h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 48px; }
+.sc-h3 { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; line-height: 1.14; margin: 0; }
+.sc-eyebrow { font-size: 12px; font-weight: 600; color: var(--hot); }
+.sc-muted { color: var(--ink-2); }
+.sc-foot { font-size: 12px; color: var(--ink-2); }
+
+.sc-card { background: var(--bg-alt); border-radius: var(--radius-card); overflow: hidden; }
+.sc-band--alt .sc-card { background: var(--bg); }
+.sc-card--dark { background: #000; color: #F5F5F7; }
+
+.sc-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 15px/1 var(--font); text-decoration: none; border: 1px solid var(--accent); transition: opacity .3s var(--ease-out); }
+.sc-btn:hover { opacity: .85; }
+.sc-btn--ghost { background: transparent; color: var(--accent); }
+.sc-card--dark .sc-btn--ghost { color: #fff; border-color: #fff; }
+.sc-link { color: var(--accent); text-decoration: none; font-size: 15px; }
+.sc-link::after { content: " ›"; }
+.sc-link:hover { text-decoration: underline; }
+.sc-round { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--bg-alt); color: var(--ink); display: inline-grid; place-items: center; cursor: pointer; font-size: 18px; }
+.sc-round:disabled { opacity: .35; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* nav */
+.sc-nav { height: 44px; font-size: 12px; }
+.sc-nav .sc-container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.sc-nav a { color: var(--ink); text-decoration: none; opacity: .8; }
+.sc-nav a:hover { opacity: 1; }
+.sc-strip { background: var(--bg-alt); text-align: center; font-size: 12px; padding: 14px 22px; }
+
+/* carousel */
+.sc-carousel { overflow: hidden; }
+.sc-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 3.6); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.sc-track::-webkit-scrollbar { display: none; }
+.sc-track > * { scroll-snap-align: start; }
+.sc-track--wide { grid-auto-columns: calc((100% - 20px) / 1.9); }
+.sc-carousel-ctrl { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+@media (max-width: 734px) { .sc-track { grid-auto-columns: 78%; } .sc-track--wide { grid-auto-columns: 88%; } .sc-band { padding: 64px 0; } }
+
+/* accordion */
+.sc-acc details { border-top: 1px solid #D2D2D7; padding: 18px 0; }
+.sc-acc summary { list-style: none; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
+.sc-acc summary::-webkit-details-marker { display: none; }
+.sc-acc summary::after { content: "⌄"; transition: transform .36s var(--ease-move); }
+.sc-acc details[open] summary::after { transform: rotate(180deg); }
+.sc-acc .sc-acc-body { overflow: hidden; transition: height .36s var(--ease-move); }

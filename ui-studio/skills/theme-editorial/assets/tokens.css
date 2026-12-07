@@ -1,0 +1,115 @@
+@import url("https://fontsapi.zeoseven.com/2244/main/result.css"); /* 梦源宋体 W4 */
+/* Warm Editorial UI — design tokens & base styles */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap");
+
+:root {
+  /* color */
+  --paper: #F4EFE6;
+  --paper-light: #FAF7F1;
+  --ink: #1F1E1C;
+  --ink-soft: #5C5A55;
+  --rule: #D9D2C5;
+  --terracotta: #C96442;
+  --terracotta-deep: #9E4428;
+  --olive: #7A7D4E;
+  --ochre: #D4A24C;
+
+  /* type */
+  --font-display: "Fraunces", "Dream Han Serif CN W4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-body: "Newsreader", "Dream Han Serif CN W4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --fs-display: clamp(2.75rem, 6vw + 1rem, 6rem);
+  --fs-h2: clamp(2rem, 3vw + 1rem, 3.25rem);
+  --fs-h3: 1.375rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-overline: 0.75rem;
+
+  /* space */
+  --space-section: clamp(4.5rem, 10vw, 12rem);
+  --space-gap: clamp(1.5rem, 3vw, 3rem);
+  --max-width: 70rem;
+  --radius: 2px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); font-weight: 500; }
+
+.overline {
+  font-family: var(--font-display);
+  font-size: var(--fs-overline);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--terracotta);
+  line-height: 1;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
+  text-align: center;
+}
+
+.muted { color: var(--ink-soft); }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: var(--space-section) 0; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  padding: .75rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--terracotta-deep); /* >= 4.5:1 WCAG AA against --paper-light */
+  color: var(--paper-light);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+.btn:hover { background: #7F341D; }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+/* illustrations blend into paper */
+.illo { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.illo--mirror { transform: scaleX(-1); }
+
+/* subtle paper grain overlay: add class to <body> */
+.paper-grain::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+

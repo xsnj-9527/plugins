@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zine · UI Studio demo</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .hero{position:relative;min-height:640px;display:grid;place-items:center;overflow:hidden}
+  .hero p{max-width:28em;margin:20px auto 28px}
+  .art{height:170px;display:grid;place-items:center;margin:-56px -12px 16px}
+  .band{background:var(--teal);height:360px;position:relative;overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  @media(max-width:720px){.zn-sticker.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<nav class="zn-nav">
+  <span class="zn-brand">pressly <span class="zn-badge">★ 10.2K</span></span>
+  <span class="zn-links"><a href="#">发现</a><a href="#">定价</a><a class="zn-current" href="#">关于</a><span class="zn-divider"></span><a href="#">登录</a><a class="zn-cta" href="#">开始卖</a></span>
+</nav>
+
+<section class="hero">
+  <div class="zn-sticker zn-coin" data-wobble="-14" style="left:-24px;top:90px">P</div>
+  <div class="zn-sticker zn-coin hide-sm" data-wobble="10" style="left:12%;bottom:70px;width:60px;height:60px;font-size:24px">P</div>
+  <div class="zn-sticker zn-coin" data-wobble="18" style="right:-30px;top:150px">P</div>
+  <div class="zn-sticker zn-coin hide-sm" data-wobble="-8" style="right:14%;bottom:40px;width:56px;height:56px;font-size:22px">P</div>
+  <div class="zn-col zn-center">
+    <h1 class="zn-h1">从 0 到<br>第一块钱</h1>
+    <p>把你做的小东西，卖给需要它的人。</p>
+    <a class="zn-btn" href="#">开始卖</a>
+    <div style="height:24px"></div>
+    <div class="zn-search"><input placeholder="搜索市场…" aria-label="搜索"><button aria-label="搜索">⌕</button></div>
+  </div>
+</section>
+
+<section class="zn-section zn-col">
+  <div class="zn-bento">
+    <div class="zn-card">
+      <div class="art"><svg viewBox="0 0 160 120" width="160"><circle cx="80" cy="60" r="44" fill="var(--pink)" stroke="#0A0A0A" stroke-width="3"/><circle cx="66" cy="54" r="5"/><circle cx="94" cy="54" r="5"/><path d="M64 74 q16 14 32 0" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <h3 class="zn-h3">卖给<br>任何人</h3>
+      <p>不用开店，也能有顾客。</p>
+    </div>
+    <div class="zn-card">
+      <div class="art" style="justify-content:end"><svg viewBox="0 0 260 150" width="260"><rect x="10" y="20" width="200" height="120" rx="12" fill="#fff" stroke="#0A0A0A" stroke-width="3"/><rect x="10" y="20" width="200" height="22" rx="12" fill="var(--periwinkle)" stroke="#0A0A0A" stroke-width="3"/><rect x="30" y="60" width="70" height="60" rx="6" fill="var(--mustard)" stroke="#0A0A0A" stroke-width="3"/><path d="M190 90 l50 -20 l10 26 l-50 20 z" fill="var(--mustard)" stroke="#0A0A0A" stroke-width="3"/><text x="212" y="102" font-size="20" font-weight="800" transform="rotate(-20 212 102)">¥</text></svg></div>
+      <h3 class="zn-h3">卖在<br>任何地方</h3>
+      <p>一个链接，发到哪里都能买。</p>
+    </div>
+  </div>
+</section>
+
+<section class="zn-section zn-center">
+  <div class="zn-col"><h2 class="zn-h2">无限可能</h2><p>电子书、课程、字体、预设，什么都可以。</p></div>
+  <div class="zn-marquee" style="margin-top:48px">
+    <div class="zn-marquee-row"><span class="zn-tag">电子书</span><i class="zn-chip" style="background:var(--pink)"></i><span class="zn-tag">播客</span><span class="zn-tag">设计素材</span><i class="zn-chip" style="background:var(--mustard)"></i><span class="zn-tag">音乐</span><span class="zn-tag">课程</span><i class="zn-chip" style="background:var(--teal)"></i><span class="zn-tag">模板</span></div>
+    <div class="zn-marquee-row"><span class="zn-tag">字体</span><i class="zn-chip" style="background:var(--periwinkle)"></i><span class="zn-tag">漫画</span><span class="zn-tag">照片预设</span><i class="zn-chip" style="background:var(--coral)"></i><span class="zn-tag">会员</span><span class="zn-tag">3D 模型</span><i class="zn-chip" style="background:var(--pink)"></i><span class="zn-tag">笔刷</span></div>
+    <div class="zn-marquee-row"><span class="zn-tag">软件</span><i class="zn-chip" style="background:var(--mustard)"></i><span class="zn-tag">教程</span><span class="zn-tag">壁纸</span><i class="zn-chip" style="background:var(--teal)"></i><span class="zn-tag">咨询</span><span class="zn-tag">乐谱</span><i class="zn-chip" style="background:var(--periwinkle)"></i><span class="zn-tag">游戏</span></div>
+  </div>
+</section>
+
+<section class="zn-section zn-col zn-center">
+  <div class="zn-giant">¥2,492,567</div>
+  <p>是创作者们上周赚到的钱。</p>
+</section>
+
+<section class="zn-col" style="padding-bottom:140px">
+  <div class="zn-bento zn-bento--flip">
+    <div class="zn-card zn-quote">“第一个月就卖出了 300 份笔刷，我都不敢相信。”<div class="zn-avatar" style="background:var(--periwinkle)"></div></div>
+    <div class="zn-card zn-quote">“简单到我妈都会用。”<div class="zn-avatar" style="background:var(--mustard)"></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="zn-sticker zn-bubble" data-wobble="-6" style="left:18%;top:70px">NEAT!</div>
+  <div class="zn-sticker zn-bubble" data-wobble="5" style="right:20%;top:150px;background:var(--pink)">新订单！</div>
+  <svg viewBox="0 0 1200 360" preserveAspectRatio="none" style="position:absolute;inset:auto 0 0 0;width:100%;height:200px"><path d="M0 200 Q 300 80 600 180 T 1200 150 V360 H0z" fill="var(--mustard)" stroke="#0A0A0A" stroke-width="3"/><path d="M0 280 Q 400 200 800 270 T 1200 250 V360 H0z" fill="var(--pink)" stroke="#0A0A0A" stroke-width="3"/></svg>
+</section>
+
+<footer class="zn-footer"><div class="zn-col">
+  <h3 class="zn-h3" style="max-width:16em">订阅我们的创作者周报</h3>
+  <div style="display:flex;gap:8px;margin:24px 0 56px;max-width:420px"><input placeholder="你的邮箱" aria-label="邮箱"><button class="zn-submit" aria-label="订阅">→</button></div>
+  <div style="display:flex;gap:64px;font-size:14px"><div style="display:grid;gap:8px"><a href="#">发现</a><a href="#">定价</a><a href="#">帮助</a></div><div style="display:grid;gap:8px"><a href="#">关于</a><a href="#">博客</a><a href="#">隐私</a></div></div>
+</div></footer>
+<script src="motion.js"></script>
+</body>
+</html>
