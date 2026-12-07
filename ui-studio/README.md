@@ -10,9 +10,9 @@
 | reader | readwise.io | 奶油底、衬线标题 + 斜体词、荧光笔、漂浮卡片 |
 | zine | gumroad.com | 窄栏 bento、黑粗描边手绘、跑马灯、双层硬投影 |
 | terminal | terminal-industries.com | 黑场面 ↔ 网格纸、mono 标签、打字机、逐字擦色、钉住双栏 |
-| toon | messenger.abeto.co | 赛璐璐 3D（主体不限，内置 物体/小场景/星球 三种示例）：平涂 + 一档硬阴影 + 暖炭描边、滚动转动、轻弹出、打字机对话 |
+| toon | messenger.abeto.co | 赛璐璐 3D（主体不限，内置 物体/小场景/星球 三种示例）：平涂 + 一档硬阴影 + 暖炭描边、滚动转动、轻弹出、打字机对话；可选「手绘」变体（三档色阶 + 钢笔描边 + 笔触背景） |
 
-每个主题：`skills/theme-<name>/SKILL.md`（规范）+ `assets/tokens.css` + `assets/motion.js` + `assets/demo.html`（可直接打开的骨架）。toon 另有 `assets/toon-scene.js`（three.js，经 importmap 从 CDN 引入）。
+每个主题：`skills/theme-<name>/SKILL.md`（规范）+ `assets/tokens.css` + `assets/motion.js` + `assets/demo.html`（可直接打开的骨架）。toon 另有 `assets/toon-scene.js`（three.js r186，经 importmap 从 CDN 引入）和 `assets/vendor/three-anime-style/`（手绘变体用，MIT）。
 
 入口：`skills/ui-studio/SKILL.md`——先选主题，再加载对应主题。
 

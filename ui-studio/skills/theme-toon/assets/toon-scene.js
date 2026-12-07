@@ -8,6 +8,9 @@
    Usage:
      <section data-toon-pin><div class="stage"><canvas id="toon" data-toon-preset="object"></canvas></div></section>
      <script type="module" src="toon-scene.js"></script>
+   Variant (data-toon-variant): "clean" (default: Abeto-style thick charcoal hull outlines, 2 bands)
+     or "sketch" (optional hand-drawn finish via vendored three-anime-style: 3 bands, pen contours,
+     brush-painted scenery, light grain). Needs three r186.
    Presets (data-toon-preset): "object" (one hero thing on a turntable, default),
      "diorama" (a small block of world: room, street corner, desk, garden), "planet" (tiny world).
    Your own subject: import { createToonStage } from './toon-scene.js' and build with kit.mesh / kit.blob,
@@ -21,7 +24,8 @@ export const C = {
   leaf: 0x6E9A57, wood: 0x8A6A4E, white: 0xF7F6F1, line: 0x3B3A38
 };
 
-export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = [0.35, -0.15], turn = Math.PI * 1.5 } = {}) {
+export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = [0.35, -0.15], turn = Math.PI * 1.5, variant = 'clean' } = {}) {
+  const sketch = variant === 'sketch';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gl;
   try { gl = canvas.getContext('webgl2') || canvas.getContext('webgl'); } catch (e) {}
@@ -51,12 +55,12 @@ export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = 
 
   const kit = {
     THREE, scene, camera, C,
-    root: new THREE.Group(), fit,
+    root: new THREE.Group(), fit, renderer, variant, composer: null,
     /** flat-shaded mesh + charcoal outline. w: outline width in world units (0 = none) */
     mesh(geo, hex, w = 0.035) {
       const g = new THREE.Group();
       g.add(new THREE.Mesh(geo, toon(hex)));
-      if (w > 0) g.add(new THREE.Mesh(hullGeo(geo), outlineMat(w)));
+      if (w > 0 && !sketch) g.add(new THREE.Mesh(hullGeo(geo), outlineMat(w)));
       return g;
     },
     /** flat oval contact shadow, lying on y=0 of its parent */
@@ -70,7 +74,7 @@ export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = 
       list.forEach(o => {
         const hex = o.material?.color ? o.material.color.getHex() : C.pale;
         o.material = toon(hex);
-        if (w > 0) { const h = new THREE.Mesh(hullGeo(o.geometry), outlineMat(w)); o.add(h); }
+        if (w > 0 && !sketch) { const h = new THREE.Mesh(hullGeo(o.geometry), outlineMat(w)); o.add(h); }
       });
       return obj;
     }
@@ -93,7 +97,7 @@ export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = 
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
+    renderer.setSize(w, h, false); kit.composer?.setSize(w, h); camera.aspect = w / h;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const f = kit.fit; camera.position.set(0, f * 0.35, Math.max(f / t, (f * 0.95) / (t * camera.aspect)));   // fits any aspect, phones included
     camera.lookAt(0, 0.3, 0);
@@ -101,18 +105,46 @@ export function createToonStage(canvas, { background = C.sky, fit = 4.4, tilt = 
   }
   kit.resize = resize; new ResizeObserver(resize).observe(canvas); resize();
 
-  const clock = new THREE.Clock();
+  const clock = new THREE.Timer(); clock.connect?.(document);
   kit.onFrame = null;   // optional per-frame hook (dt, progress)
   renderer.setAnimationLoop(() => {
-    const dt = Math.min(clock.getDelta(), 0.05);
+    clock.update(); const dt = Math.min(clock.getDelta(), 0.05); const elapsed = clock.getElapsed();
     shown += (progress - shown) * (reduce ? 1 : 0.08);      // soft follow, never snaps
     drag += dragV; dragV *= 0.9;
-    kit.root.rotation.y = (reduce ? 0 : clock.elapsedTime * 0.05) + shown * turn + drag;
+    kit.root.rotation.y = (reduce ? 0 : elapsed * 0.05) + shown * turn + drag;
     kit.root.rotation.x = tilt[0] + shown * tilt[1];
     kit.onFrame && kit.onFrame(reduce ? 0 : dt, shown);
-    renderer.render(scene, camera);
+    kit.composer ? kit.composer.render(dt) : renderer.render(scene, camera);
   });
   document.documentElement.classList.add('webgl-ready');
+  return kit;
+}
+
+/* ---------- optional sketch finish (three-anime-style, MIT, vendored) ----------
+   Call AFTER the subject is built. Mark scenery meshes (ground, plinth, walls) with
+   obj.userData.inkPaint = true to get brush-painted shading; everything else gets 3 cel bands.
+   Colours stay in the toon palette: pen = warm charcoal, bands tinted toward sage, grain kept low. */
+export async function enableSketch(kit, { penWidth = 2, grain = 0.12, acrylic = 0.18, brush = 0.7 } = {}) {
+  const [{ applyInk, InkPass, createBrushTexture }, { EffectComposer }, { RenderPass }, { OutputPass }] = await Promise.all([
+    import('./vendor/three-anime-style/index.js'),
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/OutputPass.js'),
+  ]);
+  const { renderer, scene, camera, root } = kit;
+  const paintSet = new Set();
+  root.traverse(o => { if (o.userData.inkPaint) o.traverse(m => m.isMesh && paintSet.add(m)); });
+  const ink = applyInk(root, {
+    shadow: '#7f8a86', mid: '#cdd3cb', light: '#fffaf0',            // sage-tinted bands, never purple
+    paint: { map: createBrushTexture(), strength: brush, scale: 0.3, select: m => paintSet.has(m) },
+  });
+  const composer = new EffectComposer(renderer);
+  composer.setPixelRatio(renderer.getPixelRatio());
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new InkPass(scene, camera, { penWidth, penColor: '#3B3A38', grain, acrylic, pixelRatio: renderer.getPixelRatio() }));
+  composer.addPass(new OutputPass());
+  kit.composer = composer; kit.ink = ink; kit.resize();
+  document.documentElement.classList.add('toon-sketch');
   return kit;
 }
 
@@ -123,7 +155,7 @@ export const presets = {
   // one hero thing on a turntable (product, mascot, gadget, book, cup...). Here: a postbox with floating letters.
   object(k) {
     const g = new THREE.Group(); k.root.add(g); g.position.y = -1.6;
-    const plinth = k.mesh(new THREE.CylinderGeometry(2.4, 2.5, 0.35, 48), C.pale, 0.05); plinth.position.y = -0.18; g.add(plinth);
+    const plinth = k.mesh(new THREE.CylinderGeometry(2.4, 2.5, 0.35, 48), C.pale, 0.05); plinth.position.y = -0.18; plinth.userData.inkPaint = true; g.add(plinth);
     g.add(k.blob(1.25, C.ground, 1));
     const body = k.mesh(new THREE.CylinderGeometry(1, 1, 2.6, 40), C.red, 0.06); body.position.y = 1.3; g.add(body);
     const cap = k.mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), C.red, 0.06); cap.position.y = 2.6; g.add(cap);
@@ -142,7 +174,7 @@ export const presets = {
   // a small block of world: room corner, street, desk, garden. Here: a street corner island.
   diorama(k) {
     const g = new THREE.Group(); k.root.add(g); g.position.y = -0.9;
-    const ground = box(k, 5, 0.6, 5, C.ground, 0.05); ground.position.y = -0.3; g.add(ground);
+    const ground = box(k, 5, 0.6, 5, C.ground, 0.05); ground.position.y = -0.3; ground.userData.inkPaint = true; g.add(ground);
     const road = box(k, 5.02, 0.04, 1.2, C.pale, 0); road.position.set(0, 0.02, 0.9); g.add(road);
     const house = (x, z, w, h, roof, wall) => {
       const b = box(k, w, h, 1.3, wall, 0.045); b.position.set(x, h / 2, z); g.add(b);
@@ -163,7 +195,7 @@ export const presets = {
   // tiny world: props planted on a sphere
   planet(k) {
     const R = 3, up = new THREE.Vector3(0, 1, 0);
-    k.root.add(k.mesh(new THREE.SphereGeometry(R, 48, 32), C.ground, 0.05));
+    const globe = k.mesh(new THREE.SphereGeometry(R, 48, 32), C.ground, 0.05); globe.userData.inkPaint = true; k.root.add(globe);
     const plant = (o, lat, lon) => { const n = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - lat), THREE.MathUtils.degToRad(lon)); o.position.copy(n).multiplyScalar(R); o.quaternion.setFromUnitVectors(up, n); k.root.add(o); };
     const house = (roof, wall) => { const g = new THREE.Group(); const b = box(k, 0.6, 0.5, 0.55, wall); b.position.y = 0.25; const r = k.mesh(new THREE.ConeGeometry(0.52, 0.38, 4), roof); r.position.y = 0.69; r.rotation.y = Math.PI / 4; g.add(k.blob(0.48), b, r); return g; };
     const tree = s => { const g = new THREE.Group(); const t = k.mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.35, 6), C.wood, 0.025); t.position.y = 0.17; const c = k.mesh(new THREE.IcosahedronGeometry(0.3, 1), C.leaf); c.position.y = 0.55; g.add(k.blob(0.3), t, c); g.scale.setScalar(s); return g; };
@@ -178,6 +210,10 @@ export const presets = {
 const canvas = document.getElementById('toon');
 if (canvas && !canvas.dataset.toonManual) {
   const name = canvas.dataset.toonPreset || 'object';
-  const kit = createToonStage(canvas);
-  if (kit) { const o = (presets[name] || presets.object)(kit) || {}; if (o.fit) { kit.fit = o.fit; kit.resize(); } }
+  const variant = canvas.dataset.toonVariant || new URLSearchParams(location.search).get('variant') || 'clean';
+  const kit = createToonStage(canvas, { variant });
+  if (kit) {
+    const o = (presets[name] || presets.object)(kit) || {}; if (o.fit) { kit.fit = o.fit; kit.resize(); }
+    if (variant === 'sketch') enableSketch(kit).catch(e => console.warn('sketch finish unavailable, keeping clean bands', e));
+  }
 }

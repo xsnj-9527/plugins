@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ui-studio",
   "displayName": "UI Studio",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Multi-theme front-end design studio: seven isolated visual systems (layout, imagery, scroll motion) distilled from Apple, Floema, Readwise, Gumroad, Terminal Industries, Abeto Messenger (cel-shaded 3D) and a warm editorial style.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

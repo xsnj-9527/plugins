@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toon · UI Studio demo</title>
 <link rel="stylesheet" href="tokens.css">
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.186.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.186.0/examples/jsm/"}}</script>
 <style>
   .nav{position:fixed;top:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;z-index:20;pointer-events:none}
   .nav>*{pointer-events:auto}
@@ -55,7 +55,8 @@
 
 <header class="hero" data-toon-pin>
   <div class="stage">
-    <!-- data-toon-preset: object | diorama | planet — or build your own subject with createToonStage() -->
+    <!-- data-toon-preset: object | diorama | planet — or build your own subject with createToonStage()
+         data-toon-variant: clean (默认) | sketch (可选手绘：三档色阶 + 钢笔描边 + 笔触背景)；也可用 ?variant=sketch 预览 -->
     <canvas id="toon" data-toon-preset="object" aria-label="一个卡通渲染的邮筒，随滚动缓缓转动"></canvas>
     <svg class="fallback" viewBox="0 0 400 400" aria-hidden="true">
       <ellipse cx="200" cy="360" rx="150" ry="22" fill="#C5CCC1" stroke="#3B3A38" stroke-width="5"/>

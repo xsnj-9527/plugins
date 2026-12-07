@@ -68,6 +68,17 @@ description: UI Studio theme "Toon" - cel-shaded / toon-shading look inspired by
 
 进阶（可选，Abeto 的做法）：后处理描边（深度 + 法线边缘检测）能让线宽按像素控制、内部折线也有线；它的 UI 文字直接在 WebGL 里渲染。普通落地页用外壳法就够了。
 
+## 4b. 可选变体：手绘（sketch）
+
+默认 `clean` 就是上面的 Abeto 式：两档明暗 + 粗暖炭外壳描边。想要更像**铅笔手绘稿**时，可切到 `sketch`：
+
+- 开法：`<canvas id="toon" data-toon-variant="sketch">`，或预览时加 `?variant=sketch`；自建主体用 `createToonStage(canvas, { variant: 'sketch' })`，搭完后 `await enableSketch(kit)`。
+- 效果（由内置的 three-anime-style v0.4.3 提供，MIT，见 `assets/vendor/three-anime-style/`）：三档色阶（阴影带偏鼠尾草绿，不偏紫）、屏幕空间钢笔描边（暖炭色，约 2px）、背景/地面带宽笔触明暗、轻微胶片颗粒与磨砂。
+- 背景物体（地面、转台、墙）标 `obj.userData.inkPaint = true` 才会上笔触；主角保持干净色阶。
+- 与 clean 的区别：不画外壳描边（改由后期描边）、明暗多一档、有纸感颗粒。两种变体**整页只选一种**。
+- 限制：需要 three r186 + WebGLRenderer（不支持 WebGPU）；透明/玻璃材质不进描边；库是个人新项目，出问题就退回 clean（加载失败会自动保持 clean 色阶）。
+- 反模式补充：sketch 下不要把颗粒和磨砂拉过 0.3，否则会脏；不要同时开外壳描边。
+
 ## 5. 组件（HTML 层的 cel 规则）
 
 - **cel 面板** `.tn-cel`：平涂底 + `inset 0 -6px 0` 同色系暗一档的硬边带 + 2.5px 炭色描边 + 不规则圆角（手绘感）。变体 `.lit`（白）、`.teal`。
@@ -110,7 +121,7 @@ description: UI Studio theme "Toon" - cel-shaded / toon-shading look inspired by
 3. 红、黄是否只在少数物件上？天空是否纯色？
 4. WebGL 关掉时降级插画是否出现？375px 下 3D 主体完整在画面里、气泡不重叠？`prefers-reduced-motion` 下文字直接完整显示？
 5. 主体是为这个产品选的，而不是照搬星球或邮筒？
-6. three.js 只在本主题引入；字体已加载（Shantell Sans + ZCOOL KuaiLe）。
+6. three.js（r186）只在本主题引入；用 sketch 时确认 vendor 文件夹一起拷走；字体已加载（Shantell Sans + ZCOOL KuaiLe）。
 
 ## 附件
 
