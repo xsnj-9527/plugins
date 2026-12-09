@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "luoxiaohei-style",
+  "displayName": "罗小黑画风",
+  "version": "0.1.0",
+  "description": "罗小黑式中国二维手绘动画美术风格：粗稳深棕线 + 无影平涂的圆润角色，配写生取材的厚涂中国山水。一套画风核心，两种用法：AI 生图提示词与网页主题（tokens、组件、Flash 式弹性动效）。",
+  "suggestedPrompts": [
+    "用罗小黑画风写一段生图提示词：小妖精在青瓦屋顶上看云",
+    "用罗小黑画风做一个产品落地页",
+    "用罗小黑画风画一个 Q 版吉祥物，三个姿势",
+    "把这张图改成罗小黑式的夜景单色调"
+  ],
+  "author": { "name": "Zheng" },
+  "license": "MIT",
+  "keywords": ["art-style", "image-generation", "prompt", "frontend", "theme", "chinese-animation", "flat-color"]
+}

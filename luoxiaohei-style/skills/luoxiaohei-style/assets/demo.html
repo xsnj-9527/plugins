@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云间小镇 · 灵物图鉴</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* Hero：背景层是整幅厚涂插画，标题放在天空留白里 */
+  .hero { height: min(92vh, 820px); position: relative; }
+  .hero .lxh-scene { position: absolute; inset: 0; }
+  .hero .lxh-scene img { object-position: 50% 70%; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-copy { position: absolute; top: 9vh; right: 6vw; text-align: right; max-width: 30rem; }
+  .hero h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1.05; margin: 0 0 14px; color: var(--lxh-line); }
+  .hero p { margin: 0 0 26px; font-size: 18px; color: var(--lxh-line); }
+
+  section { padding: 120px 0; }
+  .eyebrow { font: 15px/1 var(--lxh-font-display); color: var(--lxh-moss); letter-spacing: .2em; }
+  h2 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.15; margin: 14px 0 0; }
+
+  /* 灵物卡片：角色层组件 */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+  .spirit .pic { height: 180px; border-radius: 14px; overflow: hidden; border: var(--lxh-stroke) solid var(--lxh-line); margin-bottom: 18px; }
+  .spirit .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .spirit h3 { font-size: 24px; margin: 0 0 6px; }
+  .spirit p { margin: 0 0 14px; color: var(--lxh-ink-soft); }
+
+  /* 动作带：斜切 + 穿行进场 */
+  .action { position: relative; height: 560px; padding: 0; background: var(--lxh-paper-2); }
+  .action .lxh-scene { position: absolute; inset: 0; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
+  .action .lxh-scene img { object-position: 40% 40%; }
+  .action .copy { position: absolute; right: 6vw; bottom: 56px; padding: 18px 26px; }
+  .action .copy h2 { margin: 0; font-size: clamp(24px, 3vw, 36px); }
+
+  /* 森林：小人物 + 对白气泡 */
+  .forest { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .forest .lxh-scene { height: 420px; border-radius: 4px; }
+  .forest .lxh-bubble { margin-top: 28px; }
+
+  /* 夜：整段压成深蓝 */
+  .night { background: var(--lxh-paper); text-align: center; padding: 140px 0 120px; position: relative; overflow: hidden; }
+  .moon { width: 88px; height: 88px; border-radius: 50%; background: var(--lxh-moon); margin: 0 auto 36px; }
+  .night canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  @media (max-width: 820px) {
+    section { padding: 80px 0; }
+    .grid, .forest { grid-template-columns: 1fr; }
+    .hero-copy { left: 24px; right: 24px; text-align: left; }
+    .action { height: 440px; }
+    .action .copy { right: 20px; left: 20px; bottom: 36px; }
+    .hero .lxh-scene img { object-position: 30% 70%; }
+  }
+</style>
+</head>
+<body class="lxh">
+
+<header class="hero">
+  <div class="lxh-scene"><img src="../examples/quiet-rooftop.jpg" alt="屋顶上吃包子的小妖精"></div>
+  <canvas data-lxh-motes="#FFFFFF" data-count="18"></canvas>
+  <div class="hero-copy">
+    <h1 data-lxh-pop>云间小镇</h1>
+    <p data-lxh-pop data-lxh-delay="120">住在屋顶和山雾里的灵物图鉴</p>
+    <a class="lxh-btn" href="#spirits" data-lxh-pop data-lxh-delay="240">开始翻阅</a>
+  </div>
+</header>
+
+<section id="spirits" class="lxh-grain">
+  <div class="wrap">
+    <div class="eyebrow" data-lxh-pop>灵物</div>
+    <h2 data-lxh-pop data-lxh-delay="80">它们都很小，也都很圆</h2>
+    <div class="grid">
+      <article class="lxh-card spirit" data-lxh-pop>
+        <div class="pic"><img src="../examples/chibi-spirit.jpg" alt="白色小狐灵" style="object-position:20% 50%"></div>
+        <h3>白狐灵</h3><p>爱在落叶堆里睡觉。</p><span class="lxh-tag">山林</span>
+      </article>
+      <article class="lxh-card spirit" data-lxh-pop data-lxh-delay="100">
+        <div class="pic"><img src="../examples/forest-stream.jpg" alt="溪边的小孩" style="object-position:62% 55%"></div>
+        <h3>溪童</h3><p>只在有光斑的水边出现。</p><span class="lxh-tag">溪涧</span>
+      </article>
+      <article class="lxh-card spirit" data-lxh-pop data-lxh-delay="200">
+        <div class="pic"><img src="../examples/quiet-rooftop.jpg" alt="屋顶小妖精" style="object-position:38% 60%"></div>
+        <h3>瓦上客</h3><p>闻到包子味就会下来。</p><span class="lxh-tag">屋顶</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="action">
+  <div class="lxh-scene" data-lxh-pass><img src="../examples/action-leap.jpg" alt="屋顶间腾跃"></div>
+  <div class="copy lxh-card" data-lxh-pass data-lxh-delay="160">
+    <h2>风从巷子里穿过去</h2>
+  </div>
+</section>
+
+<section class="lxh-grain">
+  <div class="wrap forest">
+    <div class="lxh-scene" data-lxh-pop><img src="../examples/forest-stream.jpg" alt="森林溪涧"></div>
+    <div>
+      <div class="eyebrow" data-lxh-pop>溪涧</div>
+      <h2 data-lxh-pop data-lxh-delay="80">安静一点，会看见光点</h2>
+      <div class="lxh-bubble" data-lxh-pop data-lxh-delay="200" data-lxh-float>水里有星星！</div>
+    </div>
+  </div>
+</section>
+
+<section class="night" data-lxh="night">
+  <canvas data-lxh-motes="#B3BED4" data-count="24"></canvas>
+  <div class="moon" data-lxh-float></div>
+  <h2 data-lxh-pop>夜里，小镇只剩一种蓝</h2>
+  <p style="margin:18px 0 32px;color:var(--lxh-ink-soft)" data-lxh-pop data-lxh-delay="100">明早屋顶见。</p>
+  <a class="lxh-btn lxh-btn--ghost" href="#" data-lxh-pop data-lxh-delay="180">订阅图鉴</a>
+</section>
+
+<script src="motion.js"></script>
+</body>
+</html>

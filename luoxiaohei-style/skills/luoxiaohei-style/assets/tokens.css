@@ -1,0 +1,119 @@
+/* 罗小黑式画风 · 网页 tokens
+   规则：组件 = 「角色层」（平涂 + 深棕描边 + 无模糊阴影）；插画/背景 = 「背景层」（厚涂、不描边）。 */
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+:root {
+  /* 纸与墨 */
+  --lxh-paper:      #F4F1E6;
+  --lxh-paper-2:    #E9E8D6;
+  --lxh-wall:       #DDE0C8;
+  --lxh-ink:        #2A2420;   /* 正文：深棕黑，不用纯黑 */
+  --lxh-ink-soft:   #5E564C;
+  --lxh-line:       #402820;   /* 描边深棕 */
+  --lxh-line-cool:  #283030;   /* 冷墨（电影2 感） */
+
+  /* 天与山 */
+  --lxh-sky:        #1D61A6;   /* 钴蓝偏青：强调、链接 */
+  --lxh-sky-light:  #A1CDDE;
+  --lxh-cloud:      #E0E9E5;
+  --lxh-mist:       #7D9DA2;
+  --lxh-pool:       #01485D;
+
+  /* 自然绿 */
+  --lxh-moss:       #6D7962;
+  --lxh-tile:       #949B81;
+  --lxh-leaf:       #9CCB5A;
+  --lxh-forest:     #172219;
+
+  /* 点缀（合计 ≤ 10%） */
+  --lxh-ginkgo:     #F8D800;
+  --lxh-ginkgo-soft:#F2D46B;
+  --lxh-lantern:    #B05038;
+  --lxh-glow:       #E6E99C;
+
+  /* 夜 */
+  --lxh-night:      #0E1A3A;
+  --lxh-moon:       #B3BED4;
+
+  /* 字体 */
+  --lxh-font-display: "LXGW WenKai", "Noto Serif SC", "Songti SC", serif;
+  --lxh-font-body:    "Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --lxh-font-bubble:  "Noto Sans SC", "PingFang SC", sans-serif; /* 仅用于漫画对白气泡 */
+
+  /* 形状 */
+  --lxh-stroke: 2px;
+  --lxh-radius-card: 22px;       /* 馒头圆 */
+  --lxh-radius-pill: 999px;
+  --lxh-offset: 4px 5px 0 0;     /* 硬边偏移色块，代替模糊投影 */
+
+  /* 动效 */
+  --lxh-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --lxh-ease:   cubic-bezier(.22, .8, .3, 1);
+  --lxh-dur-in: 300ms;
+}
+
+/* 夜间主题：整体压成单一深蓝，月光是唯一亮点 */
+[data-lxh="night"] {
+  --lxh-paper: #0E1A3A; --lxh-paper-2: #15244A; --lxh-wall: #1C2C55;
+  --lxh-ink: #E6E8EE; --lxh-ink-soft: #B3BED4;
+  --lxh-line: #B3BED4; --lxh-sky: #A1CDDE;
+}
+
+/* ---------- 基础 ---------- */
+.lxh { background: var(--lxh-paper); color: var(--lxh-ink); font-family: var(--lxh-font-body); line-height: 1.75; }
+.lxh h1, .lxh h2, .lxh h3 { font-family: var(--lxh-font-display); font-weight: 400; color: var(--lxh-ink); letter-spacing: .01em; }
+
+/* 纸纹：极淡，只铺在大背景上 */
+.lxh-grain { position: relative; isolation: isolate; }
+.lxh-grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- 角色层组件：平涂 + 描边 + 硬偏移 ---------- */
+.lxh-card {
+  background: var(--lxh-paper); border: var(--lxh-stroke) solid var(--lxh-line);
+  border-radius: var(--lxh-radius-card); box-shadow: var(--lxh-offset) var(--lxh-tile);
+  padding: 24px; transition: transform 160ms var(--lxh-spring), box-shadow 160ms var(--lxh-ease);
+}
+.lxh-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 0 var(--lxh-moss); }
+
+.lxh-btn {
+  display: inline-flex; align-items: center; gap: .5em; cursor: pointer;
+  font: 500 16px/1 var(--lxh-font-display); color: var(--lxh-paper); background: var(--lxh-line);
+  border: var(--lxh-stroke) solid var(--lxh-line); border-radius: var(--lxh-radius-pill);
+  padding: 14px 26px; box-shadow: 3px 4px 0 0 var(--lxh-leaf);
+  transition: transform 120ms var(--lxh-spring), box-shadow 120ms var(--lxh-ease);
+}
+.lxh-btn:hover  { transform: translate(-1px, -2px) scale(1.02); }
+.lxh-btn:active { transform: translate(2px, 3px) scaleY(.94) scaleX(1.03); box-shadow: 0 0 0 0 var(--lxh-leaf); }
+.lxh-btn--ghost { background: transparent; color: var(--lxh-line); box-shadow: 3px 4px 0 0 var(--lxh-sky-light); }
+
+.lxh-tag {
+  display: inline-block; font: 14px/1 var(--lxh-font-display); padding: 6px 12px;
+  border: 1.5px solid var(--lxh-line); border-radius: var(--lxh-radius-pill); background: var(--lxh-glow);
+}
+
+/* 漫画对白气泡（条漫组件） */
+.lxh-bubble {
+  position: relative; display: inline-block; max-width: 22em; font: 700 16px/1.5 var(--lxh-font-bubble);
+  background: #fff; border: var(--lxh-stroke) solid var(--lxh-line); border-radius: 26px; padding: 12px 18px;
+}
+.lxh-bubble::after {
+  content: ""; position: absolute; left: 28px; bottom: -12px; width: 18px; height: 14px; background: #fff;
+  border-right: var(--lxh-stroke) solid var(--lxh-line); border-bottom: var(--lxh-stroke) solid var(--lxh-line);
+  transform: skewX(-35deg) rotate(18deg);
+}
+
+/* ---------- 背景层：插画 / 色块，不描边 ---------- */
+.lxh-scene { position: relative; overflow: hidden; border: 0; border-radius: 0; }
+.lxh-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lxh-sky-band { background: linear-gradient(180deg, var(--lxh-sky) 0%, var(--lxh-sky-light) 78%, var(--lxh-cloud) 100%); }
+
+/* 分隔：一条手绘感的短线，不用整条发丝线 */
+.lxh-stroke-divider { width: 72px; height: 6px; border-radius: 6px; background: var(--lxh-line); transform: rotate(-2deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lxh *, .lxh *::before, .lxh *::after { animation: none !important; transition: none !important; }
+}
