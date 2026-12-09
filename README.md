@@ -12,6 +12,6 @@
 | [docs-mcp](./docs-mcp/) | 文档相关 MCP 服务。详见 [README](./docs-mcp/README.md)。 |
 | [ui-studio](./ui-studio/) | 多主题前端视觉设计插件（v1.2.0，toon 新增可选手绘变体，含 7 套隔离视觉系统与动效资产：editorial / showcase / gallery / reader / zine / terminal / toon，兼容 Antigravity 与 Claude Code）。详见 [README](./ui-studio/README.md)。 |
 | [agent-desk](./agent-desk/) | Agent 应用桌面前端设计插件（v1.2.0，主壳只留对话，自动化 / 技能与插件 / 设置进侧栏；兼容 Antigravity 与 Claude Code）。详见 [README](./agent-desk/README.md)。 |
-| [expo-editorial](./expo-editorial/) | Expo / React Native 温暖编辑风主题包（v0.1.0，UI Studio editorial 的移动端版：纸色、赤陶、衬线、发丝线，含深色模式；结构遵循 Expo 官方 expo-design-system）。详见 [README](./expo-editorial/README.md)。 |
+| [expo-editorial](./expo-editorial/) | Expo / React Native 温暖编辑风主题包（v0.1.1，UI Studio editorial 的移动端版：纸色、赤陶、衬线、发丝线，含深色模式；结构遵循 Expo 官方 expo-design-system）。详见 [README](./expo-editorial/README.md)。 |
 
 旧仓库已并入本 monorepo；请以本仓库为准继续开发。

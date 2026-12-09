@@ -38,7 +38,8 @@ license: MIT
 - 根布局 `useEditorialFonts()` 加载完再隐藏启动屏。
 - 文字只经 `ThemedText` 出：`variant` = display / largeTitle / title / headline / body / subhead / quote / numeral / overline / caption；中文自动切宋体。
 - 层级靠大反差：display 44、body 17、overline 12 全大写字距 2.4。不要 700 粗黑标题，不要无衬线标题。
-- 中文宋体每个字重几 MB：App 没中文就把 `cjk` 两项删掉。
+- **按字重从子路径导入**（`@expo-google-fonts/noto-serif-sc/400Regular`），不要从包根导入：包根会把 8 个字重（每个约 15 MB）全部打进 App。
+- 中文宋体每个字重约 15 MB：App 没中文就把 `cjk` 两项删掉；想再省就让 `cjkMedium` 也用 400。
 - 保留 Dynamic Type：不关 `allowFontScaling`，行高写在 token 里，容器用 padding/minHeight 让行能长高。
 - 这属于 expo 反模式 #6「Inter Everywhere」的**合理例外**（用户指定品牌字体），交付前在真机最大字号下看一遍可读性。
 
@@ -75,6 +76,7 @@ license: MIT
 
 - [ ] 全项目只有一个主题入口；screens 里没有 hex、裸 fontSize。
 - [ ] 标题与正文都是衬线，中文是宋体；没有 fontWeight 配静态字体。
+- [ ] 字体全部按字重子路径导入：`grep -rn "@expo-google-fonts/[a-z-]*\"" src` 无结果。
 - [ ] 没有卡片阴影、大圆角、紫色、渐变 hero、emoji 图标。
 - [ ] 深色模式切换后颜色正确（Android / web 也看）。
 - [ ] 最大系统字号下不截断；按钮有按下反馈和无障碍 label。

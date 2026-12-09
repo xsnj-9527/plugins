@@ -23,6 +23,8 @@ npx expo install @expo-google-fonts/fraunces @expo-google-fonts/newsreader @expo
 # 把 template/src 下的 theme/ 与 components/ 拷进项目 src/
 ```
 
+字体按字重从子路径导入，只打包用到的 7 个字体文件（v0.1.1）。
+
 在 Expo SDK 58（create-expo-app 默认模板）上验证：`tsc --noEmit` 通过，`expo export -p web` 成功。原生真机未实测。
 
 兼容 Claude Code 与 Antigravity。

@@ -1,7 +1,7 @@
 {
   "name": "expo-editorial",
   "description": "Warm editorial theme pack for Expo apps: UI Studio's paper, ink and terracotta palette with serif type, as tokens and components that follow Expo's expo-design-system skill.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Zheng"
   }
