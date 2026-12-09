@@ -40,7 +40,7 @@
 `generous negative space, small figure in vast landscape, two-thirds sky, calm picture-book staging, low angle with utility-pole perspective, top-down view of a figure lying on a roof`
 
 **动作追加**
-`dynamic diagonal composition, fluid motion, stretched flowing hair and robe tails, smear-like deformation, two or three long curved motion arcs in the same color family, ripple lines on water, wuxia-style leap, energy drawn as clean lines and flat color shapes`
+`dynamic diagonal composition, top-down or wide view, figure about one-fifth of the frame, robe and sash stretched into long flat ribbon shapes, one limb smeared, wind shown by objects along its path (ginkgo leaves, cloth, lantern tassels), ripple lines on water, matte colors only, no glowing swooshes`
 
 **古今并置（系列标志性趣味）**
 `a figure in old-style robes beside modern Chinese infrastructure: subway car, power lines, convenience store, hotpot table`
@@ -70,10 +70,15 @@ oversaturated rainbow colors, Disney 3D look, sticker gloss, watermark, text, lo
 **A. 日常 · 屋顶（quiet-rooftop.jpg）**
 > Hand-drawn 2D Chinese animation film still. A small round-bodied child spirit with a big fluffy silhouette of hair (no strands), stubby limbs, mitten-like hands, simple oval eyes with a single highlight, sitting on mossy grey roof tiles of an old Huizhou house, legs dangling, eating a steamed bun. Character: shadowless flat cel colors, single-tone fills, clean confident slightly thick dark-brown outline (#402820), very few clothing folds, soft sage-green tunic. Background: painterly gouache and digital oil brush texture, NO outlines, whitewashed walls with horse-head gables, a ginkgo tree in golden yellow, misty blue-green mountains far away with strong atmospheric perspective, high-key midday light, cobalt sky fading to pale cyan, big cumulus clouds. Composition: small figure in lower third, two-thirds sky and landscape, generous negative space, calm picture-book staging. Two distinct layers. No 3D, no gradients or rim light on the character, no text, no watermark.
 
-**B. 动作 · 屋顶腾跃（action-leap.jpg）**
-> Hand-drawn 2D Chinese animation film still, action scene. A slender adult martial-artist in a pale grey-blue long robe and wide trousers, about 6 heads tall, long straight dark navy hair drawn as one solid silhouette, leaps diagonally across a gap between old tiled rooftops above a narrow street with red lanterns. Robe tails and a hair ribbon stretched into long flowing arcs, smear-like deformation on the trailing foot, two or three long curved motion arcs in the same color family, a wind gust drawn as clean lines and flat pale shapes. Character: shadowless flat colors, clean cool dark-ink outline (#283030), almost no folds. Background: painterly gouache brushwork, no outlines, tulou wooden balconies and whitewashed walls, late afternoon warm light, atmospheric haze. Dynamic diagonal composition. No 3D, no glow, no lens flare, no speed-line burst, no screentone, no text.
+**B. 动作 · 墙头奔跑（action-leap.jpg，v0.1.1 重写）**
+> Hand-drawn 2D Chinese animation film still, action scene seen from high above. A slim young wanderer in a plain loose sage-grey robe, simple graphic face (narrow almond eyes drawn with one tapered line, no nose detail), short dark hair as one flat silhouette, runs along the top of a long whitewashed Huizhou wall with grey tile coping, robe and sash stretched backward into long flat ribbon shapes, body leaning hard forward, mid-stride with one leg smeared. Below the wall: a narrow lane, a tiny electric scooter, a red lantern, ginkgo leaves blowing in a line that traces the path of the wind (leaves drawn as flat yellow shapes). Composition: top-down diagonal, figure about one-fifth of the frame, wall cutting across the image, generous empty paving and rooftops around. Character flat single-tone colors, cool dark-ink outline (#283030), almost no folds. Matte colors only. No glowing swooshes, no white energy streaks, no speed-line burst, no realistic face, no 3D, no text, no watermark.
 
-> 实测：风效会被画得略「发亮」。需要更克制时加 `motion arcs as flat opaque shapes, matte, no glow`。
+> 教训（v0.1.0 版被用户否掉）：写「martial-artist / wuxia leap / wind gust」会滑向普通武侠插画——脸变写实、风效发白发亮、背景塞满。动作戏要：
+> - 用**具体物件画出风的路径**（一串银杏叶、晾的布、灯笼穗），不要画抽象风刃；
+> - 角色脸保持**简笔**（单线杏眼、省略鼻子），衣物拉成**扁平飘带**；
+> - 俯拍或远景，人物约占 1/5，周围留空；
+> - 明确写 `matte colors only, no glowing swooshes, no white energy streaks`；
+> - 先用一张满意的日常图做风格参考图再生成，统一度明显更好。
 
 **C. Q 版角色（chibi-spirit.jpg）**
 > Chibi character design in the style of hand-drawn Chinese Flash web animation. A tiny round white fox spirit, 1:1 head-to-body, round flattened head, huge oval eyes with a single white highlight, small 'ω' mouth, rounded-triangle ears with flat yellow-green inner fill (#9CCB5A), teardrop body, stubby cylinder legs, long tail of even thickness. Thick uniform dark-brown outline (#402820), flat pastel fills, no shading, one light flat cast shadow on the ground. Simple low-saturation beige and grey-green brush-textured backdrop. Three poses side by side: sitting, stretching, curled asleep. No 3D, no gloss, no gradients, no sparkles, no text.
