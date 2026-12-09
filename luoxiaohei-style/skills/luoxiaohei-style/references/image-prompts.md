@@ -79,6 +79,7 @@ oversaturated rainbow colors, Disney 3D look, sticker gloss, watermark, text, lo
 > - 俯拍或远景，人物约占 1/5，周围留空；
 > - 明确写 `matte colors only, no glowing swooshes, no white energy streaks`；
 > - 先用一张满意的日常图做风格参考图再生成，统一度明显更好。
+> - 形变要克制：只拖一只脚或衣摆，**不要整条腿/整个身体拉成橡皮**（实测「body stretched long like an elastic smear」会变得离谱，用户否掉）。
 
 **C. Q 版角色（chibi-spirit.jpg）**
 > Chibi character design in the style of hand-drawn Chinese Flash web animation. A tiny round white fox spirit, 1:1 head-to-body, round flattened head, huge oval eyes with a single white highlight, small 'ω' mouth, rounded-triangle ears with flat yellow-green inner fill (#9CCB5A), teardrop body, stubby cylinder legs, long tail of even thickness. Thick uniform dark-brown outline (#402820), flat pastel fills, no shading, one light flat cast shadow on the ground. Simple low-saturation beige and grey-green brush-textured backdrop. Three poses side by side: sitting, stretching, curled asleep. No 3D, no gloss, no gradients, no sparkles, no text.
