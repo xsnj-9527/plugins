@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "style-mimic",
+  "displayName": "Style Mimic",
+  "version": "0.1.0",
+  "description": "给 AI 参考素材（图片），严格模仿其美术风格：素材入库 → 结构化风格卡（维度参数+脚本采样配色+禁止项）→ 双通道生成（参考原图+风格卡）→ 对照验收迭代。",
+  "suggestedPrompts": [
+    "按这张参考图的美术风格，画一只戴围巾抱热可可的橘猫",
+    "分析这张图的风格，产出一张风格卡",
+    "把这张图转换成参考图的风格，保留主体比例"
+  ],
+  "author": {
+    "name": "Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "style",
+    "image",
+    "imitation",
+    "reference",
+    "art-style"
+  ]
+}

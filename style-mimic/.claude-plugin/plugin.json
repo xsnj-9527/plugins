@@ -1,0 +1,8 @@
+{
+  "name": "style-mimic",
+  "description": "Reference-material art style imitation: analyze images into measurable style cards, generate with reference + card, verify against a checklist.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Zheng"
+  }
+}
