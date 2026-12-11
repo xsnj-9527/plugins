@@ -1,6 +1,6 @@
 {
   "name": "taste-atlas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A personal taste atlas on two axes (creator style x creative form): measurable style cards learned from your own collections, one file per card with two-axis frontmatter, entity pages and a generated index. Five verb-shaped skills — browse/select, learn a style from references, generate from a learned card, translate a card into a UI design brief, and sync collection increments behind an approval gate. Cards are data, not skills; reference images and the works ledger stay in a private local archive.",
   "author": {
     "name": "Zheng"
