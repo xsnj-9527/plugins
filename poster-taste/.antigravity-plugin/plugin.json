@@ -1,1 +1,24 @@
-{"$schema":"https://antigravity.google/schemas/v1/plugin.json","author":{"name":"Zheng"},"description":"用已学好的品味生成插图/海报/封面/主视觉：选风格卡（用户 Cosmos 收藏提炼的世纪中期海报卡优先，杂志编辑大图卡其次）→ 按卡内 prompt 骨架生成 → 对照验收清单 → 偏差写回卡片。","displayName":"品味海报生成","keywords":["poster","illustration","image-generation","style-card","editorial","taste"],"license":"MIT","name":"poster-taste","suggestedPrompts":["按我的品味生成一张海报","用 poster-taste 给这篇文章做封面图","生成一张杂志感主视觉"],"version":"0.1.0"}
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "poster-taste",
+  "displayName": "品味海报生成",
+  "version": "0.1.0",
+  "description": "用已学好的品味生成插图/海报/封面/主视觉：选风格卡（用户 Cosmos 收藏提炼的世纪中期海报卡优先，杂志编辑大图卡其次）→ 按卡内 prompt 骨架生成 → 对照验收清单 → 偏差写回卡片。",
+  "suggestedPrompts": [
+    "按我的品味生成一张海报",
+    "用 poster-taste 给这篇文章做封面图",
+    "生成一张杂志感主视觉"
+  ],
+  "author": {
+    "name": "Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "poster",
+    "illustration",
+    "image-generation",
+    "style-card",
+    "editorial",
+    "taste"
+  ]
+}
