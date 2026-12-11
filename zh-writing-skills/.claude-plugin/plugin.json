@@ -1,0 +1,8 @@
+{
+  "name": "zh-writing-skills",
+  "description": "Three Chinese writing skills for AI agents, with a runnable checker and eval set: zh-de-slop removes Chinese-specific AI tells (对举句式、万能形容词、企业黑话、翻译腔), zh-answer-first puts the conclusion in the first sentence, zh-ask-first clears ambiguity in one round of at most three questions before starting work.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Church Zheng"
+  }
+}
