@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "zh-writing-skills",
+  "displayName": "中文写作技能包",
+  "version": "0.1.0",
+  "description": "给 AI 代理用的三个中文技能，附可运行的检查器和评测集：zh-de-slop 去中文自己的 AI 味（对举句式过密、万能形容词、企业黑话、翻译腔），zh-answer-first 第一句就给答案，zh-ask-first 动手前一次最多问三个问题把歧义问清。特征总表带边界说明，评测集同时验改写干净、检测器有效、信息保留。",
+  "suggestedPrompts": [
+    "把这段中文改得不像 AI 写的，信息别丢",
+    "用 zh-de-slop 检查这个 README 有没有 AI 味",
+    "回答这个问题：第一句先给结论，理由放后面",
+    "开工前先分析这个需求，有歧义一次问清"
+  ],
+  "author": {
+    "name": "Church Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "chinese",
+    "writing",
+    "de-slop",
+    "humanizer",
+    "evals",
+    "technical-writing"
+  ]
+}
