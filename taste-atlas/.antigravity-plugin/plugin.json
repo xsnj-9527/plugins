@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "taste-atlas",
   "displayName": "品味图谱",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "把个人收藏画成一张可导航的品味图谱：创作者风格 × 创作形式双轴，风格卡只存一份（frontmatter 标双轴），实体页 + 脚本生成索引。五个按动词分的 skills：查图谱选卡 / 从参考素材学风格出卡 / 用已学好的卡出图 / 把风格译成网站 UI 设计简报 / 周级同步收藏增量（点头才落卡）。卡片是数据不是 skill；参考图与收藏账本只留本地私有档案。",
   "author": {
     "name": "Zheng"
