@@ -1,8 +1,25 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "expo-editorial",
-  "description": "Warm editorial theme pack for Expo apps: UI Studio's paper, ink and terracotta palette with serif type, as tokens and components that follow Expo's expo-design-system skill.",
+  "displayName": "Expo Editorial（温暖编辑风）",
   "version": "0.1.1",
+  "description": "Warm editorial theme pack for Expo apps: UI Studio's paper, ink and terracotta palette with serif type, as tokens and components that follow Expo's expo-design-system skill.",
+  "suggestedPrompts": [
+    "用 expo-editorial 给我的 Expo 应用换上温暖编辑风：纸色底、衬线字、发丝线",
+    "按 expo-theme-editorial 的 tokens 做一个带深色模式的阅读类 App 首页",
+    "检查我的 Expo 项目哪里不符合温暖编辑风的规则"
+  ],
   "author": {
     "name": "Zheng"
-  }
+  },
+  "license": "MIT",
+  "keywords": [
+    "expo",
+    "react-native",
+    "theme",
+    "editorial",
+    "design-system",
+    "mobile",
+    "ui"
+  ]
 }
