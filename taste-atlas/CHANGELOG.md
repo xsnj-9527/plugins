@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-12-11
+
+第一次收藏同步（Google Arts & Culture，8 → 33 件；用户批准分类后落卡）。
+
+- `van-gogh-post-impressionism` 更新：13 件、主样本 12，年代扩至 1888–1890；
+  「蓝+黄近七成」推翻为黄+绿六成，零留白拆分为画满的安静单色域与厚度分层，
+  天空比例/统治色域/竖版等规律按支持率降级。confidence 保持 medium。
+- 新增 `japanese-woodblock-print`（form，draft，low）：收藏 7 件取证 4，
+  蚀刻件排除主参数作对照支线；江户浮世绘与新版画以纸色参与度分界。
+- 新增 `impressionist-open-air`（taste-cluster，draft，low）：5 件取证 5，
+  主样本 4 + 前印象派边界件 1；雾光/晴日两模式，与梵高卡划清边界。
+- 实体页新增北斋、广重与 8 位单件待攒创作者，形式新增 `woodblock-print`、`fresco`。
+  单件只挂名不硬建卡。works 账本、参考图、水位线仍只在本地私有档案。
+
 ## 0.1.0 — 2026-12-11
 
 第一版：把 poster-taste 与 style-mimic 并入双轴图谱，先验证「共用 library」跑得通。
