@@ -14,14 +14,19 @@
 
 > `AGENTS.md` 按节承载这五个插件的策略：第 1 节需求分析、第 2 节创意工坊上传、第 3 节 GitHub 上传、
 > 第 4 节 Windows 命令、第 5 节中途插话。
+>
+> **数一下免得困惑：五个插件，只有四个 skill。** Windows Bridge（插件四）没有单独的 skill——
+> 它的入口就是 `win.sh` 脚本本身（`win` / `winps` 两个命令），使用纪律写在 `AGENTS.md` 第 4 节，
+> 不需要再包一层技能。其余四个插件各带一个 skill：`dst-workshop-upload`、`requirement-analysis`、
+> `github-upload`、`midtask-interrupt`。
 
 ## 安装
 
-DSH 的用户级配置根目录是 `$DSH_HOME`（默认 `~/.dsh`）。四个动作：
+DSH 的用户级配置根目录是 `$DSH_HOME`（默认 `~/.dsh`）。五个动作：
 
 ```bash
 # 1) 用户级策略：被每个会话开场自动注入
-cp AGENTS.md "$DSH_HOME/AGENTS.md"        # 若已有，改成手动合并第 1、2、3 节
+cp AGENTS.md "$DSH_HOME/AGENTS.md"        # 若已有，改成手动合并第 1–5 节
 
 # 2) 技能：出现在所有会话的技能目录里
 mkdir -p "$DSH_HOME/skills"
@@ -32,6 +37,12 @@ cp smart_upload.js ~/smart_upload.js
 
 # 4) GitHub 推送脚本
 cp gh_push.js ~/gh_push.js
+
+# 5) Windows Bridge：脚本本体 + win / winps 两个软链（脚本按调用名分派；路径按本机布局调整）
+mkdir -p ~/.hermes/scripts ~/.local/bin
+cp win.sh ~/.hermes/scripts/win.sh && chmod +x ~/.hermes/scripts/win.sh
+ln -sf ~/.hermes/scripts/win.sh ~/.local/bin/win
+ln -sf ~/.hermes/scripts/win.sh ~/.local/bin/winps
 ```
 
 装完**不需要重启**：策略文件在下一轮对话即生效，技能会被目录监听器自动收进目录。
