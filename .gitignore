@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.tgz
+
+# 环境与密钥（永远不进仓库）
+.env
+.env.*
+!.env.example
+.dsh/
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.bak-*
+
+# 本地私有素材：参考图只留本机，公开的只有提炼后的卡与方法
+# 约定目录名（任意层级）：local-references/ 放参考原图
+# 各插件自己的私有账本/水位线路径由该插件目录内的 .gitignore 管，根目录不猜路径
+local-references/
+**/local-references/
+*.local.*
