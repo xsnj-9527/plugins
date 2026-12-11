@@ -14,6 +14,7 @@ type: form
 
 ## 旗下卡片（生成区）
 
-- [梵高后印象派厚涂（1889–1890 成熟期）](../cards/van-gogh-post-impressionism.md) — `van-gogh-post-impressionism` · creator · active · confidence medium · 取证 7/8 件（2026-12-11）
+- [印象派外光（水边与花园的日光）](../cards/impressionist-open-air.md) — `impressionist-open-air` · taste-cluster · draft · confidence low · 取证 5/5 件（2026-12-11）
+- [梵高后印象派厚涂（1888–1890 成熟期）](../cards/van-gogh-post-impressionism.md) — `van-gogh-post-impressionism` · creator · active · confidence medium · 取证 12/13 件（2026-12-11）
 
 <!-- END GENERATED: cards -->
