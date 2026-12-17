@@ -1,0 +1,5 @@
+# Infinite Canvas bundle patch for DeepSeek Harness (DSH).
+# Registers tools, optional web panel routes, and bundled design skill.
+- insert:
+    - id: infinite-canvas
+      name: infinite-canvas

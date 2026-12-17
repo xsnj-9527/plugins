@@ -1,0 +1,87 @@
+{
+  "name": "infinite-canvas",
+  "version": "0.2.0",
+  "description": "Cross-agent interactive design workbench (Antigravity, DSH, OpenCode, Claude Code, Codex, Cursor) with live Tweaks, multi-element sidebar annotations, and first-class LLM code-drawn visuals.",
+  "type": "module",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./client": "./dsh/client.js",
+    "./mcp": "./dist/server.mjs",
+    "./core": "./server/project.mjs"
+  },
+  "bin": {
+    "infinite-canvas": "./dist/server.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "files": [
+    ".antigravity-plugin",
+    ".claude-plugin",
+    ".mcp.json",
+    "mcp_config.json",
+    "cordis.patch.yml",
+    "assets",
+    "dist",
+    "dsh",
+    "server/project.mjs",
+    "server/http-api.mjs",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node test/all.test.mjs",
+    "sync": "node scripts/sync-plugin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Zheng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xsnj-9527/plugins.git",
+    "directory": "infinite-canvas"
+  },
+  "homepage": "https://github.com/xsnj-9527/plugins/tree/main/infinite-canvas",
+  "keywords": [
+    "infinite-canvas",
+    "dsh-plugin",
+    "mcp",
+    "mcp-app",
+    "opencode",
+    "design",
+    "ui-studio",
+    "taste-atlas"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "esbuild": "^0.25.0",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.0.0",
+    "zod": "^4.0.0"
+  }
+}

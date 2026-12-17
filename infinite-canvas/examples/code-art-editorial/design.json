@@ -1,0 +1,57 @@
+{
+  "title": "纸上几何 · 无生图代码绘示例",
+  "surface": "web",
+  "theme": "theme-editorial",
+  "brief": null,
+  "screens": [
+    {
+      "file": "index.html",
+      "name": "专题页"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "accent",
+      "label": "主强调色",
+      "type": "select",
+      "var": "--terracotta",
+      "options": [
+        { "label": "陶土", "value": "#C96442" },
+        { "label": "橄榄", "value": "#6B7045" },
+        { "label": "靛灰", "value": "#43596B" }
+      ],
+      "value": "#C96442"
+    },
+    {
+      "id": "radius",
+      "label": "微圆角",
+      "type": "range",
+      "var": "--radius",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "value": 2
+    },
+    {
+      "id": "density",
+      "label": "笔触密度",
+      "type": "range",
+      "var": "--art-density",
+      "min": 6,
+      "max": 18,
+      "step": 2,
+      "unit": "",
+      "value": 12
+    },
+    {
+      "id": "grain",
+      "label": "纸面纹理",
+      "type": "toggle",
+      "attr": "data-grain",
+      "on": "on",
+      "off": "off",
+      "value": "on"
+    }
+  ]
+}

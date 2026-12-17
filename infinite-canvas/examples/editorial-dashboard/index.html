@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN" data-grain="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>刊物订阅总览 · 订阅数据仪表盘</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <style>
+      :root {
+        --space-gap: 1.5rem;
+      }
+
+      /* 由 data-grain 属性切换纸面颗粒 */
+      html[data-grain="off"] .paper-grain::before {
+        opacity: 0;
+      }
+
+      .app-frame {
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        min-height: 100vh;
+        position: relative;
+        z-index: 1;
+      }
+
+      .sidebar {
+        border-right: 1px solid var(--rule);
+        padding: 1.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+        background: var(--paper-light);
+      }
+
+      .brand-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .brand-mark {
+        width: 100%;
+        max-width: 136px;
+        height: auto;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        mix-blend-mode: multiply;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .nav-item a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.45rem 0.6rem;
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        border-left: 2px solid transparent;
+      }
+
+      .nav-item a.is-active {
+        color: var(--ink);
+        background: var(--paper);
+        border-left-color: var(--terracotta);
+      }
+
+      .sidebar-note {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+
+      .main-content {
+        padding: var(--space-gap);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-gap);
+        min-width: 0;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--rule);
+        flex-wrap: wrap;
+      }
+
+      .page-title {
+        font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+        margin-top: 0.25rem;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .btn--accent {
+        background: var(--terracotta);
+        color: var(--paper-light);
+        border: 1px solid var(--terracotta);
+      }
+
+      .btn--accent:hover {
+        background: var(--terracotta-deep);
+        border-color: var(--terracotta-deep);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-gap);
+      }
+
+      .metric-cell {
+        background: var(--paper-light);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .metric-label {
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+
+      .metric-value {
+        font-family: var(--font-display);
+        font-size: clamp(1.65rem, 2.2vw, 2.25rem);
+        line-height: 1.1;
+        color: var(--ink);
+      }
+
+      .metric-value--accent {
+        color: var(--terracotta);
+      }
+
+      .metric-delta {
+        font-size: 0.8125rem;
+        color: var(--olive);
+      }
+
+      .metric-delta--warn {
+        color: var(--terracotta-deep);
+      }
+
+      .content-split {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: var(--space-gap);
+      }
+
+      .panel {
+        background: var(--paper-light);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .panel-title {
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .panel-meta {
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+
+      .bar-chart {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: end;
+        gap: 0.75rem;
+        height: 184px;
+        padding-top: 1rem;
+      }
+
+      .bar-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+      .bar-fill {
+        width: 100%;
+        border-radius: var(--radius) var(--radius) 0 0;
+        background: var(--rule);
+        transition: height 280ms var(--ease);
+      }
+
+      .bar-fill--peak {
+        background: var(--terracotta);
+      }
+
+      .bar-label {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+
+      .ledger {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      .ledger th,
+      .ledger td {
+        text-align: left;
+        padding: 0.65rem 0.25rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .ledger th {
+        font-weight: 400;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+
+      .ledger tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .ledger .num {
+        text-align: right;
+        font-family: var(--font-display);
+      }
+
+      .tag-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: var(--radius);
+        background: var(--terracotta);
+        margin-right: 0.45rem;
+        vertical-align: middle;
+      }
+
+      .tag-dot--olive {
+        background: var(--olive);
+      }
+
+      @media (max-width: 900px) {
+        .app-frame {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+          padding: 1rem 1.25rem;
+          gap: 1rem;
+        }
+        .nav-list {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .sidebar-note {
+          display: none;
+        }
+        .metrics-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .content-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .metrics-grid {
+          grid-template-columns: 1fr;
+        }
+        .brand-mark {
+          max-width: 96px;
+        }
+      }
+    </style>
+  </head>
+  <body class="paper-grain">
+    <div class="app-frame">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand-block">
+          <img
+            class="brand-mark"
+            src="./assets/editorial-mark.png"
+            alt="纸页订阅刊物几何标识"
+          />
+          <div class="brand-name">纸页季刊</div>
+          <span class="overline">Issue 24 · 2026 Q4</span>
+        </div>
+
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="#overview" class="is-active">订阅总览</a></li>
+            <li class="nav-item"><a href="#cohorts">续订留存</a></li>
+            <li class="nav-item"><a href="#editions">特辑营收</a></li>
+            <li class="nav-item"><a href="#readers">读者来信</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-note">
+          数据口径：自然月净结算收入，已扣除渠道手续费与退款。
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header" data-reveal>
+          <div>
+            <div class="overline">Subscription Ledger</div>
+            <h1 class="page-title">十二月订阅与留存总览</h1>
+          </div>
+          <div class="header-actions">
+            <a class="btn btn--ghost" href="#export">导出月报</a>
+            <a class="btn btn--accent" href="#new-tier">新建方案</a>
+          </div>
+        </header>
+
+        <section class="metrics-grid" aria-label="核心指标" data-reveal data-reveal-delay="1">
+          <article class="metric-cell">
+            <span class="metric-label">月度经常性收入（MRR）</span>
+            <strong class="metric-value metric-value--accent">¥184,600</strong>
+            <span class="metric-delta">环比 +8.4% · 新增 142 席</span>
+          </article>
+          <article class="metric-cell">
+            <span class="metric-label">有效年费读者</span>
+            <strong class="metric-value">3,418</strong>
+            <span class="metric-delta">年费占比 67.2%</span>
+          </article>
+          <article class="metric-cell">
+            <span class="metric-label">90 日续订率</span>
+            <strong class="metric-value">91.6%</strong>
+            <span class="metric-delta">高于年度目标 1.6 pt</span>
+          </article>
+          <article class="metric-cell">
+            <span class="metric-label">本月净流失</span>
+            <strong class="metric-value">1.9%</strong>
+            <span class="metric-delta metric-delta--warn">较上月微升 0.2 pt</span>
+          </article>
+        </section>
+
+        <section class="content-split" data-reveal data-reveal-delay="2">
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">近六个月净新增订阅</h2>
+              <span class="panel-meta">单位：有效订阅席位</span>
+            </div>
+            <div class="bar-chart" role="img" aria-label="7月至12月净新增订阅柱状图，12月达到峰值 312 席">
+              <div class="bar-col">
+                <div class="bar-fill" style="height: 46%"></div>
+                <span class="bar-label">7月</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height: 54%"></div>
+                <span class="bar-label">8月</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height: 62%"></div>
+                <span class="bar-label">9月</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height: 58%"></div>
+                <span class="bar-label">10月</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height: 78%"></div>
+                <span class="bar-label">11月</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill bar-fill--peak" style="height: 96%"></div>
+                <span class="bar-label">12月</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">订阅档位结构</h2>
+              <span class="panel-meta">截至 2026-12-17</span>
+            </div>
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>档位</th>
+                  <th class="num">人数</th>
+                  <th class="num">月度贡献</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-dot"></span>纸电联订（年付）</td>
+                  <td class="num">1,290</td>
+                  <td class="num">¥89,400</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-dot tag-dot--olive"></span>数字全文（年付）</td>
+                  <td class="num">2,128</td>
+                  <td class="num">¥68,100</td>
+                </tr>
+                <tr>
+                  <td><span class="tag-dot tag-dot--olive"></span>数字全文（月付）</td>
+                  <td class="num">964</td>
+                  <td class="num">¥27,100</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="./motion.js"></script>
+  </body>
+</html>

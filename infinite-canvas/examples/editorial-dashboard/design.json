@@ -1,0 +1,53 @@
+{
+  "title": "订阅数据仪表盘",
+  "surface": "app",
+  "theme": "theme-editorial",
+  "brief": null,
+  "screens": [
+    {
+      "file": "index.html",
+      "name": "总览"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "radius",
+      "label": "圆角",
+      "type": "range",
+      "var": "--radius",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "value": 2
+    },
+    {
+      "id": "accent",
+      "label": "强调色",
+      "type": "color",
+      "var": "--terracotta",
+      "value": "#C96442"
+    },
+    {
+      "id": "gap",
+      "label": "版面密度",
+      "type": "select",
+      "var": "--space-gap",
+      "options": [
+        { "label": "紧凑", "value": "1rem" },
+        { "label": "标准", "value": "1.5rem" },
+        { "label": "宽松", "value": "2.25rem" }
+      ],
+      "value": "1.5rem"
+    },
+    {
+      "id": "grain",
+      "label": "纸面纹理",
+      "type": "toggle",
+      "attr": "data-grain",
+      "on": "on",
+      "off": "off",
+      "value": "on"
+    }
+  ]
+}

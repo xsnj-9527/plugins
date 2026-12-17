@@ -1,0 +1,8 @@
+{
+  "name": "infinite-canvas",
+  "description": "Cross-agent interactive design canvas (MCP App + loopback browser companion) for previewing, live-tweaking, and annotating web, app, and mobile UI designs with zero external model APIs and first-class LLM code-drawn visuals.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Zheng"
+  }
+}

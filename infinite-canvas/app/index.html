@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Canvas</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="toolbar" aria-label="画布工具栏">
+        <div class="toolbar-left">
+          <button
+            id="btn-recent"
+            class="icon-btn"
+            type="button"
+            title="最近项目"
+            aria-label="最近项目"
+            hidden
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="title-group">
+            <span id="project-title" class="project-title">Infinite Canvas</span>
+            <span id="project-meta" class="project-meta" hidden></span>
+          </div>
+        </div>
+
+        <div id="toolbar-controls" class="toolbar-controls" hidden>
+          <div class="segmented" role="group" aria-label="视口类型">
+            <button type="button" class="seg-btn" data-surface="web">网页</button>
+            <button type="button" class="seg-btn" data-surface="app">应用</button>
+            <button type="button" class="seg-btn" data-surface="mobile">移动端</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="缩放控制">
+            <button type="button" class="seg-btn" data-zoom="fit">适应</button>
+            <button type="button" class="seg-btn" data-zoom="0.5">50%</button>
+            <button type="button" class="seg-btn" data-zoom="1">100%</button>
+          </div>
+          <span id="zoom-readout" class="zoom-readout" title="Ctrl + 滚轮缩放，普通滚轮或空格拖拽平移">100%</span>
+
+          <button id="btn-refresh" class="tool-btn" type="button" title="重新读取项目文件">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.35-3.42M13 2.8v2.7h-2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>刷新</span>
+          </button>
+
+          <button id="btn-comment" class="tool-btn" type="button" aria-pressed="false" title="在画布上点选一个或多个元素并写批注">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7l-3 2.5v-2.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z" stroke-linejoin="round" />
+            </svg>
+            <span>批注</span>
+            <span id="btn-comment-badge" class="btn-badge" hidden>0</span>
+          </button>
+
+          <button id="btn-sidebar" class="tool-btn" type="button" aria-pressed="true" title="展开或收起右侧面板">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.2" />
+              <line x1="10" y1="2.5" x2="10" y2="13.5" />
+            </svg>
+            <span>面板</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="warnings-bar" class="warnings-bar" hidden></div>
+
+      <main class="workspace">
+        <!-- 空状态与最近项目 -->
+        <section id="empty-view" class="empty-view">
+          <div class="empty-inner">
+            <h1 class="empty-heading">Infinite Canvas</h1>
+            <p class="empty-desc">在对话里描述你想要的界面，AI 会把设计打开到这里。</p>
+            <div id="recent-section" class="recent-section" hidden>
+              <div class="section-label">最近项目</div>
+              <ul id="recent-list" class="recent-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 错误视图 -->
+        <section id="error-view" class="empty-view" hidden>
+          <div class="empty-inner error-box">
+            <h1 class="empty-heading">无法加载设计项目</h1>
+            <ul id="error-list" class="error-list"></ul>
+            <button id="btn-error-back" class="tool-btn" type="button">返回最近项目</button>
+          </div>
+        </section>
+
+        <!-- 加载提示 -->
+        <section id="loading-view" class="empty-view" hidden>
+          <div class="empty-inner">
+            <p id="loading-text" class="empty-desc">正在载入设计画布…</p>
+          </div>
+        </section>
+
+        <!-- 无限画布视口 -->
+        <section id="canvas-viewport" class="canvas-viewport" hidden aria-label="设计画布">
+          <div id="canvas-stage" class="canvas-stage"></div>
+          <div id="pan-shield" class="pan-shield" hidden></div>
+          <div id="canvas-hint" class="canvas-hint">滚轮平移 · Ctrl+滚轮缩放 · 空格拖拽</div>
+        </section>
+
+        <!-- 右侧检查与批注面板（调节 / 批注双标签） -->
+        <aside id="side-panel" class="side-panel" hidden aria-label="设计检查面板">
+          <div class="side-tabs" role="tablist" aria-label="侧边栏模式">
+            <button
+              id="tab-tweaks"
+              class="side-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="pane-tweaks"
+            >
+              <span>调节</span>
+              <span id="tweaks-dirty" class="dirty-dot" title="有未保存的调节" hidden></span>
+              <span id="tweaks-count" class="tab-count">0</span>
+            </button>
+            <button
+              id="tab-comments"
+              class="side-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="pane-comments"
+            >
+              <span>批注</span>
+              <span id="comments-count" class="tab-count">0</span>
+            </button>
+          </div>
+
+          <!-- 标签 1：调节参数 -->
+          <div id="pane-tweaks" class="side-pane" role="tabpanel" aria-labelledby="tab-tweaks">
+            <div id="tweaks-body" class="side-body"></div>
+            <div class="side-footer">
+              <span id="tweaks-status" class="side-status"></span>
+              <div class="side-btns">
+                <button id="btn-tweaks-reset" class="tool-btn" type="button" disabled>重置</button>
+                <button id="btn-tweaks-save" class="primary-btn" type="button" disabled>保存</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 标签 2：多区域批注 -->
+          <div id="pane-comments" class="side-pane" role="tabpanel" aria-labelledby="tab-comments" hidden>
+            <div class="pick-bar">
+              <span id="pick-indicator" class="pick-indicator">点击画布中的图片、标题或文字添加批注</span>
+              <button id="btn-pick-toggle" class="tool-btn" type="button" aria-pressed="false">开始点选</button>
+            </div>
+            <div id="comments-body" class="side-body comments-list"></div>
+            <div class="side-footer">
+              <span id="comments-status" class="side-status"></span>
+              <div class="side-btns">
+                <button id="btn-comments-clear" class="tool-btn" type="button" disabled>清空</button>
+                <button id="btn-comments-send" class="primary-btn" type="button" disabled>发送给 AI</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

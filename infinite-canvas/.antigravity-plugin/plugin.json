@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "infinite-canvas",
+  "displayName": "Infinite Canvas",
+  "version": "0.2.0",
+  "description": "跨 Agent 的交互式设计画布（Infinite Canvas）：实时预览、视口切换、Tweaks 调参与多区域元素批注，零外部模型 API，联动 ui-studio 主题体系与 taste-atlas 品味简报，并原生支持无生图模型下的代码绘图工作流。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "用 Infinite Canvas 做一个订阅数据仪表盘",
+    "用 editorial 主题设计一个移动端阅读 App 首页，在 Infinite Canvas 打开",
+    "按我的品味卡做一个作品集官网，纯代码绘制插画并打开到 Infinite Canvas"
+  ],
+  "author": {
+    "name": "Zheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "infinite-canvas",
+    "design",
+    "canvas",
+    "ui",
+    "prototype",
+    "ui-studio",
+    "taste-atlas",
+    "mcp-app",
+    "svg-art"
+  ]
+}

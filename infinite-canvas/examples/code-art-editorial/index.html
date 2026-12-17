@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN" data-grain="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>纸上几何 · 无生图代码绘示例</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <style>
+      :root {
+        --art-density: 12;
+      }
+
+      html[data-grain="off"] .paper-grain::before {
+        opacity: 0;
+      }
+
+      .overline {
+        color: var(--terracotta);
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 4rem;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .masthead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--rule);
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .nav {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .nav a {
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        color: var(--terracotta);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 4vw, 3.25rem);
+        line-height: 1.15;
+        font-weight: 400;
+        margin: 0;
+      }
+
+      .hero-lead {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--ink-soft);
+        margin: 0;
+        max-width: 44ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding-top: 0.4rem;
+      }
+
+      .btn--accent {
+        background: var(--terracotta);
+        color: var(--paper-light);
+        border: 1px solid var(--terracotta);
+      }
+
+      .visual-frame {
+        margin: 0;
+        background: var(--paper-light);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .visual-frame svg,
+      .visual-frame canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: calc(var(--radius) / 2);
+      }
+
+      .visual-frame canvas {
+        height: 280px;
+      }
+
+      .visual-caption {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--rule);
+        padding-top: 0.55rem;
+      }
+
+      .essay-split {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.5rem;
+        align-items: start;
+        padding-top: 2rem;
+        border-top: 1px solid var(--rule);
+      }
+
+      .essay-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .essay-copy h2 {
+        font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+        font-weight: 400;
+        margin: 0;
+      }
+
+      .essay-copy p {
+        margin: 0;
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      @media (max-width: 860px) {
+        .page {
+          padding: 1.5rem 1.1rem 3rem;
+        }
+        .hero,
+        .essay-split {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="paper-grain">
+    <div class="page">
+      <header class="masthead">
+        <span class="brand">纸上几何 · Code Art Edition</span>
+        <nav class="nav" aria-label="主导航">
+          <a href="#svg-study">矢量构成</a>
+          <a href="#canvas-study">程序肌理</a>
+          <a href="#notes">版式笔记</a>
+        </nav>
+      </header>
+
+      <section id="svg-study" class="hero" data-reveal>
+        <div class="hero-copy">
+          <span class="overline">Issue 01 · Zero-Bitmap Visuals</span>
+          <h1 class="hero-title">没有生图模型时，代码本身就是画笔</h1>
+          <p class="hero-lead">
+            左侧文字与右侧包豪斯几何插画共享同一套 CSS 主题变量。拖动侧边栏的「主强调色」，整幅 SVG 构成与下方的程序化画布会同步响应，无需重新生成位图。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--accent" href="#canvas-study">查看程序肌理</a>
+            <a class="btn btn--ghost" href="#notes">阅读设计约束</a>
+          </div>
+        </div>
+
+        <figure class="visual-frame" data-visual="code-svg">
+          <svg
+            viewBox="0 0 460 320"
+            role="img"
+            aria-label="包豪斯风格纸上建筑与拱门几何构成插画，使用主题强调色、橄榄绿、暖砂与墨炭构成"
+          >
+            <title>包豪斯纸上建筑几何构成</title>
+            <rect x="0" y="0" width="460" height="320" fill="var(--paper, #F4EFE6)" />
+            <!-- 细版式基准线 -->
+            <g stroke="var(--rule, #D9D2C5)" stroke-width="1">
+              <line x1="28" y1="28" x2="432" y2="28" />
+              <line x1="28" y1="292" x2="432" y2="292" />
+              <line x1="230" y1="28" x2="230" y2="292" stroke-dasharray="3 4" />
+            </g>
+            <!-- 背景浅砂块 -->
+            <rect x="44" y="54" width="168" height="212" fill="var(--rule, #D9D2C5)" fill-opacity="0.58" />
+            <!-- 主强调色拱门 -->
+            <path
+              d="M 152 266 L 152 146 A 78 78 0 0 1 308 146 L 308 266 Z"
+              fill="var(--terracotta, #C96442)"
+              fill-opacity="0.9"
+            />
+            <!-- 橄榄色平衡块 -->
+            <rect x="272" y="76" width="128" height="92" fill="var(--olive, #7A7D4E)" fill-opacity="0.86" />
+            <!-- 纸面切口半圆 -->
+            <circle cx="230" cy="156" r="42" fill="var(--paper-light, #FAF7F1)" />
+            <!-- 墨炭构成线与平衡点 -->
+            <g fill="none" stroke="var(--ink, #1F1E1C)" stroke-width="1.6">
+              <rect x="74" y="92" width="110" height="148" />
+              <line x1="74" y1="166" x2="388" y2="166" />
+              <circle cx="230" cy="156" r="14" fill="var(--ink, #1F1E1C)" />
+            </g>
+            <!-- 角落刊号排线 -->
+            <g stroke="var(--ink-soft, #5C5A55)" stroke-width="1">
+              <line x1="336" y1="220" x2="400" y2="220" />
+              <line x1="354" y1="232" x2="400" y2="232" />
+              <line x1="370" y1="244" x2="400" y2="244" />
+            </g>
+          </svg>
+          <figcaption class="visual-caption">
+            <span>Fig. 01 · 手工内联 SVG（CSS 变量实时驱动）</span>
+            <span>carrier: svg</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="canvas-study" class="essay-split" data-reveal data-reveal-delay="1">
+        <figure class="visual-frame" data-visual="code-canvas">
+          <canvas
+            id="art-canvas"
+            role="img"
+            aria-label="程序化调色刀色块与墨线画布，色块数量与主题强调色随 Tweaks 实时重绘"
+          ></canvas>
+          <figcaption class="visual-caption">
+            <span>Fig. 02 · 程序化 Canvas（监听 infinite-canvas:tweaks）</span>
+            <span>carrier: canvas</span>
+          </figcaption>
+        </figure>
+
+        <div id="notes" class="essay-copy">
+          <span class="overline">Procedural Surface</span>
+          <h2>一块能随参数呼吸的程序化画布</h2>
+          <p>
+            左侧插画没有引用任何外部 PNG 或网络图片，而是在本地脚本中通过确定性种子与高分屏缩放即时绘制。拖动侧边栏的「笔触密度」滑块或切换「主强调色」色样，画布都会收到
+            <code>infinite-canvas:tweaks</code> 事件并立即重绘。
+          </p>
+          <p>
+            在批注模式下点击上方任意一幅图，Infinite Canvas 会将整幅 SVG 或 Canvas 识别为单个视觉选区，并把载体类型（<code>svg</code> / <code>canvas</code>）随批注一并交回给 Agent。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./motion.js"></script>
+    <script src="./assets/procedural-art.js"></script>
+  </body>
+</html>
