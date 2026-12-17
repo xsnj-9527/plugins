@@ -66,7 +66,7 @@ taste-atlas/
 
 - **ui-studio / agent-desk / expo-editorial** 是网站与应用的执行层，图谱是品味层；
   接口只有一个：taste-apply 的设计简报。定位不同，不混。
-- **poster-taste、style-mimic** 的独立旧版已被本插件并入（skill 保留原名）；
+- **poster-taste、style-mimic** 现随本插件安装（skill 保留原名）；不要同时加载独立旧版。
   新卡只进图谱的 `library/`。
 - 单一作品风格的完整插件（如 luoxiaohei-style）保持独立；它对图谱的价值是范例：
   一张风格同时出图和做网页简报，该长什么样。

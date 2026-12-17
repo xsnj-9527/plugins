@@ -15,10 +15,8 @@
 | [agent-desk](./agent-desk/) | Agent 应用桌面前端设计系统 + 页面铁律：主壳只留对话，自动化 / 技能与插件 / 设置进侧栏。**插件名 ≠ skill 名**：唯一的 skill 叫 `agent-desktop-ui`。详见 [README](./agent-desk/README.md)。 | Antigravity / Claude Code | 1.2.0 | 通用双清单装法 |
 | [expo-editorial](./expo-editorial/) | UI Studio 温暖编辑风的 Expo / React Native 移动端主题包：纸色、赤陶、衬线、发丝线，含深色模式；结构遵循 Expo 官方 expo-design-system。**插件名 ≠ skill 名**：skill 叫 `expo-theme-editorial`。详见 [README](./expo-editorial/README.md)。 | Antigravity / Claude Code（产物为 Expo/RN 代码） | 0.1.1 | 通用双清单装法；建议与 Expo 官方插件一起装 |
 | [luoxiaohei-style](./luoxiaohei-style/) | 罗小黑式二维手绘动画美术风格：一套画风核心，两种用法——AI 生图提示词（含实测配方与样图）和网页主题（tokens、组件、Flash 式弹性动效、demo）。只描述风格，不含原作图像。详见 [README](./luoxiaohei-style/README.md)。 | Antigravity / Claude Code | 0.1.1 | 通用双清单装法 |
-| [style-mimic](./style-mimic/) | 参考素材美术风格模仿：素材入库 → 结构化风格卡（可测参数 + 脚本采样配色 + 禁止项）→ 双通道生成 → 对照验收，含配色/抽帧脚本与 5 张风格卡范例。教的是方法，参考图不打包。详见 [README](./style-mimic/README.md)。 | Antigravity / Claude Code | 0.1.0 | 通用双清单装法 |
-| [poster-taste](./poster-taste/) | 品味海报生成：用已学好的风格卡出单张图（插图/海报/封面/主视觉）——Cosmos 收藏提炼的世纪中期海报卡为默认，杂志编辑大图卡其次；选卡 → 按骨架生成 → 对照验收清单 → 偏差写回卡片。详见 [README](./poster-taste/README.md)。 | Antigravity / Claude Code | 0.1.0 | 通用双清单装法 |
 
-> `style-mimic` 与 `poster-taste` 已作为同名 skills 并入 taste-atlas 共用一个卡库；上面两个独立目录本轮继续保留、仍可单独安装。**同一环境里 taste-atlas 与独立目录二选一装**，避免同名 skill 重复触发。
+> `style-mimic`（学风格）和 `poster-taste`（按风格卡出图）现在随 [taste-atlas](./taste-atlas/) 安装，不再单独维护。已有独立安装请改装 taste-atlas 并禁用同名旧版，避免重复触发；需要旧安装包结构时可查看 [清理前的快照](https://github.com/xsnj-9527/plugins/tree/ae1207477c085d2cb7f72efc69cd8a8a0ff6cf91)。
 
 ## 写作
 

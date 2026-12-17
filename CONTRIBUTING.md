@@ -53,14 +53,14 @@ Antigravity（`.antigravity-plugin/plugin.json`），字段一个都别省：
 }
 ```
 
-语言约定（照 poster-taste 的既有做法写成规矩）：**Claude 清单 description 用英文，Antigravity 清单用中文 displayName + 中文 description + 中文 suggestedPrompts**。已有插件没完全对齐的不必回头大改，新插件按这个来。
+语言约定：**Claude 清单 description 用英文，Antigravity 清单用中文 displayName + 中文 description + 中文 suggestedPrompts**。已有插件没完全对齐的不必回头大改，新插件按这个来。
 
 ## 提交前检查
 
 1. 两个 `plugin.json` 能被 JSON 解析，`name` 与目录名一致，`version` 两边相同且与 README 里写的版本相同。
 2. `LICENSE` 文件在；涉及第三方风格、官方模板的，README 里写清来源与对方许可（如 luoxiaohei-style、expo-editorial 的写法）。
 3. 每个 `SKILL.md` 的 frontmatter 有 `name`（kebab-case、与文件夹同名）和 `description`（写清触发条件和不触发的边界）。
-4. 根 README 索引里登记：放进对应分类，写平台、版本、安装一句；插件名 ≠ skill 名的注明。**加了目录没改索引 = 没发布**（poster-taste 上次就是这么漏的）。
+4. 根 README 索引里登记：放进对应分类，写平台、版本、安装一句；插件名 ≠ skill 名的注明。**加了目录没改索引 = 没发布**。
 5. README 里的相对链接逐个点得开；引用仓库外的东西（本地 skill、旧仓库）要么给全 URL，要么说明它不在本仓库。
 6. 参考原图、收藏账本、密钥、`.env` 不进仓库：参考图放 `local-references/`（根 .gitignore 已挡），插件自己的私有路径在插件目录内加 `.gitignore`。公开的是提炼后的方法与参数，不是素材本身。
 7. 装一次验一次：`agy plugin validate ./<plugin-name>` 或 `claude --plugin-dir ./<plugin-name>` 真的能触发，再写「兼容」二字；没实测的平台在 README 里如实标「未实测」。

@@ -1,6 +1,8 @@
 # 风格卡：Taffy 头像像素风
 
-- 参考素材：`references/taffy-avatar-pixel/`（reference-01 = 头像原图；example-output-01 = 2026-12-09 浴衣 Q 版转换的最终版）
+> **范例卡（examples/），不是风格库。** 只用于示范如何记录可验收的风格参数；新素材需要重新分析。参考图不随插件分发。
+
+- 参考素材：本地私有档案 `~/.taste-atlas/references/taffy-avatar-pixel/`（reference-01 = 头像原图；example-output-01 = 2026-12-09 浴衣 Q 版转换的最终版）
 - 一句话定义：2D 动漫人物渲染，但表面带轻微像素颗粒/噪点质感，像低分辨率图被放大后的柔和像素感，不是光滑的数码上色。
 - 适用产出：图片（人物、物件、场景均可）；质感是核心，载体不限。
 

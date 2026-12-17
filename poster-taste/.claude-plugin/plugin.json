@@ -1,8 +1,0 @@
-{
-  "name": "poster-taste",
-  "description": "Generate illustrations, posters, covers and hero visuals in an established personal taste: pick a saved style card, generate from its prompt skeleton, verify against its acceptance list, write deviations back.",
-  "version": "0.1.0",
-  "author": {
-    "name": "Zheng"
-  }
-}
