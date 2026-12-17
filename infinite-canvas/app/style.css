@@ -474,7 +474,7 @@ textarea {
   z-index: 30;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .side-panel {
     position: absolute;
     top: 0;

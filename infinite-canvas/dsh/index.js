@@ -184,7 +184,7 @@ export function apply(ctx) {
   ctx.tools.register({
     name: "open_design",
     description:
-      "在 Infinite Canvas 中打开或刷新设计项目；未传 project 时返回最近项目列表。在 DSH Web/Desktop 中会自动热刷新左侧栏 Infinite Canvas 面板；在 TUI/Headless 中返回本地回环预览地址。",
+      "在 Infinite Canvas 中打开或刷新设计项目；未传 project 时返回最近项目列表。在 DSH Web/Desktop 中会在对话右侧打开或刷新 Infinite Canvas 面板；在 TUI/Headless 中返回本地回环预览地址。",
     parameters: OPEN_DESIGN_SCHEMA.parameters,
     output: {
       schema: OPEN_DESIGN_SCHEMA.output,
@@ -207,7 +207,7 @@ export function apply(ctx) {
               recent.map((r) => `${r.title} (${r.project})`).join("；")
             : "已打开 Infinite Canvas，目前暂无最近项目。";
         const hint = webRouteActive
-          ? " 请在左侧栏点击 Infinite Canvas 面板查看。"
+          ? " 请在左侧栏点击 Infinite Canvas，在对话右侧查看。"
           : previewUrl
             ? ` 本地预览地址：${previewUrl}`
             : "";
@@ -247,7 +247,7 @@ export function apply(ctx) {
         `已在 Infinite Canvas 打开「${manifest.title}」（${surfaceName} · ${manifest.theme}，共 ${manifest.screens.length} 块屏幕，${manifest.tweaks.length} 个调节项）。`,
       ];
       if (webRouteActive) {
-        lines.push("DSH 左侧栏「Infinite Canvas」面板已同步刷新。");
+        lines.push("DSH 右侧栏「Infinite Canvas」面板已同步刷新。");
       } else if (previewUrl) {
         lines.push(`本地预览地址（修改后自动热刷新）：${previewUrl}`);
       }

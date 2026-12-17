@@ -153,7 +153,7 @@ export function createHostBridge() {
     }
 
     // MCP App 宿主模式
-    app = new App({ name: "Infinite Canvas", version: "0.2.0" }, {});
+    app = new App({ name: "Infinite Canvas", version: "0.2.1" }, {});
 
     app.ontoolinput = ({ arguments: args } = {}) => {
       onToolInput?.(args);

@@ -246,7 +246,7 @@ function rawHttpRequest({ port, method = "GET", reqPath = "/", headers = {}, bod
 
     const openOut = await tools.get("open_design").execute({ project: codeArtFixture }, {});
     assert.equal(openOut.ok, true);
-    assert.ok(openOut.message.includes("左侧栏"));
+    assert.ok(openOut.message.includes("右侧栏"));
     const rendered = tools.get("open_design").output.render({}, openOut);
     assert.equal(rendered[0].type, "text");
 
@@ -285,7 +285,12 @@ function rawHttpRequest({ port, method = "GET", reqPath = "/", headers = {}, bod
 
     // 3.3 确认 dsh/client.js 语法合法且使用官方 ModuleLoader 槽位注册
     const clientCode = fs.readFileSync(path.join(rootDir, "dsh", "client.js"), "utf8");
-    assert.ok(clientCode.includes("sidebar.panellist") && clientCode.includes("window.__ModuleLoader__.load"));
+    assert.ok(
+      clientCode.includes("sidebar.panellist") &&
+      clientCode.includes("sidebar.right.pane.tab") &&
+      clientCode.includes("sidebarRightTabs.register") &&
+      clientCode.includes("window.__ModuleLoader__.load")
+    );
     console.log("[PASS] C. DSH 导出守卫、Schema 校验、Web/TUI 双环境运行与清理通过");
   } finally {
     if (prevEnv === undefined) delete process.env.INFINITE_CANVAS_DATA_DIR;
@@ -300,7 +305,7 @@ function rawHttpRequest({ port, method = "GET", reqPath = "/", headers = {}, bod
     encoding: "utf8",
   });
   assert.equal(ver.status, 0);
-  assert.equal(ver.stdout.trim(), "0.2.0");
+  assert.equal(ver.stdout.trim(), "0.2.1");
 
   const smoke = spawnSync(process.execPath, [path.join(rootDir, "scripts", "smoke.mjs")], {
     stdio: "inherit",

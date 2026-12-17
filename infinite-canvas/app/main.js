@@ -56,7 +56,8 @@ const state = {
   surface: "app",
   savedValues: {},
   currentValues: {},
-  sidebarOpen: window.innerWidth >= 640,
+  // 右侧栏默认宽度较窄：控件面板先收起，避免挤占画布预览空间。
+  sidebarOpen: window.innerWidth >= 900,
   activeTab: "tweaks", // "tweaks" | "comments"
 };
 

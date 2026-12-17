@@ -22,7 +22,7 @@ const transport = new StdioClientTransport({
 });
 
 const client = new Client(
-  { name: "infinite-canvas-smoke", version: "0.2.0" },
+  { name: "infinite-canvas-smoke", version: "0.2.1" },
   { capabilities: {} }
 );
 

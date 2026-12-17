@@ -28,7 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // 打包后脚本位于 dist/server.mjs，插件根目录为其上一级
 const PLUGIN_ROOT = path.resolve(__dirname, "..");
 const APP_URI = "ui://infinite-canvas/app.html";
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 
 // 仅放行 ui-studio 七套主题实测用到的外部 origin
 const RESOURCE_DOMAINS = [

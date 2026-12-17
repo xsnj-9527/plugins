@@ -24621,7 +24621,7 @@ function createLoopbackPreviewServer({
 var __dirname = path3.dirname(fileURLToPath(import.meta.url));
 var PLUGIN_ROOT = path3.resolve(__dirname, "..");
 var APP_URI = "ui://infinite-canvas/app.html";
-var VERSION = "0.2.0";
+var VERSION = "0.2.1";
 var RESOURCE_DOMAINS = [
   "https://fonts.googleapis.com",
   "https://fonts.gstatic.com",

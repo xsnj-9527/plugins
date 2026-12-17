@@ -1,6 +1,6 @@
 /**
- * Infinite Canvas — DSH Web / Desktop 浏览器侧栏入口。
- * 在左侧栏注册 Infinite Canvas 图标，并在主区通过全幅 iframe 承载同一份 dist/app.html。
+ * Infinite Canvas — DSH Web / Desktop 客户端入口。
+ * 左侧栏图标打开对话右侧的可调宽标签页，画布本体由右侧栏承载。
  */
 window.__ModuleLoader__.load({
   id: "infinite-canvas",
@@ -8,6 +8,7 @@ window.__ModuleLoader__.load({
     const React = require("react");
     const h = React.createElement;
     const { useEffect, useState } = React;
+    const TAB_ID = "infinite-canvas";
 
     function detectHostTheme() {
       try {
@@ -94,25 +95,81 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ["slots"],
+      inject: ["slots", "layout", "sidebarRight", "sidebarRightTabs"],
       apply(ctx) {
+        ctx.effect(
+          () =>
+            ctx.sidebarRightTabs.register({
+              id: TAB_ID,
+              kind: TAB_ID,
+              priority: "extension",
+              keepMounted: true,
+              title: () => "Infinite Canvas",
+              guide: [
+                {
+                  id: TAB_ID,
+                  order: 25,
+                  title: () => "Infinite Canvas",
+                  description: () => "并排预览并调节设计画布",
+                  icon: CanvasIcon,
+                },
+              ],
+            }),
+          "infinite-canvas: right sidebar tab"
+        );
+        ctx.slots.inject("sidebar.right.pane.tab", () =>
+          ctx.slots.register(
+            { name: "sidebar.right.pane.tab", key: TAB_ID },
+            InfiniteCanvasPanel
+          )
+        );
         ctx.slots.inject("sidebar.panellist", () =>
           ctx.slots.register(
             {
               name: "sidebar.panellist",
-              id: "infinite-canvas",
+              id: TAB_ID,
               order: 24,
               label: () => "Infinite Canvas",
             },
             CanvasIcon
           )
         );
+
+        // 左侧入口沿用 DSH 的 main 面板选择器；进入后立即还原对话，并在右侧栏打开画布。
+        function OpenCanvasBesideConversation() {
+          React.useLayoutEffect(() => {
+            const open = () => {
+              if (ctx.sidebarRight.mounted.getSnapshot() === undefined) return false;
+              ctx.sidebarRight.openTab(TAB_ID);
+              return true;
+            };
+            ctx.layout.selectPanel(null);
+            if (open()) return;
+            const timer = window.setTimeout(open, 0);
+            return () => window.clearTimeout(timer);
+          }, []);
+          return null;
+        }
+
         ctx.slots.inject("main", () =>
           ctx.slots.register(
-            { name: "main", key: "infinite-canvas" },
-            InfiniteCanvasPanel
+            { name: "main", key: TAB_ID },
+            OpenCanvasBesideConversation
           )
         );
+
+        // Agent 调用 open_design 时，即使右侧画布曾关闭，也让它在对话旁重新出现。
+        ctx.effect(() => {
+          if (typeof EventSource === "undefined") return;
+          const events = new EventSource("/plugins/infinite-canvas/api/events");
+          const showCanvas = () => {
+            if (ctx.sidebarRight.mounted.getSnapshot() !== undefined) {
+              ctx.sidebarRight.openTab(TAB_ID);
+            }
+          };
+          events.addEventListener("reload", showCanvas);
+          return () => events.close();
+        }, "infinite-canvas: show beside conversation on design updates");
       },
     };
   },

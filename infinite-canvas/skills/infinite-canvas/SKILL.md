@@ -94,7 +94,7 @@ description: Design, preview, tweak, and iteratively refine web pages, desktop/w
 ### 6. 打开画布（全宿主自适应）
 用项目目录的**绝对路径**调用工具 `open_design`：
 - **Antigravity / 支持 MCP Apps 的宿主**：直接在侧边面板内嵌打开 `Infinite Canvas`。
-- **DSH（Web / Desktop）**：自动热刷新左侧栏 `Infinite Canvas` 原生面板。
+- **DSH（Web / Desktop，0.3.x）**：在对话右侧的原生 `Infinite Canvas` 侧栏标签中打开并热刷新，对话主区保留；右侧栏可拖动调宽，窄栏下画布内部的调节 / 批注面板默认收起为浮层。
 - **OpenCode / Claude Code CLI / Codex / DSH TUI 等无内嵌 UI 宿主**：`open_design` 会自动启动仅限本机 `127.0.0.1` 的预览服务并返回本地链接（打开一次即可，后续每次调用 `open_design` 通过 SSE 自动热刷新，无需手动刷新浏览器）。
 
 若 `open_design` 返回 `design.json` 校验错误，逐条修复后再重新调用。
