@@ -1,0 +1,10 @@
+{
+  "name": "tasteos-local",
+  "interface": {"displayName": "TasteOS Local"},
+  "plugins": [{
+     "name": "tasteos",
+     "source": {"source": "local", "path": "."},
+     "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+     "category": "Productivity"
+  }]
+}

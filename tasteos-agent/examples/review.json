@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"rule": "票角先于手移动", "verdict": "deviation", "evidence": "00:01.2 二者同帧启动。", "action": "只把伸手动作延后 4 帧，保留车灯时间。"},
+    {"rule": "手压住纸后停一拍", "verdict": "unknown", "evidence": "只拿到了中间一帧。"},
+    {"rule": "站牌橙光", "verdict": "match", "evidence": "站牌和手背可见橙光。"}
+  ]
+}

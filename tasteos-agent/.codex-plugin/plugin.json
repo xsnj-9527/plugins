@@ -1,0 +1,10 @@
+{
+  "name": "tasteos",
+  "version": "0.1.0",
+  "description": "Project-scoped visual briefs and evidence-based creative review.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TasteOS",
+    "shortDescription": "从个人审美到视觉简报与成品复盘"
+  }
+}

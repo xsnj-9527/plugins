@@ -8,6 +8,7 @@
 
 | 子目录 | 说明 | 平台 | 版本 | 安装 |
 |---|---|---|---|---|
+| [tasteos-agent](./tasteos-agent/) | **TasteOS Agent**：把桌面版 `DESIGN.md` / `REVISION.md` 带到其他 Agent，支持图片与视频简报、成品复盘和可选离线 MCP。附合成示例，不含私人收藏。 | Codex / DeepSeek Harness / ChatGPT / Grok Bot / 本地 MCP | 0.1.0 | Codex 本地插件，其余按 [接入说明](./tasteos-agent/README.md) 使用 Skill 或项目指令 |
 | [taste-atlas](./taste-atlas/) | **品味图谱**：把收藏画成一张可导航的图——创作者 × 形式双轴，风格卡只存一份（frontmatter 双轴标签 + 实体页 + 自动生成索引）。5 个 skills：入口 `taste-atlas`（查图谱选卡）、`style-mimic`（学新风格出卡）、`poster-taste`（按卡出图并验收）、`taste-apply`（风格译成网站/UI 设计简报）、`taste-sync`（收藏增量同步）。详见 [README](./taste-atlas/README.md)。 | Antigravity / Claude Code | 0.1.0 | 通用双清单装法；卡库在插件根的 `library/`，单独拷 skill 时要连它一起拷 |
 | [infinite-canvas](./infinite-canvas/) | **Infinite Canvas**：跨 Agent 交互式界面设计画布（网页 / 应用 / 移动端多视口 + 实时 Tweaks 调参 + 侧边栏单/多区域元素批注），零外部模型 API、零运行时依赖，联动 `ui-studio` 与 `taste-atlas`，并原生支持无生图模型下的 LLM 代码绘图（SVG / 程序化 Canvas）。详见 [README](./infinite-canvas/README.md)。 | Antigravity / DSH / OpenCode / Claude Code / 任意 MCP 客户端 | 0.2.0 | Antigravity 与 Claude Code 走双清单；DSH 用 `dsh plugin --profile desktop add ./infinite-canvas`；OpenCode 等走 MCP + `skills/` |
 | [ui-studio](./ui-studio/) | 多主题前端视觉设计：7 套互相隔离的视觉系统（editorial / showcase / gallery / reader / zine / terminal / toon，含 tokens、动效与 demo）+ 入口 skill，共 8 个 skills（入口与插件同名，主题 skill 叫 `theme-*`）。一页只用一个主题，永不混搭。详见 [README](./ui-studio/README.md)。 | Antigravity / Claude Code | 1.2.0 | 通用双清单装法，装完在聊天里用 `/ui-studio` |

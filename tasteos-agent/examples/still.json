@@ -1,0 +1,12 @@
+{
+  "title": "合成样例 · 港口夜班海报",
+  "medium": "poster",
+  "goal": "让海报有等候感，信息一眼可读。",
+  "rules": [
+    {"axis": "构图", "direction": "主体放在左下，右上保留空白给标题。", "source": "project"},
+    {"axis": "构图", "direction": "主体在画面中央。", "source": "reference"},
+    {"axis": "材质", "direction": "尝试薄纸颗粒，不降低正文对比。", "source": "cross_medium"}
+  ],
+  "avoid": ["发光边框盖过标题", "密集的背景细节抢主体"],
+  "acceptance": ["缩到手机宽度时，标题和开场时间无需放大即可读。", "主体不跨过右上留白区。"]
+}
