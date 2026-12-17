@@ -31,6 +31,12 @@
 | [dsh-claude-plugins](./dsh-claude-plugins/) | 一组 3 个非官方 DSH 插件，各自独立：`dsh-whiteboards`（白板）、`dsh-sheets`（表格，110 个 Excel 兼容函数）、`dsh-data`（数据仪表盘）。需要 Node ≥ 22.5。详见 [README](./dsh-claude-plugins/README.md)。 | DSH | 三个子插件各 0.2.1（顶层无统一版本号） | 逐个 `dsh plugin --profile desktop add <本机绝对路径>/dsh-claude-plugins/<子插件>`，装完重启 DSH |
 | [dsh-global-plugins](./dsh-global-plugins/) | DSH 用户级策略 + 4 个 skills + 独立脚本，共五件：饥荒联机版模组工坊上传、开工前需求分析、GitHub 安全推送、Windows Bridge（WSL 调 Windows 程序，只有脚本、无 skill）、中途插话处理。含本机绝对路径，换机器要改。详见 [README](./dsh-global-plugins/README.md)。 | DSH（用户级配置） | —（无版本号） | 按其 README 把 `AGENTS.md`、skills 与脚本拷进 `$DSH_HOME` 等位置，不用重启 |
 
+## OpenCode
+
+| 子目录 | 说明 | 平台 | 版本 | 安装 |
+|---|---|---|---|---|
+| [skydive-desktop](./skydive-desktop/) | **Sky Dive 桌面助手**：Windows 本地 MCP Server + 持续抓屏 Sidecar + WebView2 四角透明毛玻璃悬浮气泡 + Hex 语音听写桥接 + OpenCode GUI 插件托管（自动启停 Sidecar/气泡，输入框上方状态胶囊与 `/skydive` 命令）。详见 [README](./skydive-desktop/README.md)。 | OpenCode (Rune) / Windows（MCP 部分通用） | 0.6.0 | 按项目 README 先运行 `install-rune.ps1` 或 `pip install -e .`，再把 `skydive-desktop/opencode-plugin` 加入 `opencode.json` 的 `plugins`，授予 `process` 与 `network` 权限 |
+
 ## MCP
 
 | 子目录 | 说明 | 平台 | 版本 | 安装 |

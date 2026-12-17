@@ -1,0 +1,9 @@
+id = "skydive"
+name = "Sky Dive 桌面助手"
+version = "0.6.0"
+contract = "1.20"
+description = "在 OpenCode 内托管 Sky Dive Sidecar 与语音悬浮气泡（语音听写由 Hex 提供）"
+entry = "init.js"
+app = "app.js"
+os = ["windows"]
+capabilities = ["process", "network"]

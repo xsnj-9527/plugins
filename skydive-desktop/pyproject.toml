@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skydive-mcp"
+version = "0.6.0"
+description = "对标 OpenAI Skydive 的 Windows 桌面操控本地 MCP Server（适配 OpenCode Rune）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Church / 软件工程师" }]
+dependencies = [
+  "mcp>=1.1",
+  "pillow>=10.0",
+  "mss>=9.0",
+  "websockets>=12.0",
+  "starlette>=0.37",
+  "uvicorn>=0.30",
+  "pywebview>=6.0; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+windows = ["uiautomation>=2.0.0; platform_system=='Windows'"]
+voice = ["sounddevice>=0.5", "numpy>=1.26"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+skydive-mcp = "skydive_mcp.server:main"
+skydive-doctor = "skydive_mcp.doctor:main"
+skydive-sidecar = "skydive_mcp.sidecar:main"
+skydive-bubble = "skydive_mcp.bubble:main"
+skydive-hex = "skydive_mcp.hex_bridge:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skydive_mcp = ["bubble.html"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
