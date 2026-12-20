@@ -1,0 +1,7 @@
+# 依赖与构建临时物
+node_modules/
+*.tmp
+*.log
+
+# 本机运行态（偏移量与透明度偏好，首次打开/轮换自动生成）
+assets/state.json

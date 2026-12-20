@@ -15,6 +15,7 @@
 | [agent-desk](./agent-desk/) | Agent 应用桌面前端设计系统 + 页面铁律：主壳只留对话，自动化 / 技能与插件 / 设置进侧栏。**插件名 ≠ skill 名**：唯一的 skill 叫 `agent-desktop-ui`。详见 [README](./agent-desk/README.md)。 | Antigravity / Claude Code | 1.2.0 | 通用双清单装法 |
 | [expo-editorial](./expo-editorial/) | UI Studio 温暖编辑风的 Expo / React Native 移动端主题包：纸色、赤陶、衬线、发丝线，含深色模式；结构遵循 Expo 官方 expo-design-system。**插件名 ≠ skill 名**：skill 叫 `expo-theme-editorial`。详见 [README](./expo-editorial/README.md)。 | Antigravity / Claude Code（产物为 Expo/RN 代码） | 0.1.1 | 通用双清单装法；建议与 Expo 官方插件一起装 |
 | [luoxiaohei-style](./luoxiaohei-style/) | 罗小黑式二维手绘动画美术风格：一套画风核心，两种用法——AI 生图提示词（含实测配方与样图）和网页主题（tokens、组件、Flash 式弹性动效、demo）。只描述风格，不含原作图像。详见 [README](./luoxiaohei-style/README.md)。 | Antigravity / Claude Code | 0.1.1 | 通用双清单装法 |
+| [daily-art-gallery](./daily-art-gallery/) | **Daily Gallery**：每日轮换 30 幅 Public Domain / CC0 博物馆名画的 Antigravity 主题 + 左侧栏 MCP App 画廊，配套暖炭黑与随画作微调的低饱和强调色（全量通过 WCAG AA），支持 **Home Fade / Full Painting** 预览与 **`Chat Opacity`** 实时滑块持久化。含 Windows 每日计划任务脚本。详见 [README](./daily-art-gallery/README.md)。 | Antigravity（定时脚本为 Windows） | 1.0.0 | 将目录拷入 `~/.gemini/config/plugins/daily-art-gallery` 后在 **Themes** 中点击 Apply（可选注册 Windows 计划任务） |
 
 > `style-mimic`（学风格）和 `poster-taste`（按风格卡出图）现在随 [taste-atlas](./taste-atlas/) 安装，不再单独维护。已有独立安装请改装 taste-atlas 并禁用同名旧版，避免重复触发；需要旧安装包结构时可查看 [清理前的快照](https://github.com/xsnj-9527/plugins/tree/ae1207477c085d2cb7f72efc69cd8a8a0ff6cf91)。
 

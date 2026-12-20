@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 透明背景，预留约 12% 边距，适配深浅双主题 -->
+  <rect x="16" y="24" width="96" height="80" rx="8" fill="#1b1916" stroke="#eae4d8" stroke-width="5"/>
+  <rect x="25" y="33" width="78" height="62" rx="3" fill="#23201c" stroke="#c98973" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- 落日/明月 -->
+  <circle cx="84" cy="52" r="9" fill="#c98973"/>
+  <!-- 远山剪影 -->
+  <path d="M25 83 L48 56 L66 74 L79 62 L103 83 L103 95 L25 95 Z" fill="#eae4d8" fill-opacity="0.88"/>
+  <path d="M25 88 L48 69 L66 84 L82 73 L103 88 L103 95 L25 95 Z" fill="#c98973" fill-opacity="0.55"/>
+</svg>
