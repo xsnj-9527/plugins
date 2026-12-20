@@ -35,20 +35,21 @@ window.__ModuleLoader__.load({
       return h(
         "svg",
         {
-          viewBox: "0 0 18 18",
+          viewBox: "0 0 24 24",
           width: 16,
           height: 16,
           fill: "none",
           stroke: "currentColor",
-          strokeWidth: 1.45,
+          strokeWidth: 1.65,
           strokeLinecap: "round",
           strokeLinejoin: "round",
           "aria-hidden": "true",
         },
-        h("rect", { x: 2.2, y: 3, width: 8.6, height: 12, rx: 1.2 }),
-        h("rect", { x: 12.6, y: 3, width: 3.2, height: 5.2, rx: 0.9 }),
-        h("line", { x1: 12.6, y1: 11.2, x2: 15.8, y2: 11.2 }),
-        h("line", { x1: 12.6, y1: 14.2, x2: 15.8, y2: 14.2 })
+        h("path", { d: "M3 7.5V5a2 2 0 0 1 2-2h2.5" }),
+        h("path", { d: "M16.5 3H19a2 2 0 0 1 2 2v2.5" }),
+        h("path", { d: "M21 16.5V19a2 2 0 0 1-2 2h-2.5" }),
+        h("path", { d: "M7.5 21H5a2 2 0 0 1-2-2v-2.5" }),
+        h("rect", { x: 7.5, y: 7.5, width: 9, height: 9, rx: 1.6 })
       );
     }
 
