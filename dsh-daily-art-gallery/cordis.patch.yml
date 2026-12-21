@@ -1,6 +1,0 @@
-# Daily Gallery bundle patch for DeepSeek Harness (DSH).
-# Host: daily rotation state, instant-boot index injection, loopback HTTP/SSE API, and daily_gallery tool.
-# Client: native dark theme registration, zero-flash wallpaper sync, sidebar panel, and bilingual UI.
-- insert:
-    - id: dsh-daily-art-gallery
-      name: dsh-daily-art-gallery
