@@ -1,0 +1,12 @@
+# Dependencies & local runtime state
+node_modules/
+.dsh/
+*.tmp
+*.log
+*.tgz
+.env
+.env.*
+
+# Build artifacts (none shipped by this zero-build ESM package)
+dist/
+lib/types/

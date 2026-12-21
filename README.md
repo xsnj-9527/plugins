@@ -31,6 +31,7 @@
 |---|---|---|---|---|
 | [dsh-claude-plugins](./dsh-claude-plugins/) | 一组 3 个非官方 DSH 插件，各自独立：`dsh-whiteboards`（白板）、`dsh-sheets`（表格，110 个 Excel 兼容函数）、`dsh-data`（数据仪表盘）。需要 Node ≥ 22.5。详见 [README](./dsh-claude-plugins/README.md)。 | DSH | 三个子插件各 0.2.1（顶层无统一版本号） | 逐个 `dsh plugin --profile desktop add <本机绝对路径>/dsh-claude-plugins/<子插件>`，装完重启 DSH |
 | [dsh-global-plugins](./dsh-global-plugins/) | DSH 用户级策略 + 4 个 skills + 独立脚本，共五件：饥荒联机版模组工坊上传、开工前需求分析、GitHub 安全推送、Windows Bridge（WSL 调 Windows 程序，只有脚本、无 skill）、中途插话处理。含本机绝对路径，换机器要改。详见 [README](./dsh-global-plugins/README.md)。 | DSH（用户级配置） | —（无版本号） | 按其 README 把 `AGENTS.md`、skills 与脚本拷进 `$DSH_HOME` 等位置，不用重启 |
+| [dsh-daily-art-gallery](./dsh-daily-art-gallery/) | **Daily Gallery（DSH 版）**：每日零点轮换 30 幅 Public Domain / CC0 博物馆名画，零构建、零运行时依赖。通过 `webserver/index-inject` 实现启动首帧即显壁纸（零闪屏）、`state.json` 单一真相源避免宿主主题启动竞态；含三模式预览、实时 `Chat Opacity` 滑块、中英双语自适应画廊面板与 `daily_gallery` Agent 工具。详见 [README](./dsh-daily-art-gallery/README.md) / [English](./dsh-daily-art-gallery/README.en.md)。 | DSH（Web / Desktop） | 1.0.0 | `dsh plugin --profile desktop add <本机路径>/dsh-daily-art-gallery`（若曾装旧版 `daily-art-gallery` 请先卸载） |
 
 ## OpenCode
 

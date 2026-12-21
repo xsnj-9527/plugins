@@ -1,0 +1,78 @@
+{
+  "name": "dsh-daily-art-gallery",
+  "version": "1.0.0",
+  "description": "Daily rotating gallery of 30 public-domain museum artworks as a native DeepSeek Harness (DSH) dark editorial theme, instant-boot wallpaper, and bilingual gallery panel.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/logo.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    },
+    "engines": {
+      "dsh": ">=0.1.1-rc.1"
+    }
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client",
+    "locale",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/gallery.test.mjs",
+    "check": "node --check index.js && node --check lib/gallery.js && node --check client/client.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xsnj-9527/plugins.git",
+    "directory": "dsh-daily-art-gallery"
+  },
+  "homepage": "https://github.com/xsnj-9527/plugins/tree/main/dsh-daily-art-gallery",
+  "bugs": {
+    "url": "https://github.com/xsnj-9527/plugins/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "theme",
+    "wallpaper",
+    "gallery",
+    "public-domain",
+    "cordis"
+  ]
+}
