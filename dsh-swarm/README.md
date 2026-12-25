@@ -4,6 +4,11 @@
 
 [English](README.en.md) | 简体中文
 
+<p align="center">
+  <img src="./assets/screenshot-dark.png" alt="dsh-swarm dark mode preview" width="48%" />
+  <img src="./assets/screenshot-light.png" alt="dsh-swarm light mode preview" width="48%" />
+</p>
+
 ## Overview
 
 `dsh-swarm` 在不绕过 DSH 官方子代理体系的前提下，将多智能体协作原生融入对话工作流：

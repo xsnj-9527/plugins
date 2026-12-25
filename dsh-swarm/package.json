@@ -1,6 +1,7 @@
 {
   "name": "dsh-swarm",
   "version": "0.1.0",
+  "author": "Zheng",
   "description": "Native Antigravity-grade multi-agent Swarm plugin for DeepSeek Harness built on official ctx.subagents, with event-driven @mention wakeup, live thinking inspector, git worktree isolation, and macOS Almond-Blossom Bauhaus UI.",
   "license": "MIT",
   "type": "module",

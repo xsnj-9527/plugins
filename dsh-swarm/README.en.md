@@ -4,6 +4,11 @@ Native multi-agent Swarm plugin (Cordis bundle) for DeepSeek Harness built stric
 
 English | [简体中文](README.md)
 
+<p align="center">
+  <img src="./assets/screenshot-dark.png" alt="dsh-swarm dark mode preview" width="48%" />
+  <img src="./assets/screenshot-light.png" alt="dsh-swarm light mode preview" width="48%" />
+</p>
+
 ## Overview
 
 - **Pure event-driven board**: `swarm` + `swarm_board` tools without any blocking `swarm_wait`; unmentioned members sleep at zero token cost and wake immediately on `@name`, `@group`, or `@all`.
