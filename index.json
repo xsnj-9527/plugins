@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "title": {
+    "en": "xsnj-9527 DSH Plugins",
+    "zh": "xsnj-9527 的 DSH 插件集"
+  },
+  "description": {
+    "en": "Installable DeepSeek Harness bundles from xsnj-9527/plugins, covering multi-agent Swarm orchestration, interactive UI design canvas, and workspace tools.",
+    "zh": "来自 xsnj-9527/plugins 的可安装 DeepSeek Harness 插件集，涵盖多智能体蜂群协作、交互式界面设计画布与工作台工具。"
+  },
+  "metadata": {
+    "categories": {
+      "workflow": {
+        "title": {
+          "en": "Workflow & Agents",
+          "zh": "工作流与多智能体"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "UI & Design",
+          "zh": "界面与设计"
+        }
+      },
+      "productivity": {
+        "title": {
+          "en": "Workspace & Data",
+          "zh": "工作台与数据"
+        }
+      }
+    },
+    "labels": {
+      "official-subagents": {
+        "title": {
+          "en": "Official ctx.subagents",
+          "zh": "官方子代理契约"
+        }
+      },
+      "zero-runtime-deps": {
+        "title": {
+          "en": "Zero Runtime Deps",
+          "zh": "零运行时依赖"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-swarm",
+      "title": {
+        "en": "DSH Swarm",
+        "zh": "DSH 蜂群协作"
+      },
+      "description": {
+        "en": "Native multi-agent Swarm plugin built on official ctx.subagents with event-driven @mention wakeup, context fork, git worktree isolation, live thinking trace, and sidebar UI.",
+        "zh": "基于官方 ctx.subagents 的原生多智能体蜂群协作插件：纯事件驱动 @mention 唤醒、上下文分叉、git worktree 隔离、实时思考追踪与侧栏可视化面板。"
+      },
+      "icon": "https://raw.githubusercontent.com/xsnj-9527/plugins/main/dsh-swarm/assets/icon-180.png",
+      "author": "Zheng",
+      "homepage": "https://github.com/xsnj-9527/plugins/tree/main/dsh-swarm#readme",
+      "repository": {
+        "url": "https://github.com/xsnj-9527/plugins",
+        "directory": "dsh-swarm"
+      },
+      "metadata": {
+        "category": "workflow",
+        "keywords": [
+          "swarm",
+          "multi-agent",
+          "subagent",
+          "worktree",
+          "mention"
+        ],
+        "labels": [
+          "official-subagents",
+          "zero-runtime-deps"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798184924,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xsnj-9527/plugins",
+            "commit": "a0bb74d60069325bfef1149c2ca7d279ee29ad5d",
+            "path": "dsh-swarm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1 || ^0.4.0-alpha.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "infinite-canvas",
+      "title": {
+        "en": "Infinite Canvas",
+        "zh": "无限设计画布"
+      },
+      "description": {
+        "en": "Interactive design workbench for web, desktop, and mobile previews with live Tweaks controls, multi-element sidebar annotations, and zero external model APIs.",
+        "zh": "交互式界面设计工作台：支持网页/桌面/移动端多视口预览、实时 Tweaks 调参、侧边栏单/多区域元素批注，零外部模型 API。"
+      },
+      "author": "Zheng",
+      "homepage": "https://github.com/xsnj-9527/plugins/tree/main/infinite-canvas#readme",
+      "repository": {
+        "url": "https://github.com/xsnj-9527/plugins",
+        "directory": "infinite-canvas"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "design",
+          "canvas",
+          "preview",
+          "tweaks",
+          "ui-studio"
+        ],
+        "labels": [
+          "zero-runtime-deps"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798184924,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xsnj-9527/plugins",
+            "commit": "a0bb74d60069325bfef1149c2ca7d279ee29ad5d",
+            "path": "infinite-canvas"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-whiteboards",
+      "title": {
+        "en": "DSH Whiteboards",
+        "zh": "DSH 协作白板"
+      },
+      "description": {
+        "en": "Collaborative whiteboards for DeepSeek Harness: turn a spoken plan into sticky notes, groups, timelines, actions, and exportable boards.",
+        "zh": "DeepSeek Harness 协作白板：将方案整理为便签、分组、时间线与行动项并支持导出。"
+      },
+      "author": "Church Zheng",
+      "homepage": "https://github.com/xsnj-9527/plugins/tree/main/dsh-claude-plugins/dsh-whiteboards#readme",
+      "repository": {
+        "url": "https://github.com/xsnj-9527/plugins",
+        "directory": "dsh-claude-plugins/dsh-whiteboards"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "whiteboard",
+          "diagram",
+          "planning"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798184924,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xsnj-9527/plugins",
+            "commit": "a0bb74d60069325bfef1149c2ca7d279ee29ad5d",
+            "path": "dsh-claude-plugins/dsh-whiteboards"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-sheets",
+      "title": {
+        "en": "DSH Sheets",
+        "zh": "DSH 电子表格"
+      },
+      "description": {
+        "en": "Spreadsheets for DeepSeek Harness: multi-sheet tables, 110 Excel-compatible functions, conditional formatting, charts, CSV/xlsx import, and version restore.",
+        "zh": "DeepSeek Harness 电子表格：多工作表、110 个 Excel 兼容函数、条件格式、图表、CSV/xlsx 导入与版本恢复。"
+      },
+      "author": "Church Zheng",
+      "homepage": "https://github.com/xsnj-9527/plugins/tree/main/dsh-claude-plugins/dsh-sheets#readme",
+      "repository": {
+        "url": "https://github.com/xsnj-9527/plugins",
+        "directory": "dsh-claude-plugins/dsh-sheets"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "sheets",
+          "spreadsheet",
+          "excel",
+          "csv",
+          "xlsx"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798184924,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xsnj-9527/plugins",
+            "commit": "a0bb74d60069325bfef1149c2ca7d279ee29ad5d",
+            "path": "dsh-claude-plugins/dsh-sheets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-data",
+      "title": {
+        "en": "DSH Data",
+        "zh": "DSH 数据仪表盘"
+      },
+      "description": {
+        "en": "Dashboards for DeepSeek Harness: load CSV/JSON/SQLite rows, run queries, build KPI cards and charts, and export self-contained HTML reports.",
+        "zh": "DeepSeek Harness 数据仪表盘：加载 CSV/JSON/SQLite 数据、查询建模、生成 KPI 卡与图表并导出独立 HTML 报告。"
+      },
+      "author": "Church Zheng",
+      "homepage": "https://github.com/xsnj-9527/plugins/tree/main/dsh-claude-plugins/dsh-data#readme",
+      "repository": {
+        "url": "https://github.com/xsnj-9527/plugins",
+        "directory": "dsh-claude-plugins/dsh-data"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "data",
+          "dashboard",
+          "charts",
+          "sqlite",
+          "csv"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798184924,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xsnj-9527/plugins",
+            "commit": "a0bb74d60069325bfef1149c2ca7d279ee29ad5d",
+            "path": "dsh-claude-plugins/dsh-data"
+          }
+        }
+      ]
+    }
+  ]
+}

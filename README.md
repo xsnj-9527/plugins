@@ -26,6 +26,8 @@
 
 ## DSH（DeepSeek Harness）
 
+> 本仓库根目录提供符合 DSH 官方 Format 1 协议的 [index.json](./index.json)（收录下方全部可安装 DSH bundle）。在 DSH 中开启实验插件 **Custom plugin indexes** 后，可在 **Plugins → Discover → Add index source** 中添加 `git+https://github.com/xsnj-9527/plugins.git` 或 `https://raw.githubusercontent.com/xsnj-9527/plugins/main/index.json` 一键浏览和安装。
+
 | 子目录 | 说明 | 平台 | 版本 | 安装 |
 |---|---|---|---|---|
 | [dsh-swarm](./dsh-swarm/) | **DSH Swarm**：基于官方 `ctx.subagents` 契约的原生多智能体蜂群协作插件（纯事件驱动 `@mention` 零消耗休眠唤醒、原生上下文 `fork`、`git worktree`/`clone` 隔离工作区、实时思考与工具追踪、可组合 `/swarm` 技能 + 输入栏快捷开关 + 零 token `/swarm-ctl`、右侧边栏总览/追踪/留言板 + 顶部状态岛）。预构建 `lib/client.js`，零外部运行时依赖。详见 [README](./dsh-swarm/README.md)。 | DSH（CLI / Web / Desktop，`0.3.0-rc.1+`） | 0.1.0 | `dsh plugin --profile web add "git+https://github.com/xsnj-9527/plugins.git#main&path:/dsh-swarm"`；DSH Desktop 在 **插件 → + 添加插件** 粘贴该地址或本地目录并重启 |
