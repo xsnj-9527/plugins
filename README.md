@@ -28,6 +28,7 @@
 
 | 子目录 | 说明 | 平台 | 版本 | 安装 |
 |---|---|---|---|---|
+| [dsh-swarm](./dsh-swarm/) | **DSH Swarm**：基于官方 `ctx.subagents` 契约的原生多智能体蜂群协作插件（纯事件驱动 `@mention` 零消耗休眠唤醒、原生上下文 `fork`、`git worktree`/`clone` 隔离工作区、实时思考与工具追踪、可组合 `/swarm` 技能 + 输入栏快捷开关 + 零 token `/swarm-ctl`、右侧边栏总览/追踪/留言板 + 顶部状态岛）。预构建 `lib/client.js`，零外部运行时依赖。详见 [README](./dsh-swarm/README.md)。 | DSH（CLI / Web / Desktop，`0.3.0-rc.1+`） | 0.1.0 | `dsh plugin --profile web add "git+https://github.com/xsnj-9527/plugins.git#main&path:/dsh-swarm"`；DSH Desktop 在 **插件 → + 添加插件** 粘贴该地址或本地目录并重启 |
 | [dsh-claude-plugins](./dsh-claude-plugins/) | 一组 3 个非官方 DSH 插件，各自独立：`dsh-whiteboards`（白板）、`dsh-sheets`（表格，110 个 Excel 兼容函数）、`dsh-data`（数据仪表盘）。需要 Node ≥ 22.5。详见 [README](./dsh-claude-plugins/README.md)。 | DSH | 三个子插件各 0.2.1（顶层无统一版本号） | 逐个 `dsh plugin --profile desktop add <本机绝对路径>/dsh-claude-plugins/<子插件>`，装完重启 DSH |
 | [dsh-global-plugins](./dsh-global-plugins/) | DSH 用户级策略 + 4 个 skills + 独立脚本，共五件：饥荒联机版模组工坊上传、开工前需求分析、GitHub 安全推送、Windows Bridge（WSL 调 Windows 程序，只有脚本、无 skill）、中途插话处理。含本机绝对路径，换机器要改。详见 [README](./dsh-global-plugins/README.md)。 | DSH（用户级配置） | —（无版本号） | 按其 README 把 `AGENTS.md`、skills 与脚本拷进 `$DSH_HOME` 等位置，不用重启 |
 

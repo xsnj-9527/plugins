@@ -1,0 +1,19 @@
+{
+  "tabTitle": "Swarm",
+  "guideTitle": "Swarm",
+  "guideDesc": "Overview, live thinking trace, and shared message board",
+  "viewOverview": "Overview",
+  "viewBoard": "Board",
+  "viewInspector": "Trace",
+  "statusActive": "Active",
+  "statusDone": "Completed",
+  "statusStopped": "Stopped",
+  "statusIdle": "Inactive",
+  "phaseThinking": "Thinking",
+  "phaseTool": "Running tool",
+  "phaseResponding": "Responding",
+  "phaseWaiting": "Sleeping",
+  "phaseDone": "Done",
+  "phaseError": "Error",
+  "phaseKilled": "Killed"
+}

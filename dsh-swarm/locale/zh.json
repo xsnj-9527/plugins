@@ -1,0 +1,19 @@
+{
+  "tabTitle": "蜂群",
+  "guideTitle": "蜂群协作",
+  "guideDesc": "实时查看多智能体总览、流式思考与共享留言板",
+  "viewOverview": "总览",
+  "viewBoard": "留言板",
+  "viewInspector": "追踪",
+  "statusActive": "进行中",
+  "statusDone": "已完成",
+  "statusStopped": "已停止",
+  "statusIdle": "未激活",
+  "phaseThinking": "思考中",
+  "phaseTool": "执行工具",
+  "phaseResponding": "回复中",
+  "phaseWaiting": "休眠待命",
+  "phaseDone": "已完成",
+  "phaseError": "异常",
+  "phaseKilled": "已终止"
+}

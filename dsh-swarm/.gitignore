@@ -1,0 +1,7 @@
+node_modules/
+.dsh/
+*.tgz
+dist/
+coverage/
+.env
+.env.*
