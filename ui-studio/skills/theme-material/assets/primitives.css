@@ -1,0 +1,961 @@
+/* ==========================================================================
+   UI Studio · Theme: Material Primitives (M3 Expressive)
+   Cascade Layers · 5 Window Size Classes · List-Detail / Supporting / Feed
+   Pure Solid Tonal Surface Hierarchy (Strictly Zero Frosted Blur)
+   ========================================================================== */
+
+@layer m3-primitives, m3-visibility;
+
+@layer m3-primitives {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--md-font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 420ms var(--md-ease-standard),
+                color 320ms var(--md-ease-standard);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4, p {
+    margin: 0;
+  }
+
+  /* Material Tonal Ripple */
+  .m3-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: scale(0);
+    opacity: 0.2;
+    background-color: currentColor;
+    animation: m3RippleExpand 500ms var(--md-ease-standard) forwards;
+  }
+
+  @keyframes m3RippleExpand {
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     App Shell (Container-Query Driven Five-Tier Window Size Classes)
+     ------------------------------------------------------------------------ */
+
+  .m3-shell {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    background-color: var(--md-surface);
+    container-type: inline-size;
+    container-name: m3-shell;
+    transition: background-color 420ms var(--md-ease-standard);
+  }
+
+  .m3-main {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .m3-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-outline-variant) transparent;
+  }
+
+  .m3-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .m3-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--md-outline-variant);
+    border-radius: var(--md-shape-full);
+  }
+
+  /* ------------------------------------------------------------------------
+     Top App Bar (Pure Solid M3 Tonal Surface Transition: surface -> container)
+     ------------------------------------------------------------------------ */
+
+  .m3-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+    padding-inline: 20px;
+    background-color: var(--md-surface);
+    transition: background-color 300ms var(--md-ease-standard);
+  }
+
+  .m3-topbar.is-scrolled {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-topbar-leading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .m3-topbar-title {
+    font-family: var(--md-font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--md-on-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .m3-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Navigation Rail (Expanded / Large 88px -> Extra-large 220px Drawer)
+     ------------------------------------------------------------------------ */
+
+  .m3-rail {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 100%;
+    padding-block: 20px;
+    padding-inline: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: var(--md-surface-container-low);
+    transition: background-color 420ms var(--md-ease-standard),
+                width 320ms var(--md-ease-emphasized);
+  }
+
+  .m3-rail-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .m3-rail-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: auto;
+    margin-top: 12px;
+  }
+
+  .m3-rail-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* ------------------------------------------------------------------------
+     Floating Pill Navigation Bar (Compact & Medium < 840px)
+     ------------------------------------------------------------------------ */
+
+  .m3-dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    padding-block: 18px calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-inline: 16px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      var(--md-surface) 0%,
+      color-mix(in srgb, var(--md-surface) 84%, transparent) 55%,
+      transparent 100%
+    );
+    transition: background 420ms var(--md-ease-standard);
+  }
+
+  .m3-pill-bar {
+    pointer-events: auto;
+    width: min(100%, 400px);
+    height: 64px;
+    padding: 6px 8px;
+    border-radius: var(--md-shape-full);
+    background-color: var(--md-surface-container-high);
+    box-shadow: var(--md-elev-floating);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 420ms var(--md-ease-standard),
+                box-shadow 360ms var(--md-ease-standard);
+  }
+
+  /* Shared Navigation Destination + Elastic M3 Pill Indicator */
+  .m3-nav-item {
+    height: 52px;
+    border-radius: var(--md-shape-full);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--md-on-surface-variant);
+    transition: color 260ms var(--md-ease-standard);
+  }
+
+  .m3-rail .m3-nav-item {
+    width: 72px;
+    height: 56px;
+    gap: 4px;
+  }
+
+  .m3-nav-pill {
+    position: relative;
+    width: 56px;
+    height: 30px;
+    border-radius: var(--md-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m3-nav-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--md-shape-full);
+    background-color: var(--md-secondary-container);
+    transform: scaleX(0.32);
+    opacity: 0;
+    transition: transform 420ms var(--md-ease-spring),
+                opacity 220ms var(--md-ease-standard),
+                background-color 420ms var(--md-ease-standard);
+  }
+
+  .m3-nav-icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 320ms var(--md-ease-spring);
+  }
+
+  .m3-nav-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .m3-nav-item.is-active {
+    color: var(--md-on-surface);
+  }
+
+  .m3-nav-item.is-active .m3-nav-pill::before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .m3-nav-item.is-active .m3-nav-icon {
+    color: var(--md-on-secondary-container);
+    transform: scale(1.04);
+  }
+
+  .m3-nav-item.is-active .m3-nav-label {
+    font-weight: 650;
+  }
+
+  /* ------------------------------------------------------------------------
+     Three Canonical Layouts: List-Detail · Supporting Pane · Feed
+     ------------------------------------------------------------------------ */
+
+  .m3-list-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--md-pane-gap);
+    padding-inline: 18px;
+    padding-block-end: 156px;
+  }
+
+  .m3-list-pane,
+  .m3-detail-pane {
+    min-width: 0;
+  }
+
+  .m3-detail-pane {
+    border-radius: var(--md-shape-xl);
+    background-color: var(--md-surface-container-low);
+    padding: 22px;
+    transition: background-color 420ms var(--md-ease-standard);
+  }
+
+  .m3-supporting-pane {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--md-pane-gap);
+    padding-inline: 18px;
+    padding-block-end: 156px;
+  }
+
+  .m3-support-aside {
+    min-width: 0;
+    border-radius: var(--md-shape-xl);
+    background-color: var(--md-surface-container-low);
+    padding: 20px;
+    align-self: start;
+    transition: background-color 420ms var(--md-ease-standard);
+  }
+
+  .m3-feed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--md-pane-gap);
+    padding-inline: 18px;
+    padding-block-end: 156px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Tonal Cards, Filter Chips & Grouped Rounded Lists
+     ------------------------------------------------------------------------ */
+
+  .m3-card {
+    position: relative;
+    border-radius: var(--md-shape-xl);
+    padding: var(--md-card-pad);
+    background-color: var(--md-surface-container-low);
+    color: var(--md-on-surface);
+    overflow: hidden;
+    transition: background-color 340ms var(--md-ease-standard),
+                transform 260ms var(--md-ease-spring-soft);
+  }
+
+  .m3-card--tonal {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-card--accent {
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+
+  .m3-card--interactive {
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+
+  .m3-card--interactive:hover {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-card--accent.m3-card--interactive:hover {
+    background-color: var(--md-primary-container);
+  }
+
+  .m3-card--interactive:active {
+    transform: scale(0.985);
+  }
+
+  .m3-chip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 2px 12px;
+  }
+
+  .m3-chip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m3-chip {
+    flex: 0 0 auto;
+    height: 36px;
+    padding-inline: 16px;
+    border-radius: var(--md-shape-sm);
+    background-color: var(--md-surface-container-low);
+    color: var(--md-on-surface-variant);
+    font-size: 13.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-radius 360ms var(--md-ease-spring),
+                background-color 300ms var(--md-ease-standard),
+                color 260ms var(--md-ease-standard),
+                padding-inline 260ms var(--md-ease-standard),
+                transform 220ms var(--md-ease-spring);
+  }
+
+  .m3-chip:hover {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-chip:active {
+    transform: scale(0.95);
+  }
+
+  .m3-chip.is-selected {
+    padding-inline-start: 12px;
+    border-radius: var(--md-shape-full);
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    font-weight: 600;
+  }
+
+  /* M3 Expressive Grouped Rounded List (22px outer · 6px inner · 3px gap) */
+  .m3-grouped-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .m3-grouped-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding-block: var(--md-row-pad-y);
+    padding-inline: var(--md-row-pad-x);
+    border-radius: var(--md-shape-xs);
+    background-color: var(--md-surface-container-low);
+    color: var(--md-on-surface);
+    text-align: left;
+    transition: border-radius 380ms var(--md-ease-spring-soft),
+                background-color 300ms var(--md-ease-standard),
+                color 260ms var(--md-ease-standard),
+                transform 220ms var(--md-ease-spring);
+  }
+
+  .m3-grouped-item:first-child {
+    border-start-start-radius: var(--md-shape-lg);
+    border-start-end-radius: var(--md-shape-lg);
+  }
+
+  .m3-grouped-item:last-child {
+    border-end-start-radius: var(--md-shape-lg);
+    border-end-end-radius: var(--md-shape-lg);
+  }
+
+  .m3-grouped-item:only-child {
+    border-radius: var(--md-shape-lg);
+  }
+
+  .m3-grouped-item:hover {
+    background-color: var(--md-surface-container);
+  }
+
+  .m3-grouped-item:active {
+    transform: scale(0.99);
+  }
+
+  .m3-grouped-item.is-active {
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    border-radius: 18px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Buttons & Expressive Shape Morphing (Circle / Pill <-> Rounded Square)
+     ------------------------------------------------------------------------ */
+
+  .m3-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    transition: background-color 280ms var(--md-ease-standard),
+                color 280ms var(--md-ease-standard),
+                transform 220ms var(--md-ease-spring);
+  }
+
+  .m3-icon-btn:hover {
+    background-color: var(--md-surface-container-highest);
+  }
+
+  .m3-icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  .m3-tonal-btn {
+    height: 44px;
+    padding-inline: 18px;
+    border-radius: var(--md-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 280ms var(--md-ease-standard),
+                color 280ms var(--md-ease-standard),
+                transform 220ms var(--md-ease-spring);
+  }
+
+  .m3-tonal-btn:active {
+    transform: scale(0.95);
+  }
+
+  .m3-morph-btn {
+    height: 48px;
+    padding-inline: 22px;
+    border-radius: var(--md-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    font-family: var(--md-font-display);
+    font-size: 14.5px;
+    font-weight: 650;
+    box-shadow: var(--md-elev-fab);
+    transition: border-radius 440ms var(--md-ease-spring),
+                background-color 320ms var(--md-ease-standard),
+                color 280ms var(--md-ease-standard),
+                transform 240ms var(--md-ease-spring);
+  }
+
+  .m3-morph-btn:active {
+    transform: scale(0.94);
+  }
+
+  .m3-morph-btn.is-active,
+  .m3-morph-btn[aria-pressed="true"] {
+    border-radius: var(--md-shape-md);
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    box-shadow: none;
+  }
+
+  .m3-morph-btn--circle {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .m3-morph-btn--circle.is-active,
+  .m3-morph-btn--circle[aria-pressed="true"] {
+    border-radius: 18px;
+  }
+
+  .m3-fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    box-shadow: var(--md-elev-fab);
+    transition: border-radius 420ms var(--md-ease-spring),
+                background-color 320ms var(--md-ease-standard),
+                color 280ms var(--md-ease-standard),
+                transform 240ms var(--md-ease-spring);
+  }
+
+  .m3-fab:hover {
+    border-radius: 22px;
+  }
+
+  .m3-fab:active {
+    transform: scale(0.92);
+  }
+
+  .m3-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--md-shape-full);
+    background-color: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------------------
+     Native <dialog> Overlay (Pure M3 Expressive Dialog)
+     ------------------------------------------------------------------------ */
+
+  dialog.m3-dialog {
+    width: min(calc(100vw - 32px), 440px);
+    padding: 24px;
+    border: 0;
+    border-radius: var(--md-shape-xl);
+    background-color: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    box-shadow: var(--md-elev-dialog);
+    overflow: hidden;
+  }
+
+  dialog.m3-dialog::backdrop {
+    background-color: color-mix(in srgb, #000000 38%, transparent);
+  }
+
+  dialog.m3-dialog[open] {
+    animation: m3DialogIn 280ms var(--md-ease-emphasized);
+  }
+
+  @keyframes m3DialogIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .m3-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: var(--md-shape-md);
+    background-color: var(--md-surface-container-lowest);
+    color: var(--md-on-surface);
+    font-size: 14px;
+    transition: background-color 260ms var(--md-ease-standard);
+  }
+
+  .m3-field::placeholder {
+    color: var(--md-on-surface-variant);
+  }
+
+  /* ------------------------------------------------------------------------
+     Opt-In Wavy Progress Indicator (Use ONLY for Continuous Progress Flows)
+     ------------------------------------------------------------------------ */
+
+  .m3-wavy-progress {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .m3-wavy-progress svg {
+    width: 100%;
+    height: 28px;
+    overflow: visible;
+    display: block;
+  }
+
+  .m3-wavy-active {
+    fill: none;
+    stroke: var(--md-primary);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .m3-wavy-inactive {
+    fill: none;
+    stroke: color-mix(in srgb, var(--md-primary) 18%, var(--md-surface-container-highest));
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+
+  .m3-wavy-thumb,
+  .m3-wavy-dot {
+    fill: var(--md-primary);
+  }
+}
+
+/* ==========================================================================
+   Mutually Exclusive Five-Tier Breakpoints (@layer m3-visibility)
+   Compact <600 · Medium 600–839 · Expanded 840–1199 · Large 1200–1599 · XL >=1600
+   ========================================================================== */
+
+@layer m3-visibility {
+  /* Compact (< 600px) */
+  @container m3-shell (max-width: 599.98px) {
+    .m3-rail,
+    .m3-only-expanded {
+      display: none;
+    }
+
+    .m3-dock {
+      display: flex;
+    }
+  }
+
+  /* Medium (600px - 839.98px) */
+  @container m3-shell (min-width: 600px) and (max-width: 839.98px) {
+    .m3-rail,
+    .m3-only-expanded {
+      display: none;
+    }
+
+    .m3-dock {
+      display: flex;
+    }
+
+    .m3-topbar {
+      padding-inline: 24px;
+    }
+
+    .m3-list-detail,
+    .m3-supporting-pane,
+    .m3-feed {
+      padding-inline: 24px;
+    }
+
+    .m3-feed {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Expanded (840px - 1199.98px) */
+  @container m3-shell (min-width: 840px) and (max-width: 1199.98px) {
+    .m3-dock,
+    .m3-only-compact {
+      display: none;
+    }
+
+    .m3-rail {
+      display: flex;
+    }
+
+    .m3-topbar {
+      padding-block: 20px 14px;
+      padding-inline: 28px;
+    }
+
+    .m3-topbar-title {
+      font-size: 28px;
+    }
+
+    .m3-list-detail {
+      grid-template-columns: minmax(310px, 370px) minmax(0, 1fr);
+      align-items: start;
+      padding-inline: 28px;
+      padding-block-end: 36px;
+    }
+
+    .m3-supporting-pane {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: start;
+      padding-inline: 28px;
+      padding-block-end: 36px;
+    }
+
+    .m3-feed {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: 28px;
+      padding-block-end: 36px;
+    }
+  }
+
+  /* Large (1200px - 1599.98px) */
+  @container m3-shell (min-width: 1200px) and (max-width: 1599.98px) {
+    .m3-dock,
+    .m3-only-compact {
+      display: none;
+    }
+
+    .m3-rail {
+      display: flex;
+    }
+
+    .m3-topbar {
+      padding-block: 22px 14px;
+      padding-inline: 32px;
+    }
+
+    .m3-topbar-title {
+      font-size: 30px;
+    }
+
+    .m3-list-detail {
+      grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+      align-items: start;
+      padding-inline: 32px;
+      padding-block-end: 40px;
+    }
+
+    .m3-supporting-pane {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      align-items: start;
+      padding-inline: 32px;
+      padding-block-end: 40px;
+    }
+
+    .m3-feed {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-inline: 32px;
+      padding-block-end: 40px;
+    }
+  }
+
+  /* Extra-large (>= 1600px): Expanded Navigation Rail / Drawer */
+  @container m3-shell (min-width: 1600px) {
+    .m3-dock,
+    .m3-only-compact {
+      display: none;
+    }
+
+    .m3-rail {
+      display: flex;
+      flex: 0 0 220px;
+      width: 220px;
+      align-items: stretch;
+      padding-inline: 16px;
+    }
+
+    .m3-rail-top,
+    .m3-rail-nav,
+    .m3-rail-bottom {
+      align-items: stretch;
+    }
+
+    .m3-rail .m3-nav-item {
+      width: 100%;
+      height: 48px;
+      padding-inline: 16px;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .m3-rail .m3-nav-item.is-active {
+      background-color: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .m3-rail .m3-nav-pill {
+      width: 24px;
+      height: 24px;
+    }
+
+    .m3-rail .m3-nav-pill::before {
+      display: none;
+    }
+
+    .m3-rail .m3-nav-label {
+      font-size: 14px;
+    }
+
+    .m3-topbar {
+      padding-block: 24px 16px;
+      padding-inline: 36px;
+    }
+
+    .m3-topbar-title {
+      font-size: 32px;
+    }
+
+    .m3-list-detail {
+      grid-template-columns: 420px minmax(0, 1fr);
+      align-items: start;
+      padding-inline: 36px;
+      padding-block-end: 48px;
+    }
+
+    .m3-supporting-pane {
+      grid-template-columns: minmax(0, 1fr) 390px;
+      align-items: start;
+      padding-inline: 36px;
+      padding-block-end: 48px;
+    }
+
+    .m3-feed {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-inline: 36px;
+      padding-block-end: 48px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

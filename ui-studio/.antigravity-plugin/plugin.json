@@ -2,14 +2,14 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ui-studio",
   "displayName": "UI Studio",
-  "version": "1.2.0",
-  "description": "Multi-theme front-end design studio: seven isolated visual systems (layout, imagery, scroll motion) distilled from Apple, Floema, Readwise, Gumroad, Terminal Industries, Abeto Messenger (cel-shaded 3D) and a warm editorial style.",
+  "version": "2.0.0",
+  "description": "Multi-theme application and web design studio: five isolated visual systems — Apple HIG 2026 (Liquid Glass), Google Material Design 3 (M3 Expressive + 18-role HCT), warm Editorial, Terminal engineering blueprint, and cel-shaded 3D Toon.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "用 UI Studio 帮我挑一个主题，做一个产品介绍落地页",
-    "用 gallery 主题做一个作品集首页",
-    "列出 UI Studio 的所有主题，各适合什么",
-    "用 toon 主题做一个卡通渲染的 3D 产品首页"
+    "用 UI Studio 帮我挑一个主题，做一个桌面与移动自适应工具应用",
+    "用 theme-apple 做一个 iOS 26 / macOS Tahoe Liquid Glass 风格界面",
+    "用 theme-material 做一个支持多套 HCT 动态色板的 M3 Expressive 工作台",
+    "列出 UI Studio v2.0 的五套隔离主题，分别适合什么场景"
   ],
   "author": {
     "name": "Zheng"
@@ -20,8 +20,10 @@
     "frontend",
     "ui",
     "themes",
+    "apple-hig",
+    "material-design-3",
     "motion",
-    "landing-page",
+    "desktop-ui",
     "toon-shading",
     "three.js"
   ]

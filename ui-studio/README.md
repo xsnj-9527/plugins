@@ -1,20 +1,18 @@
-# UI Studio
+# UI Studio v2.0
 
-七套互相隔离的前端视觉系统，一个页面只用一套。
+五套互相隔离的应用与前端视觉系统，一个页面或应用只用一套。
 
-| 主题 | 灵感 | 气质 |
-|---|---|---|
-| editorial | Claude / 纸质杂志 | 米白纸、衬线、艺术插画、静静浮现 |
-| showcase | apple.com/iphone | 白灰长带、大圆角卡片、横向轮播、短距离上浮 |
-| gallery | floema.com | 全幅钉住叠放面板、平滑滚动、逐行遮罩揭示 |
-| reader | readwise.io | 奶油底、衬线标题 + 斜体词、荧光笔、漂浮卡片 |
-| zine | gumroad.com | 窄栏 bento、黑粗描边手绘、跑马灯、双层硬投影 |
-| terminal | terminal-industries.com | 黑场面 ↔ 网格纸、mono 标签、打字机、逐字擦色、钉住双栏 |
-| toon | messenger.abeto.co | 赛璐璐 3D（主体不限，内置 物体/小场景/星球 三种示例）：平涂 + 一档硬阴影 + 暖炭描边、滚动转动、轻弹出、打字机对话；可选「手绘」变体（三档色阶 + 钢笔描边 + 笔触背景） |
+| 主题 | 轨道 | 灵感与体系 | 气质与核心原语 |
+|---|---|---|---|
+| `theme-apple` | 应用轨 | Apple HIG 2026（iOS 26 & macOS Tahoe） | 悬浮 Liquid Glass 导航与控制层、Large Title 滚动收缩、macOS 悬浮玻璃侧边栏、无框内缩列表、阻尼 Sheet |
+| `theme-material` | 应用轨 | Google Material Design 3（M3 Expressive） | 18 角色 HCT 动态色阶（4 套预设）、5 级实色 Surface Container、五档断点与 List-detail/Supporting pane、悬浮胶囊底栏 + Pill / 88px Rail、分组圆角列表与主钮形变 |
+| `theme-editorial` | 表达轨 | Claude / 纸质杂志 | 米白纸、人文衬线、细线分格、艺术插画、静静浮现 |
+| `theme-terminal` | 表达轨 | terminal-industries.com | 黑场面 ↔ 网格纸、mono 标签、打字机、逐字擦色、钉住双栏 |
+| `theme-toon` | 表达轨 | messenger.abeto.co | 赛璐璐 3D（物体/小场景/星球）：平涂 + 一档硬阴影 + 暖炭描边、滚动转动、轻弹出、打字机对话；可选「手绘」变体 |
 
-每个主题：`skills/theme-<name>/SKILL.md`（规范）+ `assets/tokens.css` + `assets/motion.js` + `assets/demo.html`（可直接打开的骨架）。toon 另有 `assets/toon-scene.js`（three.js r186，经 importmap 从 CDN 引入）和 `assets/vendor/three-anime-style/`（手绘变体用，MIT）。
+每套主题目录：`skills/theme-<name>/SKILL.md`（规范）+ `assets/tokens.css`（应用轨含 `assets/primitives.css`）+ `assets/motion.js` + `assets/demo.html`（中性可直接打开的骨架，应用轨默认采用经典非模块 `<script>` 兼容 `file://` 直开）。`theme-toon` 另含 `assets/toon-scene.js` 与 `assets/vendor/three-anime-style/`（MIT）。旧版 4 套偏落地页主题（`showcase` / `reader` / `zine` / `gallery`）已于 v2.0.0 精简移除，如需回看可访问 [升级前快照](https://github.com/xsnj-9527/plugins/tree/bfdf8e6883e34fa06679340d7ced6a1be04076af/ui-studio)。
 
-入口：`skills/ui-studio/SKILL.md`——先选主题，再加载对应主题。
+入口：`skills/ui-studio/SKILL.md`——先按双轨路由选唯一主题，再加载对应主题 skill。
 
 ## 安装
 
@@ -24,7 +22,10 @@
 
 ## 本地预览 demo
 
+`theme-apple` 与 `theme-material` 的 `assets/demo.html` 支持直接双击以 `file://` 打开；或启动本地静态服务预览全部主题：
+
 ```
 cd ui-studio && python3 -m http.server 8000
-# 打开 http://localhost:8000/skills/theme-gallery/assets/demo.html
+# 打开 http://localhost:8000/skills/theme-apple/assets/demo.html
+# 或   http://localhost:8000/skills/theme-material/assets/demo.html
 ```

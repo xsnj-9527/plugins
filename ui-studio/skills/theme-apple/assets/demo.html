@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>清流</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Cpath d='M9 12.5h14M9 16.5h10M9 20.5h7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./primitives.css" />
+  <style>
+    /* Workspace-specific light layout polish built strictly on --ap-* tokens */
+    .brand-badge {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 8px;
+      background: var(--ap-accent);
+      color: var(--ap-accent-contrast);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--ap-accent-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-badge svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+
+    .brand-title {
+      font-family: var(--ap-font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ap-ink);
+    }
+
+    .sidebar-section-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ap-ink-tertiary);
+      padding-inline: 11px;
+      padding-block-end: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .sidebar-pins {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .sidebar-pins::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pin-dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: var(--ap-radius-pill);
+      flex-shrink: 0;
+    }
+
+    .search-field {
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-field svg {
+      inline-size: 16px;
+      block-size: 16px;
+      color: var(--ap-ink-tertiary);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-inline-size: 0;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--ap-ink);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ap-ink-tertiary);
+    }
+
+    .search-clear {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: var(--ap-radius-pill);
+      background: var(--ap-subtle);
+      color: var(--ap-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .metric-glyph {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .metric-glyph svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+
+    .metric-value {
+      font-family: var(--ap-font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ap-ink);
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ap-ink);
+    }
+
+    .metric-sub {
+      font-size: 12.5px;
+      color: var(--ap-ink-secondary);
+      margin-block-start: 2px;
+    }
+
+    .row-glyph {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ap-surface);
+      color: var(--ap-accent);
+      flex-shrink: 0;
+    }
+
+    .row-glyph svg {
+      inline-size: 19px;
+      block-size: 19px;
+    }
+
+    .row-body {
+      min-inline-size: 0;
+    }
+
+    .row-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ap-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 13px;
+      color: var(--ap-ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-block-start: 2px;
+    }
+
+    .row-end {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ap-ink-tertiary);
+      font-size: 12.5px;
+    }
+
+    .row-end svg {
+      inline-size: 15px;
+      block-size: 15px;
+      opacity: 0.65;
+    }
+
+    .check-btn {
+      inline-size: 24px;
+      block-size: 24px;
+      margin-inline: 8px;
+      border-radius: var(--ap-radius-pill);
+      border: 1.75px solid var(--ap-ink-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: background-color 200ms ease, border-color 200ms ease,
+        transform 260ms var(--ap-ease-bounce);
+    }
+
+    .check-btn svg {
+      inline-size: 13px;
+      block-size: 13px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 180ms ease, transform 240ms var(--ap-ease-bounce);
+    }
+
+    .check-btn.is-done {
+      background: var(--ap-accent);
+      border-color: var(--ap-accent);
+    }
+
+    .check-btn.is-done svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-btn:active {
+      transform: scale(0.84);
+    }
+
+    .is-completed .row-title {
+      color: var(--ap-ink-tertiary);
+      text-decoration: line-through;
+    }
+
+    .folder-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .folder-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ap-ink-tertiary);
+    }
+
+    /* Editorial Focal Space Cards (rich soft color planes that refract cleanly behind Liquid Glass) */
+    .space-strip {
+      display: flex;
+      gap: 14px;
+      padding-inline: var(--ap-space-5);
+      padding-block: 2px 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline-start: var(--ap-space-5);
+      scrollbar-width: none;
+    }
+
+    .space-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .space-card {
+      position: relative;
+      flex: 0 0 228px;
+      scroll-snap-align: start;
+      padding: 18px;
+      border-radius: var(--ap-radius-lg);
+      text-align: start;
+      color: #FFFFFF;
+      overflow: hidden;
+      min-block-size: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--ap-shadow-card);
+      transition: transform 300ms var(--ap-ease-spring);
+    }
+
+    .space-card:active {
+      transform: scale(0.97);
+    }
+
+    .space-card-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.84;
+    }
+
+    .space-card-title {
+      font-family: var(--ap-font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-block-start: 4px;
+    }
+
+    .space-card-meta {
+      font-size: 12.5px;
+      opacity: 0.88;
+      margin-block-start: 14px;
+    }
+
+    @media (min-width: 840px) {
+      .space-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-inline: 0;
+        overflow: visible;
+      }
+
+      .space-card {
+        flex: none;
+        inline-size: 100%;
+      }
+    }
+
+    /* Sheet Detail Content */
+    .sheet-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ap-accent);
+      margin-block-end: 4px;
+    }
+
+    .sheet-title {
+      font-family: var(--ap-font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--ap-ink);
+      line-height: 1.25;
+    }
+
+    .sheet-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-block: 10px 18px;
+      font-size: 13px;
+      color: var(--ap-ink-secondary);
+    }
+
+    .sheet-summary {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ap-ink);
+      margin-block-end: 20px;
+    }
+
+    .sheet-sublist {
+      padding: 14px 16px;
+      border-radius: var(--ap-radius-md);
+      background: var(--ap-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-end: 22px;
+    }
+
+    .sheet-subitem {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ap-ink);
+    }
+
+    .sheet-subdot {
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: var(--ap-radius-pill);
+      background: var(--ap-accent);
+      flex-shrink: 0;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sheet-actions .ap-btn {
+      flex: 1;
+    }
+
+    .empty-state {
+      padding-block: 36px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ap-ink-tertiary);
+    }
+
+    .view-pane {
+      animation: paneIn 280ms var(--ap-ease-out) both;
+    }
+
+    @keyframes paneIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 840px) {
+      .ap-list.two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="ap-shell" data-sheet-open="false">
+    <!-- Desktop Floating Liquid Glass Sidebar (>=840px) -->
+    <aside class="ap-sidebar ap-glass" aria-label="主导航">
+      <div class="ap-sidebar-brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <path d="M5 7.5h14" />
+            <path d="M5 12h10" />
+            <path d="M5 16.5h7" />
+          </svg>
+        </span>
+        <span class="brand-title">清流</span>
+      </div>
+
+      <nav class="ap-sidebar-nav" id="desktopNav" aria-label="视图切换">
+        <button class="ap-sidebar-item is-active" type="button" data-nav="overview" aria-current="page">
+          <span class="ap-sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+            </svg>
+          </span>
+          <span>总览</span>
+        </button>
+        <button class="ap-sidebar-item" type="button" data-nav="tasks">
+          <span class="ap-sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6.5" cy="7.5" r="2" />
+              <path d="M11.5 7.5h8" />
+              <circle cx="6.5" cy="12" r="2" />
+              <path d="M11.5 12h8" />
+              <circle cx="6.5" cy="16.5" r="2" />
+              <path d="M11.5 16.5h8" />
+            </svg>
+          </span>
+          <span>清单</span>
+        </button>
+        <button class="ap-sidebar-item" type="button" data-nav="archive">
+          <span class="ap-sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 4.5h9" />
+              <path d="M5.5 7.5h13" />
+              <rect x="4" y="10.5" width="16" height="9.5" rx="2.6" />
+            </svg>
+          </span>
+          <span>归档</span>
+        </button>
+      </nav>
+
+      <div class="ap-sidebar-divider" aria-hidden="true"></div>
+      <div class="sidebar-section-label">置顶记录</div>
+      <div class="sidebar-pins" id="sidebarPins"></div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="ap-main">
+      <div class="ap-scroll-edge-top" aria-hidden="true"></div>
+
+      <!-- Desktop Floating Glass Toolbar (>=840px) -->
+      <header class="ap-topbar" id="desktopTopbar" data-scrolled="false">
+        <div class="ap-topbar-start">
+          <span class="ap-topbar-title" id="desktopTopbarTitle">总览</span>
+        </div>
+
+        <div class="ap-toolbar-pill ap-glass">
+          <label class="search-field" aria-label="筛选记录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4 4" />
+            </svg>
+            <input id="desktopSearch" class="search-input" type="search" placeholder="搜索记录与清单..." autocomplete="off" />
+            <button id="searchClearBtn" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
+          </label>
+        </div>
+
+        <div class="ap-topbar-end">
+          <button class="ap-circle-btn" id="desktopThemeBtn" type="button" aria-label="切换外观"></button>
+        </div>
+      </header>
+
+      <!-- Mobile Collapsing Large Title Header (<840px) -->
+      <header class="ap-header" id="mobileHeader" data-scrolled="false">
+        <div class="ap-header-start"></div>
+        <div class="ap-compact-title" id="mobileCompactTitle" aria-hidden="true">总览</div>
+        <div class="ap-header-end">
+          <button class="ap-circle-btn" id="mobileThemeBtn" type="button" aria-label="切换外观"></button>
+        </div>
+      </header>
+
+      <!-- Scrollable Canvas -->
+      <main class="ap-scroll" id="scrollStage">
+        <div class="ap-canvas">
+          <!-- Tab 1: 总览 -->
+          <section class="view-pane" id="view-overview" aria-label="总览">
+            <div class="ap-large-title-wrap">
+              <h1 class="ap-large-title">总览</h1>
+            </div>
+
+            <section class="ap-section">
+              <div class="ap-card-grid" id="summaryGrid"></div>
+            </section>
+
+            <section class="ap-section">
+              <div class="ap-section-header">
+                <h2 class="ap-section-title">进行中项目</h2>
+              </div>
+              <div class="space-strip" id="spaceStrip"></div>
+            </section>
+
+            <section class="ap-section">
+              <div class="ap-section-header">
+                <h2 class="ap-section-title">近期记录</h2>
+                <button class="ap-section-action" type="button" data-jump="tasks">全部清单</button>
+              </div>
+              <div class="ap-list two-col" id="recentRecords"></div>
+            </section>
+          </section>
+
+          <!-- Tab 2: 清单 -->
+          <section class="view-pane" id="view-tasks" aria-label="清单" hidden>
+            <div class="ap-large-title-wrap">
+              <h1 class="ap-large-title">清单</h1>
+            </div>
+
+            <div class="ap-segmented" id="taskSegment" role="tablist" aria-label="筛选状态">
+              <div class="ap-segmented-thumb" aria-hidden="true"></div>
+              <button class="ap-segmented-btn is-active" type="button" role="tab" aria-selected="true" data-value="all">全部</button>
+              <button class="ap-segmented-btn" type="button" role="tab" aria-selected="false" data-value="open">进行中</button>
+              <button class="ap-segmented-btn" type="button" role="tab" aria-selected="false" data-value="done">已完成</button>
+            </div>
+
+            <section class="ap-section">
+              <div class="ap-list" id="taskList"></div>
+            </section>
+          </section>
+
+          <!-- Tab 3: 归档 -->
+          <section class="view-pane" id="view-archive" aria-label="归档" hidden>
+            <div class="ap-large-title-wrap">
+              <h1 class="ap-large-title">归档</h1>
+            </div>
+
+            <section class="ap-section">
+              <div class="ap-section-header">
+                <h2 class="ap-section-title">分类目录</h2>
+              </div>
+              <div class="ap-card-grid" id="archiveFolders"></div>
+            </section>
+
+            <section class="ap-section">
+              <div class="ap-section-header">
+                <h2 class="ap-section-title">历史归档</h2>
+              </div>
+              <div class="ap-list" id="archiveList"></div>
+            </section>
+          </section>
+        </div>
+      </main>
+
+      <!-- Bottom Progressive Scroll Edge Effect (<840px) -->
+      <div class="ap-scroll-edge-bottom" aria-hidden="true"></div>
+
+      <!-- Mobile Floating Liquid Glass Capsule Tab Bar (<840px) -->
+      <div class="ap-dock">
+        <nav class="ap-tabbar ap-glass" id="mobileTabbar" aria-label="主标签栏">
+          <div class="ap-tabbar-lens" aria-hidden="true"></div>
+          <button class="ap-tab is-active" type="button" data-tab="overview" aria-current="page">
+            <span class="ap-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+                <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+                <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+                <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+              </svg>
+            </span>
+            <span class="ap-tab-label">总览</span>
+          </button>
+          <button class="ap-tab" type="button" data-tab="tasks">
+            <span class="ap-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6.5" cy="7.5" r="2" />
+                <path d="M11.5 7.5h8" />
+                <circle cx="6.5" cy="12" r="2" />
+                <path d="M11.5 12h8" />
+                <circle cx="6.5" cy="16.5" r="2" />
+                <path d="M11.5 16.5h8" />
+              </svg>
+            </span>
+            <span class="ap-tab-label">清单</span>
+          </button>
+          <button class="ap-tab" type="button" data-tab="archive">
+            <span class="ap-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.5 4.5h9" />
+                <path d="M5.5 7.5h13" />
+                <rect x="4" y="10.5" width="16" height="9.5" rx="2.6" />
+              </svg>
+            </span>
+            <span class="ap-tab-label">归档</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Detail Sheet Backdrop & Modal -->
+    <div class="ap-sheet-backdrop" id="sheetBackdrop"></div>
+    <section class="ap-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="条目详情" aria-hidden="true">
+      <div class="ap-sheet-header">
+        <button class="ap-sheet-grabber-hit" id="sheetGrabber" type="button" aria-label="收起详情">
+          <span class="ap-sheet-grabber"></span>
+        </button>
+        <button class="ap-circle-btn ap-sheet-close" id="sheetCloseBtn" type="button" aria-label="关闭详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M7 7l10 10M17 7L7 17" />
+          </svg>
+        </button>
+      </div>
+      <div class="ap-sheet-body" id="sheetBody"></div>
+    </section>
+  </div>
+
+  <script src="./motion.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const ICONS = {
+        sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M5.99 5.99l1.41 1.41M16.6 16.6l1.41 1.41M3.5 12h2M18.5 12h2M5.99 18.01l1.41-1.41M16.6 7.4l1.41-1.41"/></svg>`,
+        moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 14.8A7.6 7.6 0 0 1 9.2 4.8a7.8 7.8 0 1 0 10 10Z"/></svg>`,
+        doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h6.5L18 9v10.5a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19.5V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M13 4.5V9.5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg>`,
+        calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v3.5M16 3.5v3.5M4 10h16"/></svg>`,
+        flag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v15"/><path d="M6 5.5h10.5l-1.8 4 1.8 4H6"/></svg>`,
+        folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5a2 2 0 0 1 2-2h4.2l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10Z"/></svg>`,
+        chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg>`
+      };
+
+      const TAB_TITLES = {
+        overview: '总览',
+        tasks: '清单',
+        archive: '归档'
+      };
+
+      const RECORDS = [
+        {
+          id: 'rec-1',
+          title: '春季产品路线评审提纲',
+          category: '工作计划',
+          updated: '今天 10:20',
+          icon: 'doc',
+          tint: '#0071E3',
+          pinned: true,
+          done: false,
+          archived: false,
+          summary: '整理二季度跨团队交付节奏、关键里程碑与风险预案，确认下周三前同步研发与设计负责人。',
+          steps: ['核对各小组人日与排期缓冲', '收敛核心验收标准与回滚路径', '发送会前阅读材料并预约会议室']
+        },
+        {
+          id: 'rec-2',
+          title: '杭州出差行程与行前备忘',
+          category: '出行安排',
+          updated: '今天 09:05',
+          icon: 'calendar',
+          tint: '#248A3D',
+          pinned: true,
+          done: false,
+          archived: false,
+          summary: '周四早班高铁出发，下午拜访合作团队并实地勘察展陈场地，周五傍晚返程。',
+          steps: ['核对高铁车次与酒店入住信息', '打包演示设备与备用转接头', '确认周五上午复盘议程']
+        },
+        {
+          id: 'rec-3',
+          title: '客户深度访谈纪要汇总',
+          category: '调研记录',
+          updated: '昨天',
+          icon: 'flag',
+          tint: '#D97706',
+          pinned: true,
+          done: false,
+          archived: false,
+          summary: '汇总六位高频用户的真实使用瓶颈，重点梳理首次引导耗时与移动端单手触达反馈。',
+          steps: ['提炼前三项高频阻塞步骤', '补充真实操作录屏时间戳', '同步给交互团队排入下轮迭代']
+        },
+        {
+          id: 'rec-4',
+          title: '年度体检预约与报告归档',
+          category: '个人事务',
+          updated: '昨天',
+          icon: 'calendar',
+          tint: '#5856D6',
+          pinned: false,
+          done: true,
+          archived: false,
+          summary: '已完成体检中心周六上午时段预约，并将去年纸质报告扫描存入个人安全目录。',
+          steps: ['确认空腹注意事项', '核对历年指标变化趋势']
+        },
+        {
+          id: 'rec-5',
+          title: '新成员入职指引修订稿',
+          category: '团队文档',
+          updated: '周二',
+          icon: 'doc',
+          tint: '#0071E3',
+          pinned: false,
+          done: false,
+          archived: false,
+          summary: '精简首周环境配置流程，去除过期账号申请入口，补充常用内部联系人清单。',
+          steps: ['更新开发环境一键脚本说明', '请两位近期入职同事通读校对']
+        },
+        {
+          id: 'rec-6',
+          title: '工作室采光与桌面收纳调整',
+          category: '生活空间',
+          updated: '周一',
+          icon: 'folder',
+          tint: '#248A3D',
+          pinned: false,
+          done: true,
+          archived: false,
+          summary: '清理桌面多余线材，调整显示器支架高度与台灯色温，让午后阅读区更安静整洁。',
+          steps: ['整理充电线与集线槽', '更换柔光护眼灯泡']
+        },
+        {
+          id: 'rec-9',
+          title: '季度财务报销与票据核对',
+          category: '行政事务',
+          updated: '上周五',
+          icon: 'doc',
+          tint: '#0071E3',
+          pinned: false,
+          done: false,
+          archived: false,
+          summary: '归集三月份差旅电子发票与合同附件，按项目编号完成审批前复核。',
+          steps: ['核对差旅电子票据金额', '补充项目成本中心编号', '提交月度汇总表单']
+        },
+        {
+          id: 'rec-10',
+          title: '社区共享书架轮换书目',
+          category: '公共活动',
+          updated: '上周四',
+          icon: 'flag',
+          tint: '#D97706',
+          pinned: false,
+          done: false,
+          archived: false,
+          summary: '挑选十二本自然博物与城市建筑新书替换旧架位，并补充借阅登记卡片。',
+          steps: ['核对当前在架借阅状态', '印制新一期推荐书签']
+        },
+        {
+          id: 'rec-11',
+          title: '家庭应急物资有效期巡检',
+          category: '日常维护',
+          updated: '上周三',
+          icon: 'calendar',
+          tint: '#248A3D',
+          pinned: false,
+          done: true,
+          archived: false,
+          summary: '检查常备医药箱与备用电池保质期，补齐外用消毒棉片与便携照明配件。',
+          steps: ['清理临期常备品', '更新纸质清单日期']
+        },
+        {
+          id: 'rec-12',
+          title: '跨部门周会同步议题收集',
+          category: '协作同步',
+          updated: '上周二',
+          icon: 'doc',
+          tint: '#5856D6',
+          pinned: false,
+          done: false,
+          archived: false,
+          summary: '提前一天收集各模块阻塞项与上线依赖，控制在三十分钟内完成结论对齐。',
+          steps: ['汇总三个小组的阻塞说明', '明确每项结论的责任人']
+        },
+        {
+          id: 'rec-7',
+          title: '第一季度复盘与目标结项',
+          category: '季度归档',
+          updated: '3 月 31 日',
+          icon: 'folder',
+          tint: '#5856D6',
+          pinned: false,
+          done: true,
+          archived: true,
+          summary: '一季度核心目标达成率 94%，沉淀可复用流程模板 3 份，已完成全部项目收尾与资料归档。',
+          steps: ['归档结项数据与原始记录', '整理跨季度遗留项清单']
+        },
+        {
+          id: 'rec-8',
+          title: '冬季书单摘录与批注整理',
+          category: '阅读笔记',
+          updated: '2 月 18 日',
+          icon: 'doc',
+          tint: '#D97706',
+          pinned: false,
+          done: true,
+          archived: true,
+          summary: '整理四本非虚构与建筑随笔的核心段落，按主题建立索引以便后续写作检索。',
+          steps: ['补齐书目页码索引', '导出纯文本备份']
+        }
+      ];
+
+      const SPACES = [
+        {
+          id: 'sp-1',
+          recordId: 'rec-1',
+          kicker: '二季度重点',
+          title: '产品路线与里程碑',
+          meta: '3 项待确认 · 本周截止',
+          bg: 'linear-gradient(135deg, #1E6FD9 0%, #3E92F2 100%)'
+        },
+        {
+          id: 'sp-2',
+          recordId: 'rec-2',
+          kicker: '行程备忘',
+          title: '杭州两日实地拜访',
+          meta: '周四出发 · 行程已核对',
+          bg: 'linear-gradient(135deg, #277952 0%, #44A173 100%)'
+        },
+        {
+          id: 'sp-3',
+          recordId: 'rec-3',
+          kicker: '用户研究',
+          title: '六组深度访谈纪要',
+          meta: '已整理 18 条核心反馈',
+          bg: 'linear-gradient(135deg, #B8652B 0%, #D98A4E 100%)'
+        }
+      ];
+
+      const ARCHIVE_FOLDERS = [
+        { id: 'f-1', name: '季度结项', count: 14, tint: '#0071E3', updated: '本月更新' },
+        { id: 'f-2', name: '阅读笔记', count: 28, tint: '#D97706', updated: '上周更新' },
+        { id: 'f-3', name: '出行手账', count: 9, tint: '#248A3D', updated: '上月更新' },
+        { id: 'f-4', name: '个人证件', count: 6, tint: '#5856D6', updated: '已加密整理' }
+      ];
+
+      const state = {
+        activeTab: 'overview',
+        taskFilter: 'all',
+        query: '',
+        selectedId: null
+      };
+
+      const els = {
+        shell: document.getElementById('appShell'),
+        scrollStage: document.getElementById('scrollStage'),
+        mobileHeader: document.getElementById('mobileHeader'),
+        mobileCompactTitle: document.getElementById('mobileCompactTitle'),
+        mobileThemeBtn: document.getElementById('mobileThemeBtn'),
+        mobileTabbar: document.getElementById('mobileTabbar'),
+        desktopTopbar: document.getElementById('desktopTopbar'),
+        desktopTopbarTitle: document.getElementById('desktopTopbarTitle'),
+        desktopThemeBtn: document.getElementById('desktopThemeBtn'),
+        desktopNav: document.getElementById('desktopNav'),
+        desktopSearch: document.getElementById('desktopSearch'),
+        searchClearBtn: document.getElementById('searchClearBtn'),
+        sidebarPins: document.getElementById('sidebarPins'),
+        summaryGrid: document.getElementById('summaryGrid'),
+        spaceStrip: document.getElementById('spaceStrip'),
+        recentRecords: document.getElementById('recentRecords'),
+        taskSegment: document.getElementById('taskSegment'),
+        taskList: document.getElementById('taskList'),
+        archiveFolders: document.getElementById('archiveFolders'),
+        archiveList: document.getElementById('archiveList'),
+        sheetBackdrop: document.getElementById('sheetBackdrop'),
+        detailSheet: document.getElementById('detailSheet'),
+        sheetGrabber: document.getElementById('sheetGrabber'),
+        sheetCloseBtn: document.getElementById('sheetCloseBtn'),
+        sheetBody: document.getElementById('sheetBody')
+      };
+
+      function syncThemeButtons(theme) {
+        const icon = theme === 'dark' ? ICONS.sun : ICONS.moon;
+        const label = theme === 'dark' ? '切换至浅色外观' : '切换至深色外观';
+        [els.mobileThemeBtn, els.desktopThemeBtn].forEach((btn) => {
+          btn.innerHTML = icon;
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        });
+      }
+
+      function matchesQuery(rec) {
+        const q = state.query.trim().toLowerCase();
+        if (!q) return true;
+        return (
+          rec.title.toLowerCase().includes(q) ||
+          rec.category.toLowerCase().includes(q) ||
+          rec.summary.toLowerCase().includes(q)
+        );
+      }
+
+      function renderSidebarPins() {
+        const pinned = RECORDS.filter((r) => r.pinned);
+        els.sidebarPins.innerHTML = pinned
+          .map(
+            (rec) => `
+          <button class="ap-sidebar-item" type="button" data-open-record="${rec.id}">
+            <span class="pin-dot" style="background:${rec.tint}" aria-hidden="true"></span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${rec.title}</span>
+          </button>`
+          )
+          .join('');
+      }
+
+      function renderSummary() {
+        const activeItems = RECORDS.filter((r) => !r.archived);
+        const openCount = activeItems.filter((r) => !r.done).length;
+        const doneCount = activeItems.filter((r) => r.done).length;
+        const pinnedCount = RECORDS.filter((r) => r.pinned).length;
+        const archiveCount = RECORDS.filter((r) => r.archived).length;
+
+        const cards = [
+          { label: '待处理', value: openCount, sub: '近期优先推进', icon: 'flag', tint: '#0071E3', jump: 'tasks' },
+          { label: '已置顶', value: pinnedCount, sub: '常驻快速访问', icon: 'doc', tint: '#D97706', jump: 'overview' },
+          { label: '已完成', value: doneCount, sub: '本周收尾条目', icon: 'calendar', tint: '#248A3D', jump: 'tasks' },
+          { label: '历史归档', value: archiveCount + 57, sub: '按季度整理入库', icon: 'folder', tint: '#5856D6', jump: 'archive' }
+        ];
+
+        els.summaryGrid.innerHTML = cards
+          .map(
+            (c) => `
+          <button class="ap-card" type="button" data-jump="${c.jump}">
+            <div class="metric-top">
+              <span class="metric-glyph" style="background:${c.tint}" aria-hidden="true">${ICONS[c.icon]}</span>
+              <span class="metric-value ap-tabular">${c.value}</span>
+            </div>
+            <div>
+              <div class="metric-label">${c.label}</div>
+              <div class="metric-sub">${c.sub}</div>
+            </div>
+          </button>`
+          )
+          .join('');
+      }
+
+      function renderSpaces() {
+        els.spaceStrip.innerHTML = SPACES.map(
+          (sp) => `
+          <button class="space-card" type="button" style="background:${sp.bg}" data-open-record="${sp.recordId}">
+            <div>
+              <div class="space-card-kicker">${sp.kicker}</div>
+              <div class="space-card-title">${sp.title}</div>
+            </div>
+            <div class="space-card-meta">${sp.meta}</div>
+          </button>`
+        ).join('');
+      }
+
+      function renderRecentRecords() {
+        const items = RECORDS.filter((r) => !r.archived && matchesQuery(r));
+        if (!items.length) {
+          els.recentRecords.innerHTML = `<div class="empty-state">未找到匹配记录</div>`;
+          return;
+        }
+        els.recentRecords.innerHTML = items
+          .map(
+            (rec) => `
+          <button class="ap-list-row" type="button" data-open-record="${rec.id}">
+            <span class="row-glyph" style="color:${rec.tint}" aria-hidden="true">${ICONS[rec.icon]}</span>
+            <span class="row-body">
+              <span class="row-title" style="display:block">${rec.title}</span>
+              <span class="row-sub" style="display:block">${rec.category} · ${rec.summary}</span>
+            </span>
+            <span class="row-end ap-tabular">
+              <span>${rec.updated}</span>
+              ${ICONS.chevron}
+            </span>
+          </button>`
+          )
+          .join('');
+      }
+
+      function renderTaskList() {
+        const active = RECORDS.filter((r) => !r.archived && matchesQuery(r));
+        const filtered = active.filter((r) => {
+          if (state.taskFilter === 'open') return !r.done;
+          if (state.taskFilter === 'done') return r.done;
+          return true;
+        });
+
+        if (!filtered.length) {
+          els.taskList.innerHTML = `<div class="empty-state">当前分组暂无条目</div>`;
+          return;
+        }
+
+        els.taskList.innerHTML = filtered
+          .map(
+            (rec) => `
+          <div class="ap-list-row ${rec.done ? 'is-completed' : ''}" data-open-record="${rec.id}" role="button" tabindex="0">
+            <button class="check-btn ${rec.done ? 'is-done' : ''}" type="button" data-toggle-done="${rec.id}" aria-label="${rec.done ? '标为未完成' : '标为已完成'}" aria-pressed="${rec.done}">
+              ${ICONS.check}
+            </button>
+            <div class="row-body">
+              <div class="row-title">${rec.title}</div>
+              <div class="row-sub">${rec.category} · ${rec.updated}</div>
+            </div>
+            <span class="row-end">${ICONS.chevron}</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      function renderArchiveView() {
+        els.archiveFolders.innerHTML = ARCHIVE_FOLDERS.map(
+          (folder) => `
+          <div class="ap-card">
+            <div class="folder-card-top">
+              <span class="metric-glyph" style="background:${folder.tint}" aria-hidden="true">${ICONS.folder}</span>
+              <span class="folder-count ap-tabular">${folder.count} 项</span>
+            </div>
+            <div>
+              <div class="metric-label">${folder.name}</div>
+              <div class="metric-sub">${folder.updated}</div>
+            </div>
+          </div>`
+        ).join('');
+
+        const archived = RECORDS.filter((r) => r.archived && matchesQuery(r));
+        if (!archived.length) {
+          els.archiveList.innerHTML = `<div class="empty-state">暂无匹配归档</div>`;
+          return;
+        }
+        els.archiveList.innerHTML = archived
+          .map(
+            (rec) => `
+          <button class="ap-list-row" type="button" data-open-record="${rec.id}">
+            <span class="row-glyph" style="color:${rec.tint}" aria-hidden="true">${ICONS[rec.icon]}</span>
+            <span class="row-body">
+              <span class="row-title" style="display:block">${rec.title}</span>
+              <span class="row-sub" style="display:block">${rec.category} · ${rec.summary}</span>
+            </span>
+            <span class="row-end ap-tabular">
+              <span>${rec.updated}</span>
+              ${ICONS.chevron}
+            </span>
+          </button>`
+          )
+          .join('');
+      }
+
+      function renderSheetDetail(recordId) {
+        const rec = RECORDS.find((r) => r.id === recordId);
+        if (!rec) return;
+        state.selectedId = rec.id;
+
+        els.sheetBody.innerHTML = `
+          <div class="sheet-kicker">${rec.category}</div>
+          <h2 class="sheet-title">${rec.title}</h2>
+          <div class="sheet-meta-row ap-tabular">
+            <span>更新于 ${rec.updated}</span>
+            <span>状态：${rec.done ? '已完成' : '进行中'}</span>
+          </div>
+          <p class="sheet-summary">${rec.summary}</p>
+          <div class="sheet-sublist">
+            ${rec.steps
+              .map(
+                (step) => `
+              <div class="sheet-subitem">
+                <span class="sheet-subdot" aria-hidden="true"></span>
+                <span>${step}</span>
+              </div>`
+              )
+              .join('')}
+          </div>
+          <div class="sheet-actions">
+            <button class="ap-btn ap-btn-primary" type="button" data-sheet-toggle="${rec.id}">
+              ${rec.done ? '重新标为进行中' : '标为已完成'}
+            </button>
+            <button class="ap-btn ap-btn-glass" type="button" data-sheet-close>完成</button>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderSidebarPins();
+        renderSummary();
+        renderSpaces();
+        renderRecentRecords();
+        renderTaskList();
+        renderArchiveView();
+        if (state.selectedId && sheetCtrl.isOpen()) {
+          renderSheetDetail(state.selectedId);
+        }
+      }
+
+      const scrollCtrl = window.AppleUI.bindLargeTitleScroll({
+        scrollEl: els.scrollStage,
+        headerEl: els.mobileHeader,
+        topbarEl: els.desktopTopbar,
+        collapseTarget: els.shell
+      });
+
+      const sheetCtrl = window.AppleUI.bindSheet({
+        sheetEl: els.detailSheet,
+        backdropEl: els.sheetBackdrop,
+        shellEl: els.shell,
+        grabberEl: els.sheetGrabber,
+        closeBtns: [els.sheetCloseBtn]
+      });
+
+      function switchTab(tabKey) {
+        if (!TAB_TITLES[tabKey]) return;
+        state.activeTab = tabKey;
+
+        Object.keys(TAB_TITLES).forEach((key) => {
+          const pane = document.getElementById(`view-${key}`);
+          if (pane) pane.hidden = key !== tabKey;
+        });
+
+        els.desktopNav.querySelectorAll('[data-nav]').forEach((btn) => {
+          const active = btn.dataset.nav === tabKey;
+          btn.classList.toggle('is-active', active);
+          if (active) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+
+        tabPillCtrl.setKey(tabKey, false);
+
+        const title = TAB_TITLES[tabKey];
+        els.mobileCompactTitle.textContent = title;
+        els.desktopTopbarTitle.textContent = title;
+
+        els.scrollStage.scrollTo({ top: 0, behavior: 'auto' });
+        scrollCtrl.update();
+      }
+
+      const tabPillCtrl = window.AppleUI.bindTabPill({
+        containerEl: els.mobileTabbar,
+        keyAttr: 'data-tab',
+        onSelect: (key) => switchTab(key)
+      });
+
+      window.AppleUI.bindSegmented({
+        containerEl: els.taskSegment,
+        onChange: (val) => {
+          state.taskFilter = val;
+          renderTaskList();
+        }
+      });
+
+      // Theme sync (light/dark toggle + postMessage compatible with file://)
+      const onThemeToggle = () => {
+        const next = window.AppleUI.toggleTheme();
+        syncThemeButtons(next);
+      };
+      els.mobileThemeBtn.addEventListener('click', onThemeToggle);
+      els.desktopThemeBtn.addEventListener('click', onThemeToggle);
+      window.AppleUI.bindThemeMessage((theme) => syncThemeButtons(theme));
+
+      // Desktop sidebar navigation
+      els.desktopNav.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-nav]');
+        if (btn) switchTab(btn.dataset.nav);
+      });
+
+      // Desktop live search filter
+      els.desktopSearch.addEventListener('input', () => {
+        state.query = els.desktopSearch.value;
+        els.searchClearBtn.hidden = !state.query;
+        renderRecentRecords();
+        renderTaskList();
+        renderArchiveView();
+      });
+      els.searchClearBtn.addEventListener('click', () => {
+        els.desktopSearch.value = '';
+        state.query = '';
+        els.searchClearBtn.hidden = true;
+        renderRecentRecords();
+        renderTaskList();
+        renderArchiveView();
+      });
+
+      // Delegated interactions across shell & sheet
+      els.shell.addEventListener('click', (event) => {
+        const closeTrigger = event.target.closest('[data-sheet-close]');
+        if (closeTrigger) {
+          sheetCtrl.close();
+          return;
+        }
+
+        const sheetToggle = event.target.closest('[data-sheet-toggle]');
+        if (sheetToggle) {
+          const rec = RECORDS.find((r) => r.id === sheetToggle.dataset.sheetToggle);
+          if (rec) {
+            rec.done = !rec.done;
+            renderAll();
+          }
+          return;
+        }
+
+        const doneToggle = event.target.closest('[data-toggle-done]');
+        if (doneToggle) {
+          event.stopPropagation();
+          const rec = RECORDS.find((r) => r.id === doneToggle.dataset.toggleDone);
+          if (rec) {
+            rec.done = !rec.done;
+            renderAll();
+          }
+          return;
+        }
+
+        const jumpBtn = event.target.closest('[data-jump]');
+        if (jumpBtn) {
+          switchTab(jumpBtn.dataset.jump);
+          return;
+        }
+
+        const openTrigger = event.target.closest('[data-open-record]');
+        if (openTrigger) {
+          renderSheetDetail(openTrigger.dataset.openRecord);
+          sheetCtrl.open();
+        }
+      });
+
+      els.taskList.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const row = event.target.closest('[data-open-record]');
+        if (!row) return;
+        event.preventDefault();
+        renderSheetDetail(row.dataset.openRecord);
+        sheetCtrl.open();
+      });
+
+      syncThemeButtons(window.AppleUI.setTheme('light'));
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

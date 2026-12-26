@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="terracotta" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>云笺 · 工作区</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23A23E23'/%3E%3Cpath d='M9 11.5h14M9 16h10M9 20.5h7' stroke='%23FFF6F3' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./primitives.css" />
+  <style>
+    /* Workspace-specific refinements built strictly on M3 tokens & primitives */
+    .ws-brand {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-primary-container);
+      transition: color 420ms var(--md-ease-standard), transform 280ms var(--md-ease-spring);
+    }
+
+    .ws-brand:hover {
+      transform: rotate(10deg) scale(1.05);
+    }
+
+    .ws-mobile-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-primary-container);
+      transition: color 420ms var(--md-ease-standard);
+    }
+
+    .ws-palette-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: var(--md-shape-full);
+      background-color: var(--md-surface-container-low);
+      transition: background-color 360ms var(--md-ease-standard);
+    }
+
+    .ws-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 280ms var(--md-ease-spring),
+                  box-shadow 260ms var(--md-ease-standard);
+    }
+
+    .ws-swatch[data-set-palette="terracotta"] { background-color: var(--md-swatch-terracotta); }
+    .ws-swatch[data-set-palette="ocean"] { background-color: var(--md-swatch-ocean); }
+    .ws-swatch[data-set-palette="forest"] { background-color: var(--md-swatch-forest); }
+    .ws-swatch[data-set-palette="slate"] { background-color: var(--md-swatch-slate); }
+
+    .ws-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .ws-swatch.is-selected {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px var(--md-surface-container-low), 0 0 0 4px var(--md-primary);
+    }
+
+    .ws-swatch svg {
+      color: var(--md-on-primary);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 200ms var(--md-ease-standard), transform 280ms var(--md-ease-spring);
+    }
+
+    .ws-swatch.is-selected svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Overview highlight strip */
+    .ws-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ws-metric-card {
+      padding: 16px;
+      border-radius: 24px;
+      background-color: var(--md-surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 360ms var(--md-ease-standard);
+    }
+
+    .ws-metric-card--primary {
+      background-color: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .ws-metric-num {
+      font-family: var(--md-font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ws-metric-label {
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+    }
+
+    .ws-metric-card--primary .ws-metric-label {
+      color: color-mix(in srgb, var(--md-on-primary-container) 78%, transparent);
+    }
+
+    .ws-section-label {
+      font-family: var(--md-font-display);
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--md-on-surface);
+      padding: 4px 4px 10px;
+    }
+
+    /* Grouped row internals */
+    .ws-row-avatar {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--md-surface-container-high);
+      color: var(--md-primary);
+      transition: background-color 300ms var(--md-ease-standard),
+                  border-radius 360ms var(--md-ease-spring),
+                  color 280ms var(--md-ease-standard);
+    }
+
+    .m3-grouped-item.is-active .ws-row-avatar {
+      background-color: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: 50%;
+    }
+
+    .ws-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ws-row-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ws-row-title.is-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .ws-row-meta {
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m3-grouped-item.is-active .ws-row-meta {
+      color: color-mix(in srgb, var(--md-on-secondary-container) 78%, transparent);
+    }
+
+    .ws-row-time {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--md-on-surface-variant);
+    }
+
+    .m3-grouped-item.is-active .ws-row-time {
+      color: var(--md-on-secondary-container);
+      font-weight: 600;
+    }
+
+    /* Detail Pane Styling */
+    .ws-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ws-detail-title {
+      font-family: var(--md-font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .ws-detail-sub {
+      font-size: 13px;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 16px;
+    }
+
+    .ws-detail-copy {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--md-on-surface);
+      padding: 16px 18px;
+      border-radius: 20px;
+      background-color: var(--md-surface-container);
+      margin-bottom: 18px;
+      transition: background-color 360ms var(--md-ease-standard);
+    }
+
+    .ws-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+
+    .ws-check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 6px;
+      background-color: var(--md-surface-container);
+      text-align: left;
+      transition: background-color 260ms var(--md-ease-standard),
+                  border-radius 320ms var(--md-ease-spring-soft);
+    }
+
+    .ws-check-row:first-child {
+      border-start-start-radius: 18px;
+      border-start-end-radius: 18px;
+    }
+
+    .ws-check-row:last-child {
+      border-end-start-radius: 18px;
+      border-end-end-radius: 18px;
+    }
+
+    .ws-check-row:only-child {
+      border-radius: 18px;
+    }
+
+    .ws-check-box {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background-color: var(--md-surface-container-highest);
+      color: var(--md-on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 260ms var(--md-ease-standard),
+                  border-radius 340ms var(--md-ease-spring);
+    }
+
+    .ws-check-row.is-checked .ws-check-box {
+      background-color: var(--md-primary);
+      border-radius: 50%;
+    }
+
+    .ws-check-row.is-checked span:last-child {
+      text-decoration: line-through;
+      color: var(--md-on-surface-variant);
+    }
+
+    .ws-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Project Feed Cards */
+    .ws-feed-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ws-feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ws-feed-title {
+      font-family: var(--md-font-display);
+      font-size: 18px;
+      font-weight: 650;
+    }
+
+    .ws-feed-desc {
+      font-size: 13.5px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .ws-meter {
+      height: 8px;
+      border-radius: var(--md-shape-full);
+      background-color: var(--md-surface-container-highest);
+      overflow: hidden;
+    }
+
+    .ws-meter-fill {
+      height: 100%;
+      border-radius: var(--md-shape-full);
+      background-color: var(--md-primary);
+      transition: width 420ms var(--md-ease-emphasized), background-color 360ms var(--md-ease-standard);
+    }
+
+    .ws-feed-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .m3-card--accent .ws-feed-desc,
+    .m3-card--accent .ws-feed-foot,
+    .m3-card--accent .ws-row-time {
+      color: color-mix(in srgb, var(--md-on-primary-container) 82%, transparent);
+    }
+
+    .m3-card--accent .ws-meter {
+      background-color: color-mix(in srgb, var(--md-on-primary-container) 16%, transparent);
+    }
+
+    /* Supporting Pane Summary */
+    .ws-support-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ws-support-card {
+      padding: 16px;
+      border-radius: 20px;
+      background-color: var(--md-surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Mobile Floating Create FAB above Floating Pill Bar */
+    .ws-mobile-fab {
+      position: fixed;
+      inset-inline-end: 18px;
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      z-index: 32;
+    }
+
+    /* Dialog Form */
+    .ws-dialog-title {
+      font-family: var(--md-font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .ws-dialog-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ws-dialog-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Mobile List-Detail Drill-in (< 840px) */
+    @container m3-shell (max-width: 839.98px) {
+      .ws-list-detail[data-mobile-detail="false"] .m3-detail-pane {
+        display: none;
+      }
+
+      .ws-list-detail[data-mobile-detail="true"] .m3-list-pane {
+        display: none;
+      }
+
+      .ws-back-btn {
+        display: inline-flex;
+      }
+    }
+
+    @container m3-shell (min-width: 840px) {
+      .ws-mobile-fab,
+      .ws-mobile-mark,
+      .ws-back-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="m3-shell" id="m3-shell">
+    <!-- Expanded / Large / Extra-large Left Navigation Rail -->
+    <aside class="m3-rail" aria-label="主导航">
+      <div class="m3-rail-top">
+        <button class="ws-brand" id="rail-brand-btn" type="button" aria-label="云笺首页" title="云笺">
+          <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <path fill="currentColor" d="M20 2.4c2.4 0 3.9 2.2 6.1 3.1 2.2.9 4.8.3 6.5 2 1.7 1.7 1.1 4.3 2 6.5.9 2.2 3.1 3.7 3.1 6.1s-2.2 3.9-3.1 6.1c-.9 2.2-.3 4.8-2 6.5-1.7 1.7-4.3 1.1-6.5 2-2.2.9-3.7 3.1-6.1 3.1s-3.9-2.2-6.1-3.1c-2.2-.9-4.8-.3-6.5-2-1.7-1.7-1.1-4.3-2-6.5C4.5 24 2.3 22.5 2.3 20.1s2.2-3.9 3.1-6.1c.9-2.2.3-4.8 2-6.5 1.7-1.7 4.3-1.1 6.5-2C16.1 4.6 17.6 2.4 20 2.4Z" />
+            <g stroke="var(--md-on-primary-container)" stroke-width="2.4" stroke-linecap="round">
+              <path d="M13 15.5h14" />
+              <path d="M13 20.2h10" />
+              <path d="M13 24.9h6.5" />
+            </g>
+          </svg>
+        </button>
+
+        <button class="m3-fab" id="rail-new-btn" type="button" aria-label="新建条目" title="新建条目"></button>
+      </div>
+
+      <nav class="m3-rail-nav" id="rail-nav" aria-label="视图切换"></nav>
+
+      <div class="m3-rail-bottom">
+        <button class="m3-icon-btn ws-theme-btn" id="rail-theme-btn" type="button" aria-label="切换深浅色模式"></button>
+      </div>
+    </aside>
+
+    <!-- Primary Fluid Workspace -->
+    <main class="m3-main">
+      <div class="m3-scroll" id="main-scroll">
+        <header class="m3-topbar" id="main-topbar">
+          <div class="m3-topbar-leading">
+            <span class="ws-mobile-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="26" height="26">
+                <path fill="currentColor" d="M14 1.6c1.7 0 2.7 1.6 4.3 2.2 1.5.6 3.4.2 4.5 1.4 1.2 1.2.8 3 1.4 4.5.6 1.6 2.2 2.6 2.2 4.3s-1.6 2.7-2.2 4.3c-.6 1.5-.2 3.4-1.4 4.5-1.2 1.2-3 .8-4.5 1.4-1.6.6-2.6 2.2-4.3 2.2s-2.7-1.6-4.3-2.2c-1.5-.6-3.4-.2-4.5-1.4-1.2-1.2-.8-3-1.4-4.5C3.2 16.7 1.6 15.7 1.6 14s1.6-2.7 2.2-4.3c.6-1.5.2-3.4 1.4-4.5 1.2-1.2 3-.8 4.5-1.4C11.3 3.2 12.3 1.6 14 1.6Z" />
+                <path d="M9.5 11.2h9M9.5 14.4h6.6M9.5 17.6h4.2" stroke="var(--md-on-primary-container)" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h1 class="m3-topbar-title" id="topbar-title">收件箱</h1>
+          </div>
+
+          <div class="m3-topbar-actions">
+            <div class="ws-palette-group" role="group" aria-label="配色主题">
+              <button class="ws-swatch is-selected" type="button" data-set-palette="terracotta" aria-label="暖陶配色" aria-pressed="true"></button>
+              <button class="ws-swatch" type="button" data-set-palette="ocean" aria-label="海蓝配色" aria-pressed="false"></button>
+              <button class="ws-swatch" type="button" data-set-palette="forest" aria-label="森绿配色" aria-pressed="false"></button>
+              <button class="ws-swatch" type="button" data-set-palette="slate" aria-label="岩灰配色" aria-pressed="false"></button>
+            </div>
+            <button class="m3-icon-btn ws-theme-btn m3-only-compact" id="topbar-theme-btn" type="button" aria-label="切换深浅色模式"></button>
+          </div>
+        </header>
+
+        <!-- Tab 1: Inbox (List-Detail Canonical Layout) -->
+        <section class="m3-list-detail ws-list-detail" id="view-inbox" data-mobile-detail="false">
+          <div class="m3-list-pane">
+            <div class="m3-chip-row" id="filter-chips" role="group" aria-label="分类筛选"></div>
+            <div class="ws-highlights" id="inbox-highlights"></div>
+            <div class="ws-section-label">近期条目</div>
+            <div class="m3-grouped-list" id="inbox-list"></div>
+          </div>
+
+          <article class="m3-detail-pane" id="detail-pane" aria-live="polite"></article>
+        </section>
+
+        <!-- Tab 2: Projects (Feed Canonical Layout) -->
+        <section class="m3-feed" id="view-projects" hidden></section>
+
+        <!-- Tab 3: Saved (Supporting Pane Canonical Layout) -->
+        <section class="m3-supporting-pane" id="view-saved" hidden>
+          <div class="m3-list-pane">
+            <div class="ws-section-label">已收藏条目</div>
+            <div class="m3-grouped-list" id="saved-list"></div>
+          </div>
+          <aside class="m3-support-aside" id="saved-aside"></aside>
+        </section>
+      </div>
+    </main>
+
+    <!-- Compact / Medium Floating Create FAB + Floating Pill Navigation Bar -->
+    <button class="m3-fab ws-mobile-fab" id="mobile-new-btn" type="button" aria-label="新建条目"></button>
+    <div class="m3-dock">
+      <nav class="m3-pill-bar" id="mobile-nav" aria-label="底部导航"></nav>
+    </div>
+
+    <!-- Native M3 Expressive <dialog> for Creating New Workspace Items -->
+    <dialog class="m3-dialog" id="new-item-dialog" aria-labelledby="dialog-heading">
+      <h2 class="ws-dialog-title" id="dialog-heading">新建记录</h2>
+      <form class="ws-dialog-form" id="new-item-form">
+        <input class="m3-field" id="input-title" type="text" placeholder="输入标题，例如：整理季度复盘提纲" required maxlength="40" />
+        <select class="m3-field" id="input-kind" aria-label="分类">
+          <option value="todo">待办</option>
+          <option value="note">笔记</option>
+          <option value="brief">方案</option>
+        </select>
+        <textarea class="m3-field" id="input-summary" rows="3" placeholder="写下一句关键要点或下一步行动..." maxlength="160"></textarea>
+        <div class="ws-dialog-actions">
+          <button class="m3-tonal-btn" id="dialog-cancel-btn" type="button">取消</button>
+          <button class="m3-morph-btn" type="submit">保存条目</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <script src="./motion.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const ICONS = {
+        inboxOutline: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M3.5 13.5h4.6l1.7 2.4h4.4l1.7-2.4h4.6"/></svg>',
+        inboxFilled: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 7 20h10a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 17 4H7Zm-1.5 9.2V7.5A1.5 1.5 0 0 1 7 6h10a1.5 1.5 0 0 1 1.5 1.5v5.7h-3.1a1 1 0 0 0-.82.43l-1.18 1.67h-2.8l-1.18-1.67a1 1 0 0 0-.82-.43H5.5Z"/></svg>',
+        projectsOutline: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7.2" height="7.2" rx="2.2"/><rect x="13.3" y="4" width="7.2" height="7.2" rx="2.2"/><rect x="3.5" y="13.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.3" y="13.2" width="7.2" height="7.2" rx="2.2"/></svg>',
+        projectsFilled: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="3.2" y="3.6" width="7.8" height="7.8" rx="2.5"/><rect x="13" y="3.6" width="7.8" height="7.8" rx="2.5"/><rect x="3.2" y="13" width="7.8" height="7.8" rx="2.5"/><rect x="13" y="13" width="7.8" height="7.8" rx="2.5"/></svg>',
+        savedOutline: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-7-4.2L5 20V6a1.5 1.5 0 0 1 1.5-1.5Z"/></svg>',
+        savedFilled: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.5 3.8h11A2.2 2.2 0 0 1 19.7 6v14.2a.75.75 0 0 1-1.14.64L12 16.8l-6.56 4.04a.75.75 0 0 1-1.14-.64V6A2.2 2.2 0 0 1 6.5 3.8Z"/></svg>',
+        plus: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>',
+        check: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.8 7.5"/></svg>',
+        back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11.5 6l-6 6 6 6"/></svg>',
+        sun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+        moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.8A8.3 8.3 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>',
+        todo: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M8.8 12.3l2.2 2.2 4.4-4.6"/></svg>',
+        note: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19.5v-13.5A1.5 1.5 0 0 1 6.5 4.5Z"/><path d="M8.5 11h7M8.5 15h4.8"/></svg>',
+        brief: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5A2.5 2.5 0 0 1 7 5h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 19H7a2.5 2.5 0 0 1-2.5-2.5v-9Z"/><path d="M9 10h6M9 14h3.5"/></svg>',
+      };
+
+      const KIND_META = {
+        todo: { label: '待办', icon: ICONS.todo },
+        note: { label: '笔记', icon: ICONS.note },
+        brief: { label: '方案', icon: ICONS.brief },
+      };
+
+      const NAV_ITEMS = [
+        { id: 'inbox', label: '收件箱', outline: ICONS.inboxOutline, filled: ICONS.inboxFilled },
+        { id: 'projects', label: '项目', outline: ICONS.projectsOutline, filled: ICONS.projectsFilled },
+        { id: 'saved', label: '收藏', outline: ICONS.savedOutline, filled: ICONS.savedFilled },
+      ];
+
+      const FILTERS = [
+        { id: 'all', label: '全部' },
+        { id: 'todo', label: '待办' },
+        { id: 'note', label: '笔记' },
+        { id: 'brief', label: '方案' },
+      ];
+
+      const PROJECTS = [
+        { id: 'p1', title: '春季产品改版', tag: '进行中', progress: 72, summary: '完成跨端导航骨架统一、浅深双色对比度复查与动效收口。', updated: '今天 11:20' },
+        { id: 'p2', title: '团队知识库整理', tag: '整理中', progress: 48, summary: '归档历史会议纪要，沉淀高频模板与新手上手清单。', updated: '昨天' },
+        { id: 'p3', title: '用户访谈汇总', tag: '待评审', progress: 86, summary: '整理 12 组深度访谈结论，提炼下一阶段核心场景优先级。', updated: '周三' },
+        { id: 'p4', title: '桌面端快捷键体系', tag: '规划中', progress: 30, summary: '梳理全局搜索、快速新建与多窗格焦点的键盘直达路径。', updated: '周一' },
+      ];
+
+      const state = {
+        tab: 'inbox',
+        filter: 'all',
+        selectedId: 'item-1',
+        mobileDetailOpen: false,
+        items: [
+          {
+            id: 'item-1',
+            kind: 'brief',
+            title: '第二季度桌面端改版方案',
+            subtitle: '产品评审 · 3 项清单',
+            time: '10:40',
+            done: false,
+            saved: true,
+            summary: '统一左侧紧凑导航与右侧详情窗格比例，减少跨页跳转成本，让高频阅读与记录操作都能在一屏内自然完成。',
+            checks: [
+              { text: '核对宽屏与移动端导航切换路径', done: true },
+              { text: '补齐键盘焦点与无障碍语义标签', done: true },
+              { text: '约设计师确认深色模式主色对比度', done: false },
+            ],
+          },
+          {
+            id: 'item-2',
+            kind: 'todo',
+            title: '整理周四跨组同步议程',
+            subtitle: '例会准备 · 高优先',
+            time: '09:15',
+            done: false,
+            saved: true,
+            summary: '提前收集研发与设计的阻塞点，将讨论聚焦在发版窗口、数据口径对齐与灰度验证节奏三个议题上。',
+            checks: [
+              { text: '汇总前端与客户端联调清单', done: true },
+              { text: '确认周四上午 10:00 会议室', done: false },
+            ],
+          },
+          {
+            id: 'item-3',
+            kind: 'note',
+            title: '阅读摘记：如何降低信息密度疲劳',
+            subtitle: '设计札记 · 长期参考',
+            time: '昨天',
+            done: false,
+            saved: true,
+            summary: '与其给每个区块画上硬边框，不如用柔和的明度阶梯和清晰的留白分组建立视觉秩序；一次只突出一个主动作。',
+            checks: [
+              { text: '归类 3 组真实页面改版前后案例', done: true },
+            ],
+          },
+          {
+            id: 'item-4',
+            kind: 'todo',
+            title: '更新客户演示环境测试数据',
+            subtitle: '交付支持 · 本周截止',
+            time: '周二',
+            done: true,
+            saved: false,
+            summary: '替换旧的占位条目为真实自然的中文业务样例，确保离线打开与多端分辨率下都能流畅演示。',
+            checks: [
+              { text: '核查所有页面无空态与截断问题', done: true },
+              { text: '完成浅色与深色两轮自检', done: true },
+            ],
+          },
+          {
+            id: 'item-5',
+            kind: 'note',
+            title: '年度个人书单与写作排期',
+            subtitle: '个人计划 · 持续更新',
+            time: '周一',
+            done: false,
+            saved: false,
+            summary: '每月精读两本跨领域长文或专著，在月末整理一篇不超过两千字的实操复盘，保持思考节奏稳定。',
+            checks: [
+              { text: '完成四月主题大纲', done: false },
+            ],
+          },
+        ],
+      };
+
+      const els = {
+        scroll: document.getElementById('main-scroll'),
+        topbar: document.getElementById('main-topbar'),
+        topbarTitle: document.getElementById('topbar-title'),
+        railNav: document.getElementById('rail-nav'),
+        mobileNav: document.getElementById('mobile-nav'),
+        railBrandBtn: document.getElementById('rail-brand-btn'),
+        railNewBtn: document.getElementById('rail-new-btn'),
+        mobileNewBtn: document.getElementById('mobile-new-btn'),
+        themeBtns: document.querySelectorAll('.ws-theme-btn'),
+        swatches: document.querySelectorAll('.ws-swatch'),
+
+        viewInbox: document.getElementById('view-inbox'),
+        filterChips: document.getElementById('filter-chips'),
+        inboxHighlights: document.getElementById('inbox-highlights'),
+        inboxList: document.getElementById('inbox-list'),
+        detailPane: document.getElementById('detail-pane'),
+
+        viewProjects: document.getElementById('view-projects'),
+        viewSaved: document.getElementById('view-saved'),
+        savedList: document.getElementById('saved-list'),
+        savedAside: document.getElementById('saved-aside'),
+
+        dialog: document.getElementById('new-item-dialog'),
+        dialogCancelBtn: document.getElementById('dialog-cancel-btn'),
+        newItemForm: document.getElementById('new-item-form'),
+        inputTitle: document.getElementById('input-title'),
+        inputKind: document.getElementById('input-kind'),
+        inputSummary: document.getElementById('input-summary'),
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initNavigation() {
+        const html = NAV_ITEMS.map(
+          (item) => `
+            <button class="m3-nav-item" type="button" data-nav="${item.id}" aria-current="false">
+              <span class="m3-nav-pill">
+                <span class="m3-nav-icon">${item.outline}</span>
+              </span>
+              <span class="m3-nav-label">${item.label}</span>
+            </button>
+          `
+        ).join('');
+        els.railNav.innerHTML = html;
+        els.mobileNav.innerHTML = html;
+      }
+
+      function syncNavigation() {
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          const item = NAV_ITEMS.find((n) => n.id === btn.dataset.nav);
+          const active = state.tab === item.id;
+          const wasActive = btn.classList.contains('is-active');
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          if (active !== wasActive || !btn.dataset.ready) {
+            btn.querySelector('.m3-nav-icon').innerHTML = active ? item.filled : item.outline;
+            btn.dataset.ready = '1';
+          }
+        });
+      }
+
+      function syncThemeIcons() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const icon = isDark ? ICONS.sun : ICONS.moon;
+        const label = isDark ? '切换至浅色模式' : '切换至深色模式';
+        els.themeBtns.forEach((btn) => {
+          btn.innerHTML = icon;
+          btn.setAttribute('aria-label', label);
+          btn.title = label;
+        });
+      }
+
+      function syncPaletteSwatches(palette) {
+        els.swatches.forEach((btn) => {
+          const selected = btn.dataset.setPalette === palette;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
+      }
+
+      function renderChips() {
+        els.filterChips.innerHTML = FILTERS.map((f) => {
+          const selected = state.filter === f.id;
+          return `
+            <button class="m3-chip${selected ? ' is-selected' : ''}" type="button" data-filter="${f.id}" aria-pressed="${selected}">
+              ${selected ? ICONS.check : ''}
+              <span>${f.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderHighlights() {
+        const activeCount = state.items.filter((i) => !i.done).length;
+        const savedCount = state.items.filter((i) => i.saved).length;
+        els.inboxHighlights.innerHTML = `
+          <div class="ws-metric-card ws-metric-card--primary">
+            <span class="ws-metric-num">${activeCount}</span>
+            <span class="ws-metric-label">待处理条目</span>
+          </div>
+          <div class="ws-metric-card">
+            <span class="ws-metric-num">${savedCount}</span>
+            <span class="ws-metric-label">重点收藏</span>
+          </div>
+        `;
+      }
+
+      function renderItemRow(item, activeId) {
+        const meta = KIND_META[item.kind] || KIND_META.note;
+        const isSelected = item.id === activeId;
+        return `
+          <button class="m3-grouped-item${isSelected ? ' is-active' : ''}" type="button" data-select-item="${item.id}">
+            <span class="ws-row-avatar" aria-hidden="true">${meta.icon}</span>
+            <span class="ws-row-body">
+              <span class="ws-row-title${item.done ? ' is-done' : ''}">${esc(item.title)}</span>
+              <span class="ws-row-meta">${esc(item.subtitle)}</span>
+            </span>
+            <span class="ws-row-time">${esc(item.time)}</span>
+          </button>
+        `;
+      }
+
+      function renderInboxList() {
+        const filtered =
+          state.filter === 'all' ? state.items : state.items.filter((i) => i.kind === state.filter);
+        if (!filtered.some((i) => i.id === state.selectedId) && filtered.length) {
+          state.selectedId = filtered[0].id;
+        }
+        els.inboxList.innerHTML = filtered.map((item) => renderItemRow(item, state.selectedId)).join('');
+      }
+
+      function renderDetailPane() {
+        const item = state.items.find((i) => i.id === state.selectedId) || state.items[0];
+        if (!item) return;
+        const meta = KIND_META[item.kind] || KIND_META.note;
+
+        els.detailPane.innerHTML = `
+          <div class="ws-detail-head">
+            <button class="m3-icon-btn ws-back-btn" type="button" data-close-detail aria-label="返回列表">${ICONS.back}</button>
+            <span class="m3-badge">${esc(meta.label)}</span>
+            <button class="m3-icon-btn" type="button" data-toggle-save="${item.id}" aria-label="${item.saved ? '取消收藏' : '收藏条目'}">
+              ${item.saved ? ICONS.savedFilled : ICONS.savedOutline}
+            </button>
+          </div>
+
+          <h2 class="ws-detail-title">${esc(item.title)}</h2>
+          <p class="ws-detail-sub">${esc(item.subtitle)} · 更新于 ${esc(item.time)}</p>
+          <div class="ws-detail-copy">${esc(item.summary)}</div>
+
+          ${
+            item.checks.length
+              ? `<div class="ws-section-label">执行清单</div>
+                 <div class="ws-checklist">
+                   ${item.checks
+                     .map(
+                       (c, idx) => `
+                     <button class="ws-check-row${c.done ? ' is-checked' : ''}" type="button" data-toggle-check="${idx}">
+                       <span class="ws-check-box" aria-hidden="true">${c.done ? ICONS.check : ''}</span>
+                       <span>${esc(c.text)}</span>
+                     </button>
+                   `
+                     )
+                     .join('')}
+                 </div>`
+              : ''
+          }
+
+          <div class="ws-detail-actions">
+            <button class="m3-morph-btn${item.done ? ' is-active' : ''}" type="button" data-toggle-done="${item.id}" aria-pressed="${item.done}">
+              ${ICONS.check}
+              <span>${item.done ? '已完成' : '标记完成'}</span>
+            </button>
+            <button class="m3-tonal-btn" type="button" data-open-new>新建关联条目</button>
+          </div>
+        `;
+      }
+
+      function renderProjects() {
+        els.viewProjects.innerHTML = PROJECTS.map(
+          (p, i) => `
+            <article class="m3-card${i === 0 ? ' m3-card--accent' : ''} ws-feed-card">
+              <div class="ws-feed-top">
+                <span class="m3-badge">${esc(p.tag)}</span>
+                <span class="ws-row-time">${esc(p.updated)}</span>
+              </div>
+              <h2 class="ws-feed-title">${esc(p.title)}</h2>
+              <p class="ws-feed-desc">${esc(p.summary)}</p>
+              <div class="ws-meter" aria-label="完成进度 ${p.progress}%">
+                <div class="ws-meter-fill" style="width: ${p.progress}%"></div>
+              </div>
+              <div class="ws-feed-foot">
+                <span>阶段进度</span>
+                <span>${p.progress}%</span>
+              </div>
+            </article>
+          `
+        ).join('');
+      }
+
+      function renderSaved() {
+        const savedItems = state.items.filter((i) => i.saved);
+        els.savedList.innerHTML = savedItems.length
+          ? savedItems.map((item) => renderItemRow(item, state.selectedId)).join('')
+          : '<div class="m3-card">暂无收藏条目，点击详情右上角书签图标即可加入。</div>';
+
+        const totalChecks = state.items.reduce((sum, i) => sum + i.checks.length, 0);
+        const doneChecks = state.items.reduce(
+          (sum, i) => sum + i.checks.filter((c) => c.done).length,
+          0
+        );
+
+        els.savedAside.innerHTML = `
+          <div class="ws-support-stat">
+            <div class="ws-section-label">本周摘要</div>
+            <div class="ws-support-card">
+              <span class="ws-metric-num">${doneChecks} / ${totalChecks}</span>
+              <span class="ws-metric-label">已完成清单项</span>
+            </div>
+            <div class="ws-support-card">
+              <span class="ws-row-title">专注建议</span>
+              <span class="ws-row-meta">优先推进「${esc((savedItems[0] || state.items[0]).title)}」，剩余步骤清晰，适合一次收口。</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCurrentTab() {
+        const currentNav = NAV_ITEMS.find((n) => n.id === state.tab);
+        els.topbarTitle.textContent = currentNav ? currentNav.label : '收件箱';
+        els.viewInbox.hidden = state.tab !== 'inbox';
+        els.viewProjects.hidden = state.tab !== 'projects';
+        els.viewSaved.hidden = state.tab !== 'saved';
+        els.viewInbox.setAttribute('data-mobile-detail', String(state.mobileDetailOpen));
+
+        syncNavigation();
+        if (state.tab === 'inbox') {
+          renderChips();
+          renderHighlights();
+          renderInboxList();
+          renderDetailPane();
+        } else if (state.tab === 'projects') {
+          renderProjects();
+        } else {
+          renderSaved();
+        }
+      }
+
+      /* In-place morph update preserves smooth CSS spring transition */
+      function toggleDoneInPlace(btn, item) {
+        item.done = !item.done;
+        btn.classList.toggle('is-active', item.done);
+        btn.setAttribute('aria-pressed', String(item.done));
+        const label = btn.querySelector('span');
+        if (label) label.textContent = item.done ? '已完成' : '标记完成';
+
+        renderHighlights();
+        const rowTitle = els.inboxList.querySelector(`[data-select-item="${item.id}"] .ws-row-title`);
+        if (rowTitle) rowTitle.classList.toggle('is-done', item.done);
+      }
+
+      function init() {
+        els.railNewBtn.innerHTML = ICONS.plus;
+        els.mobileNewBtn.innerHTML = ICONS.plus;
+        els.swatches.forEach((btn) => {
+          btn.innerHTML = ICONS.check;
+        });
+
+        initNavigation();
+        syncThemeIcons();
+        M3UI.bindTopBarScroll(els.scroll, els.topbar);
+        M3UI.bindRipple(document);
+        M3UI.bindPostMessageSync({
+          onTheme: syncThemeIcons,
+          onPalette: syncPaletteSwatches,
+        });
+
+        const dialogCtrl = M3UI.bindDialog(els.dialog, {
+          openTriggers: [els.railNewBtn, els.mobileNewBtn],
+          closeTriggers: [els.dialogCancelBtn],
+        });
+
+        els.railBrandBtn.addEventListener('click', () => {
+          state.tab = 'inbox';
+          state.mobileDetailOpen = false;
+          els.scroll.scrollTop = 0;
+          renderCurrentTab();
+        });
+
+        els.themeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            M3UI.toggleTheme();
+            syncThemeIcons();
+          });
+        });
+
+        els.swatches.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.setPalette;
+            M3UI.setPalette(p);
+            syncPaletteSwatches(p);
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          const navBtn = e.target.closest('[data-nav]');
+          if (navBtn) {
+            state.tab = navBtn.dataset.nav;
+            state.mobileDetailOpen = false;
+            els.scroll.scrollTop = 0;
+            els.topbar.classList.remove('is-scrolled');
+            renderCurrentTab();
+            return;
+          }
+
+          const filterBtn = e.target.closest('[data-filter]');
+          if (filterBtn) {
+            state.filter = filterBtn.dataset.filter;
+            renderChips();
+            renderInboxList();
+            renderDetailPane();
+            return;
+          }
+
+          const rowBtn = e.target.closest('[data-select-item]');
+          if (rowBtn) {
+            const id = rowBtn.dataset.selectItem;
+            state.selectedId = id;
+            if (state.tab === 'saved') {
+              state.tab = 'inbox';
+              state.mobileDetailOpen = true;
+              renderCurrentTab();
+              return;
+            }
+            state.mobileDetailOpen = true;
+            els.viewInbox.setAttribute('data-mobile-detail', 'true');
+            els.inboxList.querySelectorAll('.m3-grouped-item').forEach((r) => {
+              r.classList.toggle('is-active', r.dataset.selectItem === id);
+            });
+            renderDetailPane();
+            return;
+          }
+
+          if (e.target.closest('[data-close-detail]')) {
+            state.mobileDetailOpen = false;
+            els.viewInbox.setAttribute('data-mobile-detail', 'false');
+            return;
+          }
+
+          const doneBtn = e.target.closest('[data-toggle-done]');
+          if (doneBtn) {
+            const item = state.items.find((i) => i.id === doneBtn.dataset.toggleDone);
+            if (item) toggleDoneInPlace(doneBtn, item);
+            return;
+          }
+
+          const saveBtn = e.target.closest('[data-toggle-save]');
+          if (saveBtn) {
+            const item = state.items.find((i) => i.id === saveBtn.dataset.toggleSave);
+            if (item) {
+              item.saved = !item.saved;
+              renderHighlights();
+              renderDetailPane();
+            }
+            return;
+          }
+
+          const checkBtn = e.target.closest('[data-toggle-check]');
+          if (checkBtn) {
+            const item = state.items.find((i) => i.id === state.selectedId);
+            const idx = Number(checkBtn.dataset.toggleCheck);
+            if (item && item.checks[idx]) {
+              item.checks[idx].done = !item.checks[idx].done;
+              renderDetailPane();
+            }
+            return;
+          }
+
+          if (e.target.closest('[data-open-new]')) {
+            dialogCtrl.open();
+          }
+        });
+
+        els.newItemForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = els.inputTitle.value.trim();
+          if (!title) return;
+          const kind = els.inputKind.value;
+          const summary = els.inputSummary.value.trim() || '新建工作区条目，可随时补充清单与进度说明。';
+          const newItem = {
+            id: `item-${Date.now()}`,
+            kind,
+            title,
+            subtitle: `${(KIND_META[kind] || KIND_META.todo).label} · 刚刚创建`,
+            time: '刚刚',
+            done: false,
+            saved: false,
+            summary,
+            checks: [{ text: '梳理下一步关键节点', done: false }],
+          };
+          state.items.unshift(newItem);
+          state.selectedId = newItem.id;
+          state.tab = 'inbox';
+          state.filter = 'all';
+          state.mobileDetailOpen = false;
+          els.newItemForm.reset();
+          dialogCtrl.close();
+          renderCurrentTab();
+        });
+
+        renderCurrentTab();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,928 @@
+/* ==========================================================================
+   UI Studio · Theme: Apple — Domain-Agnostic Application Primitives
+   Uses @layer apple-primitives and CSS logical properties (RTL-ready)
+   ========================================================================== */
+
+@layer apple-reset, apple-primitives;
+
+@layer apple-reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    block-size: 100%;
+    overflow: hidden;
+    background-color: var(--ap-bg);
+    color: var(--ap-ink);
+    font-family: var(--ap-font-text);
+    font-size: var(--ap-fs-body);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--ap-dur-base) var(--ap-ease-out),
+      color var(--ap-dur-base) var(--ap-ease-out);
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--ap-accent);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, p {
+    margin: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer apple-primitives {
+  /* ----------------------------------------------------------------------
+     Optical Liquid Glass Surface & Circular Action Buttons
+     ---------------------------------------------------------------------- */
+  .ap-glass {
+    position: relative;
+    background: var(--ap-glass-bg);
+    backdrop-filter: saturate(var(--ap-glass-saturate)) blur(var(--ap-glass-blur));
+    -webkit-backdrop-filter: saturate(var(--ap-glass-saturate)) blur(var(--ap-glass-blur));
+    box-shadow: var(--ap-glass-rim), var(--ap-glass-shadow);
+    transition: background var(--ap-dur-base) var(--ap-ease-out),
+      box-shadow var(--ap-dur-base) var(--ap-ease-out);
+  }
+
+  .ap-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ap-glass-sheen);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ap-glass > :not(.ap-tabbar-lens) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ap-circle-btn {
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: var(--ap-radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ap-glass-circle-bg);
+    backdrop-filter: saturate(190%) blur(22px);
+    -webkit-backdrop-filter: saturate(190%) blur(22px);
+    box-shadow: var(--ap-glass-rim), 0 4px 14px rgba(0, 0, 0, 0.08);
+    color: var(--ap-ink);
+    flex-shrink: 0;
+    transition: transform 260ms var(--ap-ease-spring),
+      background var(--ap-dur-fast) ease;
+  }
+
+  .ap-circle-btn svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .ap-circle-btn:hover {
+    transform: scale(1.04);
+  }
+
+  .ap-circle-btn:active {
+    transform: scale(0.92);
+  }
+
+  .ap-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ----------------------------------------------------------------------
+     Application Shell & Scroll Stage (Mobile-First < 840px)
+     ---------------------------------------------------------------------- */
+  .ap-shell {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100dvh;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--ap-bg);
+  }
+
+  .ap-sidebar,
+  .ap-topbar {
+    display: none;
+  }
+
+  .ap-main {
+    position: relative;
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    overflow: hidden;
+    transition: transform 480ms var(--ap-ease-spring),
+      border-radius 480ms var(--ap-ease-spring);
+  }
+
+  .ap-shell[data-sheet-open="true"] .ap-main {
+    transform: scale(0.96);
+    border-radius: var(--ap-radius-lg);
+  }
+
+  .ap-scroll {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ap-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ap-canvas {
+    padding-block-start: 56px;
+    padding-block-end: 112px;
+  }
+
+  .ap-canvas.has-floating-bar {
+    padding-block-end: 172px;
+  }
+
+  /* ----------------------------------------------------------------------
+     Collapsing Large Title Header (< 840px)
+     ---------------------------------------------------------------------- */
+  .ap-header {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 56px;
+    padding-inline: var(--ap-space-4);
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    background: transparent;
+    border-block-end: 0.5px solid transparent;
+    transition: background-color 280ms var(--ap-ease-out),
+      backdrop-filter 280ms var(--ap-ease-out),
+      border-color 280ms var(--ap-ease-out);
+  }
+
+  .ap-header[data-scrolled="true"] {
+    background: var(--ap-glass-nav-bg);
+    backdrop-filter: saturate(195%) blur(24px);
+    -webkit-backdrop-filter: saturate(195%) blur(24px);
+    border-block-end-color: var(--ap-hairline);
+  }
+
+  .ap-header-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .ap-header-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .ap-compact-title {
+    text-align: center;
+    font-family: var(--ap-font-display);
+    font-size: var(--ap-fs-headline);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ap-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(7px);
+    pointer-events: none;
+    transition: opacity 240ms var(--ap-ease-out),
+      transform 320ms var(--ap-ease-spring);
+  }
+
+  .ap-header[data-scrolled="true"] .ap-compact-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ap-large-title-wrap {
+    padding-block-start: var(--ap-space-1);
+    padding-block-end: 18px;
+    padding-inline: var(--ap-space-5);
+  }
+
+  .ap-large-title {
+    font-family: var(--ap-font-display);
+    font-size: var(--ap-fs-large-title);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--ap-ink);
+    transform-origin: left center;
+    opacity: calc(1 - var(--ap-title-collapse, 0) * 0.92);
+    transform: translateY(calc(var(--ap-title-collapse, 0) * -6px))
+      scale(calc(1 - var(--ap-title-collapse, 0) * 0.05));
+    will-change: opacity, transform;
+  }
+
+  [dir="rtl"] .ap-large-title {
+    transform-origin: right center;
+  }
+
+  /* ----------------------------------------------------------------------
+     Scroll Edge Effects (Top & Bottom Progressive Softener)
+     ---------------------------------------------------------------------- */
+  .ap-scroll-edge-top {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 76px;
+    z-index: 18;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--ap-bg-rgb), 0.72) 0%,
+      rgba(var(--ap-bg-rgb), 0.30) 50%,
+      rgba(var(--ap-bg-rgb), 0) 100%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  .ap-scroll-edge-bottom {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 118px;
+    z-index: 24;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(var(--ap-bg-rgb), 0.44) 0%,
+      rgba(var(--ap-bg-rgb), 0.18) 44%,
+      rgba(var(--ap-bg-rgb), 0.04) 76%,
+      rgba(var(--ap-bg-rgb), 0) 100%
+    );
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 100%);
+  }
+
+  /* ----------------------------------------------------------------------
+     Floating Bottom Dock: Capsule Tab Bar + Optional Secondary Floating Slot
+     ---------------------------------------------------------------------- */
+  .ap-dock {
+    position: absolute;
+    inset-inline: 14px;
+    inset-block-end: 14px;
+    z-index: 32;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    pointer-events: none;
+  }
+
+  /* Optional Secondary Floating Capsule (Enable only for live background state or global quick bar) */
+  .ap-floating-bar {
+    pointer-events: auto;
+    block-size: 52px;
+    border-radius: var(--ap-radius-pill);
+    padding-inline: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 300ms var(--ap-ease-spring);
+  }
+
+  .ap-floating-bar:active {
+    transform: scale(0.985);
+  }
+
+  .ap-tabbar {
+    pointer-events: auto;
+    block-size: 60px;
+    border-radius: var(--ap-radius-pill);
+    padding: 5px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .ap-tabbar-lens {
+    position: absolute;
+    inset-block: 5px;
+    inset-inline-start: 5px;
+    inline-size: calc((100% - 10px) / var(--ap-tab-count, 3));
+    border-radius: var(--ap-radius-pill);
+    background: var(--ap-lens-bg);
+    box-shadow: var(--ap-lens-shadow);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 440ms var(--ap-ease-bounce);
+  }
+
+  .ap-tab {
+    position: relative;
+    z-index: 2;
+    border-radius: var(--ap-radius-pill);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--ap-ink-secondary);
+    transition: color 240ms ease, transform 240ms var(--ap-ease-spring);
+  }
+
+  .ap-tab:active {
+    transform: scale(0.93);
+  }
+
+  .ap-tab.is-active {
+    color: var(--ap-accent);
+  }
+
+  .ap-tab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ap-tab-icon svg {
+    inline-size: 21px;
+    block-size: 21px;
+  }
+
+  .ap-tab-label {
+    font-size: var(--ap-fs-tab);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  /* ----------------------------------------------------------------------
+     Section Headers, Segmented Control, Cards & Frameless Inset Lists
+     ---------------------------------------------------------------------- */
+  .ap-section {
+    margin-block-end: 28px;
+  }
+
+  .ap-section:last-child {
+    margin-block-end: 0;
+  }
+
+  .ap-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-inline: var(--ap-space-5);
+    padding-block-end: var(--ap-space-3);
+  }
+
+  .ap-section-title {
+    font-family: var(--ap-font-display);
+    font-size: var(--ap-fs-title-2);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    color: var(--ap-ink);
+  }
+
+  .ap-section-action {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ap-accent);
+  }
+
+  .ap-segmented {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin-inline: var(--ap-space-5);
+    margin-block-end: 20px;
+    padding: 3px;
+    border-radius: var(--ap-radius-pill);
+    background: var(--ap-subtle);
+  }
+
+  .ap-segmented-thumb {
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    inline-size: calc((100% - 6px) / var(--ap-seg-count, 3));
+    border-radius: var(--ap-radius-pill);
+    background: var(--ap-lens-bg);
+    box-shadow: var(--ap-lens-shadow);
+    pointer-events: none;
+    transition: transform 380ms var(--ap-ease-spring);
+  }
+
+  .ap-segmented-btn {
+    position: relative;
+    z-index: 1;
+    block-size: 32px;
+    font-size: var(--ap-fs-subhead);
+    font-weight: 500;
+    color: var(--ap-ink-secondary);
+    transition: color 220ms ease;
+  }
+
+  .ap-segmented-btn.is-active {
+    color: var(--ap-ink);
+    font-weight: 600;
+  }
+
+  .ap-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-inline: var(--ap-space-5);
+  }
+
+  .ap-card {
+    text-align: start;
+    padding: 16px;
+    border-radius: var(--ap-radius-lg);
+    background: var(--ap-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 300ms var(--ap-ease-spring),
+      background-color 220ms ease;
+  }
+
+  .ap-card:hover {
+    background: var(--ap-subtle-hover);
+  }
+
+  .ap-card:active {
+    transform: scale(0.97);
+  }
+
+  /* Frameless Apple Inset-Separator List */
+  .ap-list {
+    padding-inline: var(--ap-space-5);
+  }
+
+  .ap-list-row {
+    position: relative;
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 13px;
+    padding-block: 11px;
+    padding-inline: 2px;
+    text-align: start;
+    border-radius: var(--ap-radius-sm);
+    transition: background-color 180ms ease, transform 240ms var(--ap-ease-spring);
+  }
+
+  .ap-list-row:hover {
+    background: var(--ap-subtle);
+  }
+
+  .ap-list-row:active {
+    transform: scale(0.988);
+  }
+
+  /* Hairline aligns strictly with text column (inset past leading 40px glyph + 13px gap) */
+  .ap-list-row:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--ap-list-inset, 55px);
+    inset-inline-end: 2px;
+    inset-block-end: 0;
+    block-size: 0.5px;
+    background: var(--ap-hairline);
+  }
+
+  /* Buttons */
+  .ap-btn {
+    block-size: 42px;
+    padding-inline: 18px;
+    border-radius: var(--ap-radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: transform 260ms var(--ap-ease-spring),
+      background-color 200ms ease, opacity 200ms ease;
+  }
+
+  .ap-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ap-btn-primary {
+    background: var(--ap-accent);
+    color: var(--ap-accent-contrast);
+  }
+
+  .ap-btn-primary:hover {
+    background: var(--ap-accent-hover);
+  }
+
+  .ap-btn-glass {
+    background: var(--ap-glass-circle-bg);
+    color: var(--ap-accent);
+    box-shadow: var(--ap-glass-rim), 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  /* ----------------------------------------------------------------------
+     iOS Slide-Up Sheet / macOS Centered Modal Sheet
+     ---------------------------------------------------------------------- */
+  .ap-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--ap-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 360ms var(--ap-ease-out), visibility 0s linear 360ms;
+  }
+
+  .ap-sheet-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 360ms var(--ap-ease-out), visibility 0s linear 0s;
+  }
+
+  .ap-sheet {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 80;
+    max-block-size: 88dvh;
+    border-start-start-radius: 26px;
+    border-start-end-radius: 26px;
+    background: var(--ap-surface-elevated);
+    box-shadow: var(--ap-shadow-sheet);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(102%);
+    visibility: hidden;
+    transition: transform var(--ap-dur-sheet) var(--ap-ease-spring),
+      visibility 0s linear var(--ap-dur-sheet);
+  }
+
+  .ap-sheet.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform var(--ap-dur-sheet) var(--ap-ease-spring),
+      visibility 0s linear 0s;
+  }
+
+  .ap-sheet-header {
+    position: relative;
+    padding-block: 10px 8px;
+    padding-inline: var(--ap-space-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ap-sheet-grabber-hit {
+    inline-size: 84px;
+    block-size: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ap-sheet-grabber {
+    inline-size: 38px;
+    block-size: 5px;
+    border-radius: var(--ap-radius-pill);
+    background: var(--ap-grabber);
+  }
+
+  .ap-sheet-close {
+    position: absolute;
+    inset-inline-end: 16px;
+    inset-block-start: 12px;
+  }
+
+  .ap-sheet-body {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    padding-inline: 22px;
+    padding-block: 8px 28px;
+  }
+
+  /* ----------------------------------------------------------------------
+     Desktop Widescreen (>= 840px · macOS Tahoe Floating Glass Architecture)
+     ---------------------------------------------------------------------- */
+  @media (min-width: 840px) {
+    .ap-header,
+    .ap-dock,
+    .ap-scroll-edge-bottom {
+      display: none;
+    }
+
+    .ap-shell[data-sheet-open="true"] .ap-main {
+      transform: none;
+      border-radius: 0;
+    }
+
+    /* Left Floating Liquid Glass Sidebar */
+    .ap-sidebar {
+      display: flex;
+      flex-direction: column;
+      inline-size: var(--ap-sidebar-w);
+      flex-shrink: 0;
+      margin-block: 12px;
+      margin-inline-start: 12px;
+      padding-block: 18px 16px;
+      padding-inline: 12px;
+      border-radius: 22px;
+      background: var(--ap-glass-sidebar-bg);
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .ap-sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-block: 4px 18px;
+      padding-inline: 10px;
+    }
+
+    .ap-sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ap-sidebar-item {
+      inline-size: 100%;
+      block-size: 38px;
+      padding-inline: 11px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ap-ink-secondary);
+      text-align: start;
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .ap-sidebar-icon {
+      display: inline-flex;
+      color: var(--ap-ink);
+      opacity: 0.72;
+      transition: color 200ms ease, opacity 200ms ease;
+    }
+
+    .ap-sidebar-icon svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+
+    .ap-sidebar-item:hover {
+      background: var(--ap-subtle);
+      color: var(--ap-ink);
+    }
+
+    .ap-sidebar-item.is-active {
+      background: var(--ap-lens-bg);
+      box-shadow: var(--ap-lens-shadow);
+      color: var(--ap-ink);
+      font-weight: 600;
+    }
+
+    .ap-sidebar-item.is-active .ap-sidebar-icon {
+      color: var(--ap-accent);
+      opacity: 1;
+    }
+
+    .ap-sidebar-divider {
+      block-size: 0.5px;
+      background: var(--ap-hairline);
+      margin-block: 16px;
+      margin-inline: 10px;
+    }
+
+    /* Top Scroll Edge & Floating Tahoe Topbar */
+    .ap-scroll-edge-top {
+      block-size: 90px;
+      opacity: 1;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 50%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 50%, transparent 100%);
+    }
+
+    .ap-topbar {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline: 22px;
+      block-size: 52px;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: minmax(44px, 1fr) minmax(280px, 440px) minmax(44px, 1fr);
+      gap: 12px;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .ap-topbar-start {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-inline-size: 0;
+      pointer-events: none;
+    }
+
+    .ap-topbar-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    /* Floating Liquid Glass Scrolled Title Pill (Never bare text over scrolled content) */
+    .ap-topbar-title {
+      position: relative;
+      display: inline-block;
+      block-size: 36px;
+      line-height: 36px;
+      max-inline-size: 100%;
+      padding-inline: 15px;
+      border-radius: var(--ap-radius-pill);
+      font-family: var(--ap-font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.014em;
+      color: var(--ap-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--ap-glass-bg);
+      backdrop-filter: saturate(var(--ap-glass-saturate)) blur(var(--ap-glass-blur));
+      -webkit-backdrop-filter: saturate(var(--ap-glass-saturate)) blur(var(--ap-glass-blur));
+      box-shadow: var(--ap-glass-rim), 0 6px 20px rgba(20, 20, 28, 0.09);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 240ms var(--ap-ease-out),
+        transform 320ms var(--ap-ease-spring);
+    }
+
+    .ap-topbar-title::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--ap-glass-sheen);
+      pointer-events: none;
+    }
+
+    :root[data-theme="dark"] .ap-topbar-title {
+      box-shadow: var(--ap-glass-rim), 0 8px 24px rgba(0, 0, 0, 0.44);
+    }
+
+    .ap-topbar[data-scrolled="true"] .ap-topbar-title {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ap-toolbar-pill {
+      pointer-events: auto;
+      block-size: 46px;
+      border-radius: var(--ap-radius-pill);
+      padding-inline: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Spacious Right Main Canvas */
+    .ap-canvas,
+    .ap-canvas.has-floating-bar {
+      max-inline-size: var(--ap-content-max);
+      margin-inline: auto;
+      padding-block-start: 84px;
+      padding-block-end: 56px;
+      padding-inline: 36px;
+    }
+
+    .ap-large-title-wrap {
+      padding-inline: 0;
+      padding-block-end: 22px;
+    }
+
+    .ap-large-title {
+      font-size: 36px;
+    }
+
+    .ap-section-header,
+    .ap-card-grid,
+    .ap-list {
+      padding-inline: 0;
+    }
+
+    .ap-segmented {
+      max-inline-size: 320px;
+      margin-inline: 0;
+    }
+
+    .ap-card-grid {
+      gap: 16px;
+    }
+
+    /* Desktop Centered Floating Modal Sheet */
+    .ap-sheet {
+      inset-inline: 0;
+      inset-block: 0;
+      margin: auto;
+      inline-size: min(520px, calc(100vw - 64px));
+      block-size: fit-content;
+      max-block-size: min(640px, calc(100dvh - 80px));
+      border-radius: var(--ap-radius-xl);
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+      transition: transform 360ms var(--ap-ease-spring),
+        opacity 260ms var(--ap-ease-out),
+        visibility 0s linear 360ms;
+    }
+
+    .ap-sheet.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      transition: transform 360ms var(--ap-ease-spring),
+        opacity 260ms var(--ap-ease-out),
+        visibility 0s linear 0s;
+    }
+
+    .ap-sheet-grabber-hit {
+      display: none;
+    }
+
+    .ap-sheet-header {
+      padding-block: 16px 6px;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .ap-card-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
