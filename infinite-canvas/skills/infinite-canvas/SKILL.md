@@ -11,7 +11,7 @@ description: Design, preview, tweak, and iteratively refine web pages, desktop/w
 
 ## 边界铁律
 
-- **不复制主题或风格卡**：所有视觉规范优先来自 `ui-studio`（七套隔离主题）和 `taste-atlas`（`taste-apply` 六节简报）。若当前 Agent 环境未安装 `ui-studio`，则自行在项目目录内编写单一克制美学的 `tokens.css`，严禁混搭多种风格。
+- **不复制主题或风格卡**：所有视觉规范优先来自 `ui-studio`（五套隔离主题：应用轨 `theme-apple` / `theme-material`，以及表达轨 `theme-editorial` / `theme-terminal` / `theme-toon`）和 `taste-atlas`（`taste-apply` 六节简报）。若当前 Agent 环境未安装 `ui-studio`，则自行在项目目录内编写单一克制美学的 `tokens.css`，严禁混搭多种风格。
 - **单页只用一套主题**：绝不在面板里提供跨主题切换，也不混搭两套主题的字体、配色、图像或动效。
 - **HTML 由 Agent 维护，调节值由 `design.json` 承载**：用户拖动 Tweaks 并点击「保存」时，面板只原子更新 `design.json` 对应项的 `value`，不会修改 HTML。每轮修改前必须先读一次 `design.json`，尊重用户已保存的参数。
 - **无生图工具绝不敷衍占位**：当宿主没有接入生图模型时，必须由 LLM 用代码绘制高质量视觉作品（见第 4 节），严禁留灰色占位框、贴 emoji 当配图或外链外部图床。
@@ -34,7 +34,7 @@ description: Design, preview, tweak, and iteratively refine web pages, desktop/w
 
 ### 3. 在工作区建立设计项目目录
 在当前工作区创建 `design/<slug>/`：
-- 屏幕 HTML 与局部样式、脚本、静态素材全部放在该项目目录内，使用相对路径（`./tokens.css`、`./motion.js`、`./assets/...`）。服务端加载时会自动安全内联项目目录内的本地文件，**严禁引用 `../` 越界路径**。
+- 屏幕 HTML 与局部样式、脚本、静态素材全部放在该项目目录内，使用相对路径（`./tokens.css`、应用轨主题含 `./primitives.css`、`./motion.js`、`./assets/...`；应用轨默认采用经典非模块 `<script>` 兼容本地直开）。服务端加载时会自动安全内联项目目录内的本地文件，**严禁引用 `../` 越界路径**。
 - 编写 `design.json`：
 
 ```json
@@ -90,6 +90,9 @@ description: Design, preview, tweak, and iteratively refine web pages, desktop/w
 - 仅支持 4 种类型：`range`（`var` + `min`/`max`/`step`/`unit`）、`color`（`var`）、`select`（`var` + `options`）、`toggle`（`attr` + `on`/`off`，写在 `<html>` 属性上）。
 - 每个调节项都必须对应 CSS 中真实生效的变量或属性（代码绘 `<canvas>` 可通过 `infinite-canvas:tweaks` 事件联动），拖动后画板立即可见变化。
 - 取值范围严守主题边界；强调色优先用 `select` 列出主题内色样（面板自动渲染为色块按钮）；**绝不提供跨主题切换**。
+- **应用级主题推荐 Tweaks 配方**（均严格匹配上方 4 种 schema 类型，并可监听 `infinite-canvas:tweaks` 联动 `window.AppleUI` / `window.M3UI`）：
+  - `theme-apple`：外观模式（`toggle`，`attr: "data-theme"`，`on: "dark"` / `off: "light"`）、玻璃通透度（`range`，`var: "--ap-glass-alpha"`，`0.75`–`1.20`）、系统强调色样（`select`，`var: "--ap-accent"`，选用 Apple 蓝/翠绿/暖琥珀/绯红/靛蓝预设色样）。
+  - `theme-material`：4 套 HCT 预设色板（`select`，映射到 `terracotta` 暖陶 / `ocean` 海蓝 / `forest` 森绿 / `slate` 岩灰主色与色板）、外观模式（`toggle`，`attr: "data-theme"`，`on: "dark"` / `off: "light"`）、表面密度（`select`，对应 `compact` / `comfortable` / `spacious` 密度间距变量）。
 
 ### 6. 打开画布（全宿主自适应）
 用项目目录的**绝对路径**调用工具 `open_design`：
